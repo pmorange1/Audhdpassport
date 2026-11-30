@@ -410,3 +410,39 @@ details.sdet{box-shadow:none!important;border:0!important;border-top:1px solid v
 .sdet>summary{font-weight:inherit!important}
 .sdet>summary small{font-weight:400!important}
 .jnext-j{display:inline-block;padding:0!important;text-align:left}
+/* ---- Leg books ---- */
+.bkc{margin:0 0 16px;padding:18px 20px;border-radius:var(--r3);border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 7%,var(--surf)),var(--surf))}
+.bkc .eyb{color:var(--gold)}
+.bkc-t{display:block;font:600 26px/1.15 var(--head);margin:2px 0 2px}
+.bkc-r{font-size:13px;color:var(--mute)}
+.bkc-bar{display:block;height:5px;border-radius:9px;background:var(--line);margin:12px 0 8px;overflow:hidden}
+.bkc-bar i{display:block;height:100%;border-radius:inherit;background:var(--gold);transition:width .6s ease}
+.bkc-m{color:var(--mute);font-size:12.5px}
+.bkc-d{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.bkc-d>summary{cursor:pointer;font:700 13px var(--body);color:var(--ink);list-style:none}
+.bkc-d>summary::-webkit-details-marker{display:none}
+.bkc-d .bkr{margin-top:12px;background:var(--bg)}
+.bkr{position:relative;padding:20px;border-radius:var(--r3);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--surf);margin:0 0 16px}
+.bkr.fresh{background:var(--cream);color:var(--cream-ink);border-color:var(--cream);box-shadow:0 24px 44px -28px rgba(0,0,0,.85);animation:sheetup .5s ease both}
+.bkr.fresh .eyb{color:color-mix(in srgb,var(--cream-ink) 65%,transparent)}
+.bkr-t{font:600 28px/1.15 var(--head);margin:4px 0 8px}
+.bkr-e{margin:0 0 14px;font:italic 400 15.5px/1.55 var(--head);opacity:.9}
+.bkr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.bkr-g div{padding:10px 4px;border-radius:14px;background:color-mix(in srgb,currentColor 7%,transparent)}
+.bkr-g b{display:block;font:600 20px var(--head)}
+.bkr-g span{font-size:11.5px;opacity:.75}
+.bkr-n{display:block;margin-top:8px;font-size:11.5px;opacity:.7}
+.bkr-b{width:100%;margin-top:14px;min-height:46px!important;background:var(--cream-ink)!important;color:var(--cream)!important;border:0!important}
+.jmom{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--orange);font:italic 400 14.5px/1.5 var(--head);color:var(--ink);opacity:.9}
+/* ---- Celebrations ---- */
+.cel-l{display:grid;gap:10px;margin-bottom:22px}
+.cel{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:var(--r3);border:1px solid var(--line);background:var(--surf);opacity:.75}
+.cel.on{opacity:1;border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.cel.dn{opacity:.9}
+.cel-e{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--gold) 14%,var(--bg))}
+.cel-t b{display:block;font:600 16px/1.25 var(--head)}
+.cel-t small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.cel-ok{color:var(--green);font-size:20px}
+.cel-lk{color:var(--mute)}.cel-lk .ni{width:18px;height:18px}
+/* ---- Simple mode ---- */
+html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport-tab-visas],html[data-simple] [data-testid=passport-tab-badges],html[data-simple] .xpbar{display:none!important}

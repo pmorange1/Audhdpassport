@@ -18,7 +18,7 @@ vCharter=function(){var T=[["stamps","Stamps"],["coll","Collection"],["visas","V
 
 var _vHob=vHobbies;
 vHobbies=function(){if(hbTab==="treats")return _vHob();
- var tot=0;HOB.forEach(function(h){tot+=S.xp[h.id]||0});var nx=RW.filter(function(r){return!S.claimed[r[0]]})[0],b=bal();
+ var tot=0;HOB.forEach(function(h){tot+=S.xp[h.id]||0});var nx=RW.filter(function(r){return!S.claimed[r[0]]&&!isPeople(r)})[0],b=bal();
  var h='<h1 class="ptitle hb-t">Hobby hub</h1><p class="sub hb-s">Every 60 minutes earns a Stamp. Time also moves you round the world.</p>';
  h+='<div class="hbbal" data-testid="hobby-balance-card"><span class="hb-gem" data-n="'+b+'" data-testid="hobby-balance">'+b+'</span><div><b>'+b+' Mark'+(b===1?"":"s")+' to spend</b><small>'+hm(tot)+' logged in total'+(nx?' · '+(b>=nx[0]?'a treat is ready':(nx[0]-b)+' to the next treat'):'')+'</small><div class="hb-bar"><i style="width:'+(nx?Math.min(100,b/nx[0]*100):100)+'%"></i></div></div><button class="hb-shop" data-a="hb" data-id="treats" data-testid="hobby-treat-shop">Treats</button></div>';
  h+='<div class="hbl">'+HOB.map(function(a){var x=S.xp[a.id]||0,hrs=x/60,dn=a.obj?a.obj.filter(function(o){return hrs>=o.h}).length:0,tt=a.obj?a.obj.length:0,cur=objCurrent(a),op=HBX===a.id,run=S.timer&&S.timer.id===a.id;
@@ -108,3 +108,69 @@ vCasebook=function(){var o=_vCB2();if(cbTab!=="clues")return o;
   .replace(/<h2>Locked deductions \((\d+)\)<\/h2>((?:<div class="goal" style="margin-top:6px"><b>[^<]*<\/b>[^<]*<\/div>)*)/,function(m,n,rows){
    return'<details class="cblk" data-testid="clues-locked"><summary><span class="cblk-i">'+lockIc()+'</span><span class="cblk-t"><b>Locked deductions</b><small>'+n+' waiting on more clues</small></span><svg class="ni cblk-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cblk-b">'+rows.replace(/<div class="goal" style="margin-top:6px"><b>([^<]*)<\/b>([^<]*)<\/div>/g,'<div class="cblk-r"><b>$1</b><small>$2</small></div>')+'</div></details>'});
  return'<div class="cbv clues">'+o+'</div>'};
+
+/* ---- Leg Books ---- */
+function bookOf(i){for(var k=0;k<BOOKS.length;k++)if(i>=BOOKS[k].a&&i<=BOOKS[k].b)return k;return BOOKS.length-1}
+function lapN(){return LAP?Math.floor(S.km/LAP)+1:1}
+function xpTot(){var x=0;HOB.forEach(function(h){x+=S.xp[h.id]||0});return x}
+function bkSnap(part){return{t:Date.now(),km:S.km,xp:xpTot(),pz:Object.keys(S.pz||{}).length,d:today(),part:!!part}}
+function bkSync(){S.bk=S.bk||{};S.bk.done=S.bk.done||{};var i=where(S.km),k=bookOf(i),key=lapN()+":"+k;
+ if(!S.bk.cur){S.bk.cur=key;S.bk.snap=bkSnap(i>BOOKS[k].a||S.km>0);try{save()}catch(e){}return}
+ if(S.bk.cur===key)return;
+ var p=S.bk.cur.split(":"),pl=+p[0],pk=+p[1],nl=lapN();
+ if(nl>pl||(nl===pl&&k>pk)){var sn=S.bk.snap||bkSnap(true),cu=bkSnap(),a=BOOKS[pk],cs={},act=0,j;for(j=a.a;j<=a.b;j++)cs[STOPS[j].c]=1;
+  Object.keys(S.hist||{}).forEach(function(d){var h=S.hist[d];if(d>=sn.d&&h&&h.km>0)act++});
+  S.bk.done[S.bk.cur]={k:pk,t0:sn.t,t1:cu.t,km:Math.round(cu.km-sn.km),stops:a.b-a.a+1,cn:Object.keys(cs).length,hh:Math.round((cu.xp-sn.xp)/6)/10,pz:Math.max(0,cu.pz-sn.pz),act:act,part:!!sn.part};
+  S.bk.fresh=S.bk.cur}
+ S.bk.cur=key;S.bk.snap=bkSnap(false);try{save()}catch(e){}}
+function bkStats(r){var days=Math.max(1,Math.round((r.t1-r.t0)/864e5));
+ return'<div class="bkr-g">'+[[days,days===1?"day":"days"],[nf(r.km),"km"],[r.stops,"stops"],[r.cn,"countries"],[r.hh,"hobby hours"],[r.pz,"puzzles"]].map(function(x){return'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div>'+(r.part?'<small class="bkr-n">Counted from when books were added, so some early days are missing.</small>':'')}
+function bkRecap(key,r,fresh){var b=BOOKS[r.k],nx=BOOKS[r.k+1];
+ return'<div class="bkr'+(fresh?" fresh":"")+'" data-testid="book-recap-'+r.k+'"><small class="eyb">Book '+(r.k+1)+' of '+BOOKS.length+' · complete</small><h3 class="bkr-t">'+esc(b.t)+'</h3><p class="bkr-e">'+esc(b.e)+'</p>'+bkStats(r)
+ +(fresh?'<button class="btn bkr-b" data-a="bkok" data-testid="book-recap-close">'+(nx?'Open Book '+(r.k+2)+': '+esc(nx.t):'Close the book')+'</button>':'')+'</div>'}
+function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.km,s0=CUM[b.a],s1=b.b+1<STOPS.length?CUM[b.b+1]:CUM[b.b],len=Math.max(1,s1-s0),pr=Math.max(0,Math.min(1,(km-s0)/len)),left=Math.max(0,s1-km);
+ var sn=(S.bk&&S.bk.snap)||{t:Date.now(),km:S.km},dd=(Date.now()-sn.t)/864e5,pace=dd>=3&&S.km>sn.km?(S.km-sn.km)/dd:180,wk=Math.max(1,Math.round(left/pace/7));
+ var done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).sort(function(a,c){return a[1].t1-c[1].t1}):[];
+ return'<div class="bkc" data-testid="journey-book-card"><small class="eyb">Book '+(k+1)+' of '+BOOKS.length+'</small><b class="bkc-t" data-testid="journey-book-title">'+esc(b.t)+'</b><span class="bkc-r">'+esc(STOPS[b.a].n)+' → '+esc(STOPS[b.b].n)+'</span><i class="bkc-bar"><i style="width:'+(pr*100).toFixed(1)+'%"></i></i><small class="bkc-m" data-testid="journey-book-left">'+nf(left)+' km left · about '+wk+' week'+(wk===1?'':'s')+' at your pace</small>'
+ +(done.length?'<details class="bkc-d"><summary data-testid="journey-books-done">Finished books · '+done.length+'</summary>'+done.map(function(d){return bkRecap(d[0],d[1],false)}).join("")+'</details>':'')+'</div>'}
+
+/* ---- Story every stop ---- */
+function momText(i){var m=MOMENTS[i]||"",n=STOPS[i].n+".";return m.indexOf(n)===0?m.slice(n.length).trim():m}
+function momKey(i){return lapN()+":"+i}
+
+/* ---- Kinder rewards ---- */
+function isPeople(r){return/georgie|together|date|outing|spa|getaway|partner|family|friend/i.test(String(r[2]))}
+function kindFix(){if(S.kindv)return;S.kindv=1;S.celebs=S.celebs||{};RW.forEach(function(r){if(isPeople(r)&&S.claimed[r[0]]){S.spent=Math.max(0,(S.spent||0)-r[0]);if(!S.celebs[r[0]])S.celebs[r[0]]=today()}});try{save()}catch(e){}}
+function celReady(){S.celebs=S.celebs||{};S.celSeen=S.celSeen||{};return RW.filter(function(r){return isPeople(r)&&(S.mks||0)>=r[0]&&!S.celebs[r[0]]&&!S.celSeen[r[0]]})[0]}
+function celList(){S.celebs=S.celebs||{};var P=RW.filter(isPeople);if(!P.length)return"";
+ return'<h2 class="cel-h">Celebrations</h2><p class="sub">Moments to share, not things to buy. They unlock as your total Marks earned grows, and never cost a single Mark.</p><div class="cel-l" data-testid="celebrations-list">'+P.map(function(r){var on=(S.mks||0)>=r[0],dn=S.celebs[r[0]];
+  return'<div class="cel'+(on?" on":"")+(dn?" dn":"")+'" data-testid="celebration-'+r[0]+'"><span class="cel-e">'+r[1]+'</span><span class="cel-t"><b>'+esc(String(r[2]).replace(/<[^>]*>/g,""))+'</b><small>'+(dn?'Celebrated '+esc(dn):on?'Unlocked at '+r[0]+' Marks earned':'Unlocks at '+r[0]+' Marks earned · '+(r[0]-(S.mks||0))+' to go')+'</small></span>'
+  +(dn?'<span class="cel-ok" aria-label="Celebrated">&#10003;</span>':on?'<button class="tpill cr" data-a="celebdone" data-id="'+r[0]+'" data-testid="celebration-done-'+r[0]+'">We celebrated</button>':'<span class="cel-lk">'+lockIc()+'</span>')+'</div>'}).join("")+'</div>'}
+var _vHobK=vHobbies;
+vHobbies=function(){kindFix();if(hbTab!=="treats")return _vHobK();var o=_vHobK();
+ RW.filter(isPeople).forEach(function(r){var nm=String(r[2]).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");o=o.replace(new RegExp('<div class="card" style="--c:var\\(--gem\\)"><span class="em">[^<]*</span><span><b>'+nm+'</b>[\\s\\S]*?</span></div>'),"")});
+ return o.replace("<h2>Treat shop</h2>",celList()+"<h2>Treat shop</h2>").replace("Treats cost Marks. Claiming spends them, so choose well.","Treats for you and your hobbies cost Marks. Claiming spends them.")};
+
+/* ---- Today: moments, celebrations and book recaps ---- */
+var _ndK=notesDrawer;
+notesDrawer=function(){var i=where(S.km),k=momKey(i),add="";S.momSeen=S.momSeen||{};
+ if(MOMENTS[i]&&!S.momSeen[k])add+='<div class="vgoal mom" style="--c:var(--orange)"><b>At '+esc(STOPS[i].n)+'</b>'+esc(momText(i))+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="momok" data-id="'+k+'" data-testid="today-moment-keep">Keep it</button></div>';
+ var c=celReady();if(c)add+='<div class="vgoal cel-n" style="--c:var(--gold)"><b>Time to celebrate</b>You have passed '+c[0]+' Marks of hobby time. A lovely excuse for: '+esc(String(c[2]).replace(/<[^>]*>/g,""))+'. Nothing is spent.<div class="row" style="margin-top:8px"><button class="btn" data-a="celebdone" data-id="'+c[0]+'" data-testid="today-celebrate-done">We celebrated</button><button class="btn" data-a="celsnooze" data-id="'+c[0]+'" data-testid="today-celebrate-later">Later</button></div></div>';
+ var o=_ndK();if(S.simple)o=o.replace(/<div class="sty-x"><span><b>New in the casebook\.<\/b>[\s\S]*?<\/button><\/div>/,"");
+ if(!add)return o;
+ if(!o)return _ndWrap(add,1);
+ return o.replace('<div class="tnotes-b">','<div class="tnotes-b">'+add).replace(/(data-testid="today-notes-count">)(\d+)/,function(m,a,n){return a+(+n+(add.match(/class="vgoal/g)||[]).length)})};
+function _ndWrap(inner,n){return'<div class="tnotes'+(TNOPEN?" open":"")+'" data-testid="today-notes"><button class="tnotes-h" data-a="tnotes" aria-expanded="'+TNOPEN+'" data-testid="today-notes-toggle"><span class="tnotes-i"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></svg><i data-testid="today-notes-count">'+n+'</i></span><span class="tnotes-t"><b>Letters & notes</b><small>From the road</small></span><svg class="ni tnotes-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+(TNOPEN?'<div class="tnotes-b">'+inner+'</div>':'')+'</div>'}
+var _vTK=vToday;
+vToday=function(){try{bkSync();kindFix()}catch(e){}var o=_vTK(),f=S.bk&&S.bk.fresh&&S.bk.done&&S.bk.done[S.bk.fresh];
+ if(f&&!S.fiveMin){var rc=bkRecap(S.bk.fresh,f,true),ix=o.indexOf('<div class="eh">');o=ix<0?rc+o:o.slice(0,ix)+rc+o.slice(ix)}return o};
+var _vJK=vJourney;
+vJourney=function(){try{bkSync()}catch(e){}var i=where(S.km);
+ return _vJK().replace('<h1 class="ptitle">The journey</h1>','<h1 class="ptitle">The journey</h1>'+bookCard()).replace('<button class="link jnext-j"','<p class="jmom" data-testid="journey-moment">'+esc(momText(i))+'</p><button class="link jnext-j"')};
+
+/* ---- Simple mode ---- */
+var _rdS=render;
+render=function(){var on=!!S.simple;document.documentElement.toggleAttribute("data-simple",on);if(on&&V==="casebook")V="today";if(on&&(ppTab==="visas"||ppTab==="badges"))ppTab="stamps";_rdS();
+ if(on){try{var r=$("rkl"),l=$("lvl"),nm=(S.cfg&&S.cfg.name||"").trim();if(r)r.textContent=nm||"Traveller";if(l)l.textContent="Near "+STOPS[where(S.km)].n}catch(e){}}};
+var _vSetK=vSettings;
+vSettings=function(){return _vSetK().replace('<section class="sgrp" data-testid="settings-group-appearance">',sgrp("Focus",srow("simpletog","","tasks","Simple mode","Just km, Marks and tasks. Hides Clues, Casebook and extra ranks",!!S.simple),"focus")+'<section class="sgrp" data-testid="settings-group-appearance">')};

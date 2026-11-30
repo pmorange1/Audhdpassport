@@ -108,13 +108,13 @@ openModal('<small class="eyb brand">Globetrotter Passport</small><h3 class="wl-t
 rep('function closeModal(){clearInterval(window._cd);', 'function closeModal(){$("modal").classList.remove("welcome");clearInterval(window._cd);')
 
 # ---- map zoom action (restyle) ---------------------------------------------
-rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n if(a==="ppleg"){PPLEG=+id;render();return}\n if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}\n if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}\n if(a==="tmore"){TMOPEN=!TMOPEN;render();return}\n if(a==="jall"){JALL=!JALL;render();return}\n')
+rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n if(a==="ppleg"){PPLEG=+id;render();return}\n if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}\n if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}\n if(a==="tmore"){TMOPEN=!TMOPEN;render();return}\n if(a==="jall"){JALL=!JALL;render();return}\n if(a==="momok"){S.momSeen=S.momSeen||{};S.momSeen[id]=1;save();render();return}\n if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}\n if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}\n if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}\n if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}\n')
 # ---- navy + orange icon ------------------------------------------------------
 rep('fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23fff%27',
     'fill=%27%230b1728%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23f2703f%27')
 
 # ---- streamlined views (overrides placed after the originals) -------------
-VIEWS = (Path(__file__).parent / "views.js").read_text(encoding="utf-8")
+VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("books.js", "moments.js", "views.js"))
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
 
 Path(sys.argv[2]).write_text(src, encoding="utf-8")

@@ -1,0 +1,17 @@
+/* ---- Leg Books: the loop told in 14 books of roughly 6–8 weeks each ---- */
+var BOOKS=[
+ {a:0,b:21,t:"The Envelope",e:"Lisbon's trams squeal downhill as the first book closes. You have a passport, a crew and a pigeon with opinions. Marlowe's first letter is folded inside your coat. The loop has begun, and it began because you started small."},
+ {a:22,b:46,t:"Grey Ink",e:"Snow in Moscow. Somewhere behind you, someone keeps tidying away Marlowe's chalk arrows. You keep finding the one that is left. The towers flickered tonight. Priya says it is nothing. Priya is a very bad liar."},
+ {a:47,b:68,t:"The Department",e:"In Sana'a a kinder letter arrives: 'You are not late. You are here.' The Department has a name now, and a tidy, left-leaning signature. You do not need to fight it. You only need to keep walking."},
+ {a:69,b:80,t:"Salt and Wind",e:"Praia hums with morna as the crew rests. The desert taught you to carry water and go slowly. Sef's tune has a rhythm now. Kofi has filed the Sahara under Large, Respectfully."},
+ {a:81,b:101,t:"The Lighthouse Stamp",e:"Across the river from Kinshasa, Brazzaville waves goodnight. Marlowe's envelope with the lighthouse stamp is open on the table. 'The loop only works if you rest,' she wrote. So tonight, everyone rests."},
+ {a:102,b:115,t:"The Middle of the Map",e:"Jacaranda petals in Harare. You crossed the centre of the continent and Kofi marked it with a tiny star. A man with a briefcase marked A.V. keeps taking the same bus. He always gets off one stop early."},
+ {a:116,b:127,t:"The Tower at the Cape",e:"Port Louis, the last island before Asia. Under Table Mountain a tower came back on, strong and steady. The crew wrote postcards to their future selves. Yours says: 'Whatever you finished was enough.'"},
+ {a:128,b:139,t:"Signals Across the Sky",e:"Astana's lights glitter on the steppe. From Mumbai onwards the towers began answering one another, mountain to mountain. A grey seal on a notice says the Department was here first. It does not matter. You are here now."},
+ {a:140,b:149,t:"The Padlocked Door",e:"A slow evening in Phnom Penh. In Beijing you found one of Marlowe's towers dark, padlocked from the outside. Kofi's new notebook is already full. Seoul had the missing note, briefly. It will come back."},
+ {a:150,b:161,t:"Mostly Sky",e:"Sunset over Manila Bay. 'Being slow is not the same as being stuck,' Marlowe wrote from Kathmandu, and you believed her. Ahead lies the Pacific, which she says is mostly sky."},
+ {a:162,b:179,t:"Islands and Stone Faces",e:"On Easter Island the stone faces look out to sea, and nobody speaks for an hour. A child on Tarawa hummed the missing note. Sef wrote a lullaby with every note in it. The towers are stepping stones now."},
+ {a:180,b:186,t:"The Long Way Home",e:"An opera house in the jungle at Manaus. 'The Americas are the long way home,' Tomas said in Santiago, and smiled. Kofi danced in Buenos Aires. Very carefully, but he danced."},
+ {a:187,b:201,t:"A Left-Leaning Apology",e:"Cool water in a Mérida cenote. In Caracas a grey envelope came with an apology inside, the handwriting leaning left. Only a few towers are still dark. Light, Yuki says, finds its way in everywhere."},
+ {a:202,b:221,t:"Home Was Never the Point",e:"A kettle, a pigeon, a crew. London again. Every tower is lit, and Marlowe's map is complete because you walked it, one small day at a time. Home was never the point. You were."}
+];

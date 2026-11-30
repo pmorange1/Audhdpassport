@@ -745,6 +745,42 @@ details.sdet{box-shadow:none!important;border:0!important;border-top:1px solid v
 .sdet>summary{font-weight:inherit!important}
 .sdet>summary small{font-weight:400!important}
 .jnext-j{display:inline-block;padding:0!important;text-align:left}
+/* ---- Leg books ---- */
+.bkc{margin:0 0 16px;padding:18px 20px;border-radius:var(--r3);border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 7%,var(--surf)),var(--surf))}
+.bkc .eyb{color:var(--gold)}
+.bkc-t{display:block;font:600 26px/1.15 var(--head);margin:2px 0 2px}
+.bkc-r{font-size:13px;color:var(--mute)}
+.bkc-bar{display:block;height:5px;border-radius:9px;background:var(--line);margin:12px 0 8px;overflow:hidden}
+.bkc-bar i{display:block;height:100%;border-radius:inherit;background:var(--gold);transition:width .6s ease}
+.bkc-m{color:var(--mute);font-size:12.5px}
+.bkc-d{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.bkc-d>summary{cursor:pointer;font:700 13px var(--body);color:var(--ink);list-style:none}
+.bkc-d>summary::-webkit-details-marker{display:none}
+.bkc-d .bkr{margin-top:12px;background:var(--bg)}
+.bkr{position:relative;padding:20px;border-radius:var(--r3);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--surf);margin:0 0 16px}
+.bkr.fresh{background:var(--cream);color:var(--cream-ink);border-color:var(--cream);box-shadow:0 24px 44px -28px rgba(0,0,0,.85);animation:sheetup .5s ease both}
+.bkr.fresh .eyb{color:color-mix(in srgb,var(--cream-ink) 65%,transparent)}
+.bkr-t{font:600 28px/1.15 var(--head);margin:4px 0 8px}
+.bkr-e{margin:0 0 14px;font:italic 400 15.5px/1.55 var(--head);opacity:.9}
+.bkr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.bkr-g div{padding:10px 4px;border-radius:14px;background:color-mix(in srgb,currentColor 7%,transparent)}
+.bkr-g b{display:block;font:600 20px var(--head)}
+.bkr-g span{font-size:11.5px;opacity:.75}
+.bkr-n{display:block;margin-top:8px;font-size:11.5px;opacity:.7}
+.bkr-b{width:100%;margin-top:14px;min-height:46px!important;background:var(--cream-ink)!important;color:var(--cream)!important;border:0!important}
+.jmom{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--orange);font:italic 400 14.5px/1.5 var(--head);color:var(--ink);opacity:.9}
+/* ---- Celebrations ---- */
+.cel-l{display:grid;gap:10px;margin-bottom:22px}
+.cel{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:var(--r3);border:1px solid var(--line);background:var(--surf);opacity:.75}
+.cel.on{opacity:1;border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.cel.dn{opacity:.9}
+.cel-e{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--gold) 14%,var(--bg))}
+.cel-t b{display:block;font:600 16px/1.25 var(--head)}
+.cel-t small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.cel-ok{color:var(--green);font-size:20px}
+.cel-lk{color:var(--mute)}.cel-lk .ni{width:18px;height:18px}
+/* ---- Simple mode ---- */
+html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport-tab-visas],html[data-simple] [data-testid=passport-tab-badges],html[data-simple] .xpbar{display:none!important}
 
 </style>
 </head>
@@ -1873,6 +1909,11 @@ function act(a,id,x,el){roll();
  if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}
  if(a==="tmore"){TMOPEN=!TMOPEN;render();return}
  if(a==="jall"){JALL=!JALL;render();return}
+ if(a==="momok"){S.momSeen=S.momSeen||{};S.momSeen[id]=1;save();render();return}
+ if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}
+ if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}
+ if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}
+ if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}
  if(a==="quiet"||a==="focusmode"){a="fivetog"}
  if(a==="ambok"){S.ambientSeen=S.ambientSeen||{};S.ambientSeen[id]=1;save();render();return}
  if(a==="arrok"){S.arrivalSeen=S.arrivalSeen||{};S.arrivalSeen[id]=1;save();render();return}
@@ -2193,6 +2234,250 @@ function shareJourneyCard(){try{var i=where(S.km||0),leg=legOf(i),legName=(LEGS[
 
 
 setInterval(function(){chk();if(roll()){save();render();return}if(V==="today"){var s=document.querySelector(".say");if(s)s.textContent=X(banner())}},60000);
+/* ---- Leg Books: the loop told in 14 books of roughly 6–8 weeks each ---- */
+var BOOKS=[
+ {a:0,b:21,t:"The Envelope",e:"Lisbon's trams squeal downhill as the first book closes. You have a passport, a crew and a pigeon with opinions. Marlowe's first letter is folded inside your coat. The loop has begun, and it began because you started small."},
+ {a:22,b:46,t:"Grey Ink",e:"Snow in Moscow. Somewhere behind you, someone keeps tidying away Marlowe's chalk arrows. You keep finding the one that is left. The towers flickered tonight. Priya says it is nothing. Priya is a very bad liar."},
+ {a:47,b:68,t:"The Department",e:"In Sana'a a kinder letter arrives: 'You are not late. You are here.' The Department has a name now, and a tidy, left-leaning signature. You do not need to fight it. You only need to keep walking."},
+ {a:69,b:80,t:"Salt and Wind",e:"Praia hums with morna as the crew rests. The desert taught you to carry water and go slowly. Sef's tune has a rhythm now. Kofi has filed the Sahara under Large, Respectfully."},
+ {a:81,b:101,t:"The Lighthouse Stamp",e:"Across the river from Kinshasa, Brazzaville waves goodnight. Marlowe's envelope with the lighthouse stamp is open on the table. 'The loop only works if you rest,' she wrote. So tonight, everyone rests."},
+ {a:102,b:115,t:"The Middle of the Map",e:"Jacaranda petals in Harare. You crossed the centre of the continent and Kofi marked it with a tiny star. A man with a briefcase marked A.V. keeps taking the same bus. He always gets off one stop early."},
+ {a:116,b:127,t:"The Tower at the Cape",e:"Port Louis, the last island before Asia. Under Table Mountain a tower came back on, strong and steady. The crew wrote postcards to their future selves. Yours says: 'Whatever you finished was enough.'"},
+ {a:128,b:139,t:"Signals Across the Sky",e:"Astana's lights glitter on the steppe. From Mumbai onwards the towers began answering one another, mountain to mountain. A grey seal on a notice says the Department was here first. It does not matter. You are here now."},
+ {a:140,b:149,t:"The Padlocked Door",e:"A slow evening in Phnom Penh. In Beijing you found one of Marlowe's towers dark, padlocked from the outside. Kofi's new notebook is already full. Seoul had the missing note, briefly. It will come back."},
+ {a:150,b:161,t:"Mostly Sky",e:"Sunset over Manila Bay. 'Being slow is not the same as being stuck,' Marlowe wrote from Kathmandu, and you believed her. Ahead lies the Pacific, which she says is mostly sky."},
+ {a:162,b:179,t:"Islands and Stone Faces",e:"On Easter Island the stone faces look out to sea, and nobody speaks for an hour. A child on Tarawa hummed the missing note. Sef wrote a lullaby with every note in it. The towers are stepping stones now."},
+ {a:180,b:186,t:"The Long Way Home",e:"An opera house in the jungle at Manaus. 'The Americas are the long way home,' Tomas said in Santiago, and smiled. Kofi danced in Buenos Aires. Very carefully, but he danced."},
+ {a:187,b:201,t:"A Left-Leaning Apology",e:"Cool water in a Mérida cenote. In Caracas a grey envelope came with an apology inside, the handwriting leaning left. Only a few towers are still dark. Light, Yuki says, finds its way in everywhere."},
+ {a:202,b:221,t:"Home Was Never the Point",e:"A kettle, a pigeon, a crew. London again. Every tower is lit, and Marlowe's map is complete because you walked it, one small day at a time. Home was never the point. You were."}
+];
+
+/* ---- Story Every Stop: one hand-written moment per stop (index-aligned with STOPS) ---- */
+var MOMENTS=[
+"London. Tomas tucks a spare stamp into your passport 'for courage'. The pigeon has already eaten the corner of the map.",
+"Edinburgh. Fog sits on the castle like a lid. Kofi files it under Weather, Dramatic, and looks pleased.",
+"Dublin. Sef busks outside a post office and plays a tune with one note missing. He says the note is 'on its way'.",
+"Tórshavn. Grass on the roofs, sheep on the grass. Yuki waves at a lighthouse and it blinks back, twice.",
+"Reykjavik. Steam rises from the pavement. Priya holds up a receiver and hears, very faintly, someone humming.",
+"Nuuk. Coloured houses against white hills. Lucía trades a jar of soup for a story about a woman with a compass.",
+"Oslo. Tomas finds a letter in the poste restante with your name on it. It is blank, except for a fingerprint in grey ink.",
+"Stockholm. Islands everywhere. Kofi insists on counting them and gives up kindly at four hundred.",
+"Helsinki. A sauna, then the sea. Priya says the cold is 'very good for the signal'. Nobody asks what she means.",
+"Tallinn. Old walls, new coffee. A shopkeeper says a tall woman bought a map here once and paid in stamps.",
+"Riga. The market lives in old airship hangars. The pigeon claims one entire hangar as its office.",
+"Vilnius. Sef finds a street piano and almost plays the missing note. Almost. He laughs and buys you a pastry instead.",
+"Warsaw. Rebuilt brick by brick from old paintings. Kofi goes quiet. 'Archives can bring a city back,' he says.",
+"Berlin. A wall that is mostly gone. Priya tests a radio mast. It answers in a voice that sounds like Marlowe's.",
+"Copenhagen. Bicycles, harbour baths, cinnamon. Lucía declares the cinnamon 'a serious contender'.",
+"Amsterdam. Canals and narrow stairs. Tomas carries the mail up four floors and does not complain once. Remarkable.",
+"Brussels. A grand square of gold. A clerk with grey cuffs watches you from a café, then leaves without paying.",
+"Luxembourg City. Cliffs, bridges and a tiny, tidy country. Kofi feels very at home here.",
+"Paris. Marlowe's first letter waits at a bookshop. Yuki reads it aloud by the river, slowly, twice.",
+"Andorra la Vella. Mountains on every side. The pigeon refuses the cable car and flies alongside it, smug.",
+"Madrid. Late dinners and later stars. Lucía cooks for twelve strangers, who become slightly fewer strangers.",
+"Lisbon. Yellow trams and sad, lovely songs. Sef hears the missing note in a fado and cries a little. It is fine.",
+"Monaco. Very shiny. Tomas checks his cap is straight. Kofi checks the prices and sits down.",
+"Bern. A bear park and a clock with dancing figures. Priya notes the clock is exactly six minutes and seven seconds slow.",
+"Vaduz. A castle on a hill over a very small capital. A postmark here is dated tomorrow. The postmaster shrugs.",
+"Vienna. Waltzes, cake, a library like a cathedral. Kofi asks to live there. The librarian says, gently, no.",
+"Prague. A hundred spires. A grey envelope is pinned to the astronomical clock. Nobody saw who put it there.",
+"Bratislava. A castle like an upturned table. Lucía finds wild garlic and is unbearable about it all day.",
+"Budapest. Thermal baths under domes. You float. Yuki says floating counts as a task. Yuki is wrong, but kind.",
+"Ljubljana. A dragon bridge and a green river. The pigeon tries to fight a stone dragon. Draw.",
+"Zagreb. A museum of broken relationships. Tomas donates an old bus ticket and refuses to explain.",
+"Rome. Ruins, fountains, a hundred cats. Sef plays by a fountain and the cats sit in a row. A small, strict audience.",
+"Vatican City. The smallest country, the largest ceilings. Kofi whispers for an hour without noticing.",
+"City of San Marino. Three towers on a ridge. Priya climbs all three and comes down very quiet.",
+"Valletta. Golden stone, blue harbour. The crew splits for a day. Tomas says some roads are walked alone. Then he buys everyone ice cream.",
+"Sarajevo. Coffee poured slowly, the proper way. The city teaches patience. Lucía takes notes.",
+"Podgorica. A small river city between mountains. A man in a grey coat asks the time, and does not wait for the answer.",
+"Tirana. Painted apartment blocks in bright stripes. Sef says the colours are 'basically chords'.",
+"Skopje. Statues on statues. Kofi tries to catalogue them and needs a lie-down.",
+"Athens. The Acropolis at dawn. Yuki says the oldest lights are the ones people keep relighting.",
+"Istanbul. Two continents, one ferry. Tomas delivers a parcel to Asia and is back for tea in Europe.",
+"Sofia. Golden domes and mineral springs you can drink in the street. Priya fills every bottle she owns.",
+"Bucharest. Wide boulevards and one enormous palace. A grey seal has been pressed into the wax of your newest letter.",
+"Chișinău. Wine cellars that run for miles. Kofi gets lost on purpose, then on accident.",
+"Kyiv. Golden domes over a wide river. Lucía shares a loaf with a babushka who shares a recipe back.",
+"Minsk. Very tidy streets. Somebody has swept away the chalk arrows Marlowe left. Only one remains, pointing east.",
+"Moscow. Snow on red walls. The towers on the map flicker once. Priya frowns and says nothing, which is worse.",
+"Rostov-on-Don. A long river going south. Tomas takes a riverboat and naps on the post sacks. Earned.",
+"Tbilisi. Sulphur baths and balconies. A letter from the Department arrives, signed only with a tidy, left-leaning A.",
+"Yerevan. Pink stone and a snowy mountain on the horizon. Yuki says some lights are just very patient mountains.",
+"Baku. Old walls, flame towers, wind. The wind steals your map. The pigeon returns it, slightly damper.",
+"Ankara. A calm, high capital. Kofi visits an archive and comes out with three new friends and a stamp.",
+"Adana. Kebabs, rivers, heat. Lucía is invited into a kitchen and emerges hours later, transformed.",
+"Nicosia. A city with a line through it. Sef plays on one side; someone hums back from the other.",
+"Beirut. Sea, cafés, music late into the night. Marlowe's handwriting appears on a menu. She liked the lentils.",
+"Damascus. One of the oldest cities in the world. The crew walks slowly through it, as you should.",
+"Amman. Seven hills and sweet tea. Priya's receiver picks up a pattern: short, long, short. A tower is listening.",
+"Ramallah / East Jerusalem. Old stone, olive trees, long memories. Tomas carries letters for families and is quiet all day.",
+"Baghdad. The river Tigris and the Street of Booksellers. Kofi buys a book older than his grandmother.",
+"Tehran. Mountains behind the city. A tower on Priya's map comes back on, briefly, like someone blinking awake.",
+"Shiraz. Poets, gardens, pink mosques. Sef finds the missing note in a poem, but not in the tune. Progress.",
+"Kuwait City. Tall towers by a flat sea. Yuki counts the lights on the water and loses count happily.",
+"Manama. Pearls, markets and a tree that grows in the desert with no clear water. Lucía calls it 'very motivated'.",
+"Doha. Dunes meet glass. Tomas rides in a cool car for once and pretends he hates it.",
+"Abu Dhabi. White marble and a long coast. The pigeon finds the shadiest spot and refuses to leave.",
+"Muscat. Mountains drop into the sea. A fisherman says a woman sailed from here with a tin of tea and no map.",
+"Riyadh. Desert city of fast roads and slow dates. Kofi files the dates under Food, Excellent.",
+"Jeddah. Coral houses on the Red Sea. Priya's receiver hums a chord. Sef hums it back. It almost fits.",
+"Sana'a. Tall houses with white-iced windows. A kinder letter arrives. Marlowe writes, 'You are not late. You are here.'",
+"Djibouti. Salt lakes and hot wind. Africa begins with a long, quiet road. Nothing is asked of you today.",
+"Asmara. Old cafés and old cinemas. Tomas watches a film twice because the usher was so polite.",
+"Khartoum. Where two Niles meet. Yuki says rivers are just slow letters to the sea.",
+"Cairo. Pyramids at the edge of the city. The crew meets someone who knew Marlowe, and loved her. They talk until dark.",
+"Benghazi. A long Mediterranean shore. The pigeon chases waves and loses to all of them.",
+"Tripoli. A walled old town by the sea. Kofi finds a ledger with Marlowe's route copied out in someone else's tidy hand.",
+"Tunis. Blue doors and white walls. Lucía buys harissa in a quantity described as 'concerning'.",
+"Algiers. A white city on steep hills. Priya climbs to the top and the map gets a stronger signal.",
+"Oran. Music in the streets. Sef learns a rhythm that fits the gap in his tune like a key in a lock.",
+"Rabat. Ocean, gardens and a tower that was never finished. Yuki likes unfinished towers. 'Room to grow,' she says.",
+"Nouakchott. Where the desert meets the Atlantic. Tomas posts a letter in a box that is half sand.",
+"Praia. Islands in the Atlantic. The crew rests for a day of morna music and slow fish stew. This counts as progress.",
+"Dakar. Colourful boats and a city at the tip of Africa. Marlowe's next envelope is waiting, stamped with a lighthouse.",
+"Banjul. A small, friendly river capital. A boy teaches the pigeon a trick. The pigeon will not show anyone else.",
+"Bissau. Cashew trees and a slow harbour. Kofi naps under a tree and dreams in alphabetical order.",
+"Conakry. Rain like a drum. Sef records it. 'Free percussion,' he says.",
+"Freetown. Green hills and a famous old cotton tree. Tomas leaves a thank-you note in its roots.",
+"Monrovia. Ocean wind and a long beach. Priya's map shows a tower due north. Not on any official chart.",
+"Yamoussoukro. A huge basilica in a quiet town. Your footsteps echo. Yuki says echoes are just company.",
+"Bamako. The Niger river and music everywhere. Sef jams with a kora player until the stars come out.",
+"Ouagadougou. A film festival city. The crew watches a film about a postman. Tomas is moved.",
+"Accra. Markets, music and fresh pineapple. Lucía is offered a job. She is tempted. She stays.",
+"Lomé. A beach city with a fetish market. Kofi buys a very small, very serious wooden owl.",
+"Porto-Novo. Coloured houses and old trees. A grey envelope here has been opened, then carefully resealed.",
+"Niamey. The Niger again, wider now. The giraffes nearby ignore you completely. Restful.",
+"Abuja. A rock rises over the city like a sleeping giant. Priya says the signal 'sleeps there too'.",
+"N'Djamena. Heat and a slow river. Tomas carries water for the crew and gives the pigeon the first sip.",
+"Yaoundé. Seven hills and green everywhere. Yuki finds a lamp shop and buys one bulb, for later.",
+"Malabo. A volcanic island. The crew climbs a little way and decides that is enough. It is.",
+"São Tomé. Cocoa trees and quiet beaches. Lucía makes hot chocolate from scratch. Morale: very high.",
+"Libreville. Forests that reach the sea. Marlowe's margin note reads: 'The loop only works if you rest.'",
+"Brazzaville. A river so wide you can see another capital across it. You wave. Kinshasa waves back.",
+"Kinshasa. A huge, loud, joyful city. Sef plays to a crowd who dance. He forgets the missing note entirely.",
+"Kisangani. Deep in the forest on a great river. Tomas trades post for fruit, and wins.",
+"Bangui. A river capital in the middle of the continent. Kofi marks the exact centre of his map with a tiny star.",
+"Juba. A young capital. Priya fixes a radio for a café and they name a coffee after her.",
+"Addis Ababa. High up, cool air, coffee ceremonies. Lucía learns the ceremony and keeps it forever.",
+"Mogadishu. White sand and a long coast. The pigeon finds a whole flock of cousins and has a lovely time.",
+"Nairobi. City at the edge of a national park. Yuki sees a giraffe silhouetted against a lighthouse sky.",
+"Kampala. Seven hills and green tea. A man with a briefcase marked A.V. takes the same bus and gets off early.",
+"Kigali. Clean streets and green hills. The crew walks all day without hurry. It feels like healing.",
+"Gitega. A quiet capital of drums. Sef is given a lesson and his tune grows a rhythm.",
+"Dodoma. Dry hills and a calm town. Kofi writes a long letter home and actually sends it.",
+"Zanzibar. Spice island. Lucía nearly faints with joy in the spice market. Tomas holds the basket.",
+"Lilongwe. A lake nearby like a sea. Yuki watches the fishing lamps at night: hundreds of tiny lighthouses.",
+"Lusaka. A busy, friendly city. Priya swaps radio parts with a teenager who knows more than she does.",
+"Harare. Jacaranda trees in purple bloom. Marlowe's letter: 'Whatever you finish today is enough.'",
+"Gaborone. Desert edge and big skies. Kofi counts stars and, for once, does not try to file them.",
+"Windhoek. Red dunes far away and cool evenings. Tomas tells a ghost story about a lost parcel.",
+"Luanda. A long bay and a lively shore. Sef plays by the water and a whole family sings along.",
+"Cape Town. A flat mountain with a tablecloth of cloud. A tower switches on here, strong and steady. Priya cheers.",
+"Pretoria. Purple trees in spring. A Department clerk leaves a pamphlet: 'Appropriate Behaviour For Travellers'. You ignore it.",
+"Maseru. A kingdom in the clouds. The air is thin. Everyone moves gently, as they should.",
+"Mbabane. Green valleys and a small, kind capital. The pigeon is given a tiny hat. It keeps it.",
+"Maputo. Old railway station, fresh prawns. Lucía cooks on the beach for the whole crew.",
+"Antananarivo. Lemurs nearby and hills in the city. Kofi is stared at by a lemur and stares back. A draw.",
+"Moroni. A volcano island scented with ylang-ylang. Yuki smells it and says, 'That is what light smells like.'",
+"Victoria. The smallest capital, big granite rocks. Tomas swims, for the first time in years. He was missing it.",
+"Port Louis. A last island before Asia. The crew writes postcards to themselves from the end of Africa.",
+"Malé. A city on a coral island. The sea is everywhere. Priya's receiver goes silent, peacefully.",
+"Sri Jayawardenepura Kotte. A long name for a calm city. Sef tries to make it a song and nearly succeeds.",
+"Mumbai. Trains, sea wind, a million stories. The Signal Towers start answering one another across the sky.",
+"New Delhi. Gardens, forts and traffic like music. Lucía learns three breads and teaches them to Tomas, badly.",
+"Islamabad. A green, calm city at the foot of hills. Yuki climbs at dusk and watches the lights come on.",
+"Kabul. Mountains around an old city. Kofi finds a garden that has been tended for five hundred years.",
+"Ashgabat. White marble everywhere. Tomas keeps checking his boots for dust. There is none.",
+"Tashkent. Blue tiles and a market under a dome. Priya buys a teapot because the pattern 'looks like a circuit'.",
+"Dushanbe. Mountains and a huge flag. Sef plays in a teahouse and a grandfather corrects his tempo, kindly.",
+"Bishkek. Snow peaks above leafy streets. Yuki says mountains are just slow lighthouses. She has a theme.",
+"Almaty. Apples, mountains, ski lifts. Lucía makes an apple cake that Kofi files under Life, Better.",
+"Astana. A futuristic city on the steppe. A grey seal on a government notice. The Department has been here.",
+"Ulaanbaatar. Gers on the hills, wide open sky. The crew sleeps in a ger. The pigeon sleeps on Tomas.",
+"Beijing. Old hutongs and an old wall. Priya finds one of Marlowe's towers, dark, with a padlock on the door.",
+"Shanghai. A river of lights. Kofi photographs the skyline and labels it 'the opposite of an archive'.",
+"Hong Kong. Harbour ferries, steep streets, dim sum. Tomas delivers a parcel up a staircase that never ends.",
+"Pyongyang. Very quiet streets. The crew speaks softly and walks on. Some places ask for listening, not talking.",
+"Seoul. Palaces and night markets. Sef plays a song with the missing note in it. Then he loses it again.",
+"Tokyo. Neon, temples, perfect trains. A postmark dated tomorrow arrives, exactly on time.",
+"Hanoi. Scooters, lakes and very strong coffee. Lucía and Priya argue about coffee for an hour, happily.",
+"Vientiane. A slow Mekong evening. Monks walk at dawn. Yuki walks with them for a while, quietly.",
+"Phnom Penh. River palaces and a kind market. Kofi buys a notebook for the case and fills it in a day.",
+"Bangkok. Floating markets and golden temples. The pigeon is offered sticky rice and becomes a different bird.",
+"Naypyidaw. Enormous empty roads. Tomas jogs down the middle of one, just because he can.",
+"Dhaka. Rivers, rickshaws and colour everywhere. Sef records the bells and builds a beat from them.",
+"Thimphu. A capital with no traffic lights. Yuki approves of a city that trusts people to take turns.",
+"Kathmandu. Prayer flags and temples, mountains watching. Marlowe's letter: 'Being slow is not the same as being stuck.'",
+"Kuala Lumpur. Twin towers lit like signal masts. Priya swears they hum back at her receiver.",
+"Singapore. Gardens like a future forest. Lucía eats at a hawker centre and has to sit down afterwards.",
+"Bandar Seri Begawan. A water village on stilts. Tomas delivers post by boat and is delighted all day.",
+"Jakarta. A huge, busy city by the sea. Kofi finds an old Dutch map with an extra island drawn in pencil.",
+"Surabaya. A port city of heroes. A man in a grey coat buys the last pencil from the same shop. Hmm.",
+"Dili. A small capital by a blue bay. The crew swims, then sits, then swims. The schedule is excellent.",
+"Manila. Jeepneys and sunsets over the bay. A letter from Marlowe says the Pacific is 'mostly sky'.",
+"Ngerulmud. A tiny capital on a green island. The Pacific begins. Priya's map shows towers like stepping stones.",
+"Palikir. Rain forest and ruins of stone cities. Kofi is silent with respect for a whole afternoon.",
+"Majuro. A ring of coral around a lagoon. The loop, Yuki says, has always been shaped like an island.",
+"Yaren. The smallest nation of all, one road round. You walk it before lunch. Tomas applauds.",
+"South Tarawa. A thin island between ocean and lagoon. Sef plays the tune and a child hums the missing note.",
+"Funafuti. Barely above the sea. The crew is very gentle here. They leave only footprints and thank-yous.",
+"Suva. Green hills and kava ceremonies. Lucía is honoured to be asked to help with the bowl.",
+"Port Vila. Blue holes and a volcano nearby. The pigeon sees lava from far away and is not impressed.",
+"Honiara. Quiet beaches and old stories. Tomas finds a wartime letter in a museum and reads it twice.",
+"Port Moresby. Mountains and many languages. Kofi starts a list of greetings and runs out of notebook.",
+"Darwin. Crocodile country and lightning storms. Priya films the lightning: a whole sky of signals.",
+"Perth. Long beaches and the Indian Ocean. The crew watches the sun set into the sea, together.",
+"Canberra. A planned capital round a lake. Kofi approves of a city with a filing system.",
+"Sydney. The harbour, the bridge, the sails. Marlowe was seen here, years ago, sketching the light.",
+"Wellington. Wind, ferries and good coffee. Yuki climbs to the lighthouse and stays until dark.",
+"Nuku'alofa. A kingdom of islands. Lucía is taught to cook in an earth oven. It takes all day. Worth it.",
+"Apia. Waterfalls and slow afternoons. Sef writes a lullaby. It has every note in it, finally.",
+"Easter Island. Stone faces look out to sea. The crew sits among them and nobody says anything for an hour.",
+"Santiago. The Andes behind the city. Tomas says the Americas are 'the long way home', and smiles.",
+"Buenos Aires. Tango in the streets. Lucía dances. Kofi refuses. Then he dances, very carefully.",
+"Montevideo. A long river beach. Priya fixes a lighthouse radio and the keeper gives her a medal he made himself.",
+"Asunción. Hot afternoons and harp music. Sef learns the harp and the missing note has a new home.",
+"Sucre. A white city in the mountains. The thin air makes everyone slow. Slowness, again, is allowed.",
+"Brasília. A city shaped like a plane. Tomas pretends to fly the whole way through it.",
+"Manaus. An opera house in the middle of the jungle. Yuki says this is the strangest lighthouse yet.",
+"Lima. Ceviche and cliffs. Lucía is moved to tears by a lime. She would like that on record.",
+"Cusco. Inca walls that fit with no mortar. Kofi says that is how a good archive should work.",
+"Quito. On the equator, half and half. The pigeon stands in both hemispheres and seems proud.",
+"Bogotá. High, cool and full of street art. Sef paints a note on a wall and signs it with a pigeon.",
+"Caracas. Mountains over a busy city. A grey envelope comes with an apology inside. The handwriting leans left.",
+"Georgetown. Wooden houses and a slow brown river. Tomas posts a letter in a tree-shaded box. Lovely.",
+"Paramaribo. Painted wooden city by the river. Priya's map shows only a few dark towers left.",
+"Panama City. Ships climbing through locks. The crew watches for an hour. It is extremely satisfying.",
+"San José. Cloud forests and coffee. Lucía says this is the coffee to end arguments. Priya disagrees, happily.",
+"Managua. Lakes and volcanoes. Yuki finds a lighthouse on a lake and calls it a very brave idea.",
+"Tegucigalpa. Hills and narrow streets. The pigeon finds a balcony and holds court.",
+"San Salvador. Volcano views and pupusas. Lucía is immediately in love with pupusas.",
+"Guatemala City. Markets full of colour. Kofi buys a woven bag big enough to hold the whole case.",
+"Belmopan. A small, green capital. Tomas says small places are best for listening. He is right.",
+"Mérida. Yellow streets and cool cenotes. You swim in a cave. Yuki says light finds its way in everywhere.",
+"Mexico City. Huge, warm, loud, wonderful. Marlowe's letter: 'Almost home. Home was never the point. You were.'",
+"Havana. Old cars and music at every corner. Sef plays the whole tune at last. People stop to listen.",
+"Nassau. Turquoise water and pink sand. The pigeon takes a holiday. Nobody blames it.",
+"Kingston. Reggae, mountains and good food. Sef and a local band play until morning.",
+"Port-au-Prince. Painted buses and proud art. Kofi buys a painting of a lighthouse for Yuki.",
+"Santo Domingo. The oldest streets in the Americas. Tomas walks them slowly, carrying nothing at all.",
+"Basseterre. A tiny island nation. The crew rests on the beach and declares the day officially lovely.",
+"St. John's. A beach for every day of the year, they say. Lucía tries three. Methodically.",
+"Roseau. Waterfalls and a boiling lake. Priya measures the steam and gets a signal from it. Somehow.",
+"Castries. Two green peaks by the sea. Yuki says they look like a pair of lighthouses that forgot their lamps.",
+"Kingstown. Volcano and boats. The crew writes a group letter to Marlowe and posts it with no address.",
+"Bridgetown. Flying fish and sea breeze. Tomas teaches the pigeon to wait at a post box. It mostly works.",
+"St. George's. Spice island again, smelling of nutmeg. Lucía is overjoyed. Spices bookend the trip.",
+"Port of Spain. Steel pans everywhere. Sef plays the missing note on a steel pan. It was here all along.",
+"Houston. Big skies and a space centre. Priya looks up at the stars and says, 'That is the biggest tower.'",
+"Washington, D.C. Monuments and museums. Kofi visits the biggest library he has ever seen and is speechless.",
+"New York. Skyline, subway, everything at once. The towers on the map are almost all lit now.",
+"Ottawa. A canal and a quiet parliament. Yuki says the end of a road is just a lighthouse you can walk to.",
+"Halifax. The last harbour. Tomas sorts the final sack of post. One letter is addressed to you, in your own handwriting.",
+"London. Home. The crew is here, and the pigeon, and a kettle. Marlowe's map is complete because you walked it."
+];
+
 /* ---- Streamlined Passport, Hobbies and Casebook views (restyle) ---- */
 var PPLEG=-1,HBX=null;
 function lockIc(){return'<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'}
@@ -2213,7 +2498,7 @@ vCharter=function(){var T=[["stamps","Stamps"],["coll","Collection"],["visas","V
 
 var _vHob=vHobbies;
 vHobbies=function(){if(hbTab==="treats")return _vHob();
- var tot=0;HOB.forEach(function(h){tot+=S.xp[h.id]||0});var nx=RW.filter(function(r){return!S.claimed[r[0]]})[0],b=bal();
+ var tot=0;HOB.forEach(function(h){tot+=S.xp[h.id]||0});var nx=RW.filter(function(r){return!S.claimed[r[0]]&&!isPeople(r)})[0],b=bal();
  var h='<h1 class="ptitle hb-t">Hobby hub</h1><p class="sub hb-s">Every 60 minutes earns a Stamp. Time also moves you round the world.</p>';
  h+='<div class="hbbal" data-testid="hobby-balance-card"><span class="hb-gem" data-n="'+b+'" data-testid="hobby-balance">'+b+'</span><div><b>'+b+' Mark'+(b===1?"":"s")+' to spend</b><small>'+hm(tot)+' logged in total'+(nx?' · '+(b>=nx[0]?'a treat is ready':(nx[0]-b)+' to the next treat'):'')+'</small><div class="hb-bar"><i style="width:'+(nx?Math.min(100,b/nx[0]*100):100)+'%"></i></div></div><button class="hb-shop" data-a="hb" data-id="treats" data-testid="hobby-treat-shop">Treats</button></div>';
  h+='<div class="hbl">'+HOB.map(function(a){var x=S.xp[a.id]||0,hrs=x/60,dn=a.obj?a.obj.filter(function(o){return hrs>=o.h}).length:0,tt=a.obj?a.obj.length:0,cur=objCurrent(a),op=HBX===a.id,run=S.timer&&S.timer.id===a.id;
@@ -2303,6 +2588,72 @@ vCasebook=function(){var o=_vCB2();if(cbTab!=="clues")return o;
   .replace(/<h2>Locked deductions \((\d+)\)<\/h2>((?:<div class="goal" style="margin-top:6px"><b>[^<]*<\/b>[^<]*<\/div>)*)/,function(m,n,rows){
    return'<details class="cblk" data-testid="clues-locked"><summary><span class="cblk-i">'+lockIc()+'</span><span class="cblk-t"><b>Locked deductions</b><small>'+n+' waiting on more clues</small></span><svg class="ni cblk-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="cblk-b">'+rows.replace(/<div class="goal" style="margin-top:6px"><b>([^<]*)<\/b>([^<]*)<\/div>/g,'<div class="cblk-r"><b>$1</b><small>$2</small></div>')+'</div></details>'});
  return'<div class="cbv clues">'+o+'</div>'};
+
+/* ---- Leg Books ---- */
+function bookOf(i){for(var k=0;k<BOOKS.length;k++)if(i>=BOOKS[k].a&&i<=BOOKS[k].b)return k;return BOOKS.length-1}
+function lapN(){return LAP?Math.floor(S.km/LAP)+1:1}
+function xpTot(){var x=0;HOB.forEach(function(h){x+=S.xp[h.id]||0});return x}
+function bkSnap(part){return{t:Date.now(),km:S.km,xp:xpTot(),pz:Object.keys(S.pz||{}).length,d:today(),part:!!part}}
+function bkSync(){S.bk=S.bk||{};S.bk.done=S.bk.done||{};var i=where(S.km),k=bookOf(i),key=lapN()+":"+k;
+ if(!S.bk.cur){S.bk.cur=key;S.bk.snap=bkSnap(i>BOOKS[k].a||S.km>0);try{save()}catch(e){}return}
+ if(S.bk.cur===key)return;
+ var p=S.bk.cur.split(":"),pl=+p[0],pk=+p[1],nl=lapN();
+ if(nl>pl||(nl===pl&&k>pk)){var sn=S.bk.snap||bkSnap(true),cu=bkSnap(),a=BOOKS[pk],cs={},act=0,j;for(j=a.a;j<=a.b;j++)cs[STOPS[j].c]=1;
+  Object.keys(S.hist||{}).forEach(function(d){var h=S.hist[d];if(d>=sn.d&&h&&h.km>0)act++});
+  S.bk.done[S.bk.cur]={k:pk,t0:sn.t,t1:cu.t,km:Math.round(cu.km-sn.km),stops:a.b-a.a+1,cn:Object.keys(cs).length,hh:Math.round((cu.xp-sn.xp)/6)/10,pz:Math.max(0,cu.pz-sn.pz),act:act,part:!!sn.part};
+  S.bk.fresh=S.bk.cur}
+ S.bk.cur=key;S.bk.snap=bkSnap(false);try{save()}catch(e){}}
+function bkStats(r){var days=Math.max(1,Math.round((r.t1-r.t0)/864e5));
+ return'<div class="bkr-g">'+[[days,days===1?"day":"days"],[nf(r.km),"km"],[r.stops,"stops"],[r.cn,"countries"],[r.hh,"hobby hours"],[r.pz,"puzzles"]].map(function(x){return'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div>'+(r.part?'<small class="bkr-n">Counted from when books were added, so some early days are missing.</small>':'')}
+function bkRecap(key,r,fresh){var b=BOOKS[r.k],nx=BOOKS[r.k+1];
+ return'<div class="bkr'+(fresh?" fresh":"")+'" data-testid="book-recap-'+r.k+'"><small class="eyb">Book '+(r.k+1)+' of '+BOOKS.length+' · complete</small><h3 class="bkr-t">'+esc(b.t)+'</h3><p class="bkr-e">'+esc(b.e)+'</p>'+bkStats(r)
+ +(fresh?'<button class="btn bkr-b" data-a="bkok" data-testid="book-recap-close">'+(nx?'Open Book '+(r.k+2)+': '+esc(nx.t):'Close the book')+'</button>':'')+'</div>'}
+function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.km,s0=CUM[b.a],s1=b.b+1<STOPS.length?CUM[b.b+1]:CUM[b.b],len=Math.max(1,s1-s0),pr=Math.max(0,Math.min(1,(km-s0)/len)),left=Math.max(0,s1-km);
+ var sn=(S.bk&&S.bk.snap)||{t:Date.now(),km:S.km},dd=(Date.now()-sn.t)/864e5,pace=dd>=3&&S.km>sn.km?(S.km-sn.km)/dd:180,wk=Math.max(1,Math.round(left/pace/7));
+ var done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).sort(function(a,c){return a[1].t1-c[1].t1}):[];
+ return'<div class="bkc" data-testid="journey-book-card"><small class="eyb">Book '+(k+1)+' of '+BOOKS.length+'</small><b class="bkc-t" data-testid="journey-book-title">'+esc(b.t)+'</b><span class="bkc-r">'+esc(STOPS[b.a].n)+' → '+esc(STOPS[b.b].n)+'</span><i class="bkc-bar"><i style="width:'+(pr*100).toFixed(1)+'%"></i></i><small class="bkc-m" data-testid="journey-book-left">'+nf(left)+' km left · about '+wk+' week'+(wk===1?'':'s')+' at your pace</small>'
+ +(done.length?'<details class="bkc-d"><summary data-testid="journey-books-done">Finished books · '+done.length+'</summary>'+done.map(function(d){return bkRecap(d[0],d[1],false)}).join("")+'</details>':'')+'</div>'}
+
+/* ---- Story every stop ---- */
+function momText(i){var m=MOMENTS[i]||"",n=STOPS[i].n+".";return m.indexOf(n)===0?m.slice(n.length).trim():m}
+function momKey(i){return lapN()+":"+i}
+
+/* ---- Kinder rewards ---- */
+function isPeople(r){return/georgie|together|date|outing|spa|getaway|partner|family|friend/i.test(String(r[2]))}
+function kindFix(){if(S.kindv)return;S.kindv=1;S.celebs=S.celebs||{};RW.forEach(function(r){if(isPeople(r)&&S.claimed[r[0]]){S.spent=Math.max(0,(S.spent||0)-r[0]);if(!S.celebs[r[0]])S.celebs[r[0]]=today()}});try{save()}catch(e){}}
+function celReady(){S.celebs=S.celebs||{};S.celSeen=S.celSeen||{};return RW.filter(function(r){return isPeople(r)&&(S.mks||0)>=r[0]&&!S.celebs[r[0]]&&!S.celSeen[r[0]]})[0]}
+function celList(){S.celebs=S.celebs||{};var P=RW.filter(isPeople);if(!P.length)return"";
+ return'<h2 class="cel-h">Celebrations</h2><p class="sub">Moments to share, not things to buy. They unlock as your total Marks earned grows, and never cost a single Mark.</p><div class="cel-l" data-testid="celebrations-list">'+P.map(function(r){var on=(S.mks||0)>=r[0],dn=S.celebs[r[0]];
+  return'<div class="cel'+(on?" on":"")+(dn?" dn":"")+'" data-testid="celebration-'+r[0]+'"><span class="cel-e">'+r[1]+'</span><span class="cel-t"><b>'+esc(String(r[2]).replace(/<[^>]*>/g,""))+'</b><small>'+(dn?'Celebrated '+esc(dn):on?'Unlocked at '+r[0]+' Marks earned':'Unlocks at '+r[0]+' Marks earned · '+(r[0]-(S.mks||0))+' to go')+'</small></span>'
+  +(dn?'<span class="cel-ok" aria-label="Celebrated">&#10003;</span>':on?'<button class="tpill cr" data-a="celebdone" data-id="'+r[0]+'" data-testid="celebration-done-'+r[0]+'">We celebrated</button>':'<span class="cel-lk">'+lockIc()+'</span>')+'</div>'}).join("")+'</div>'}
+var _vHobK=vHobbies;
+vHobbies=function(){kindFix();if(hbTab!=="treats")return _vHobK();var o=_vHobK();
+ RW.filter(isPeople).forEach(function(r){var nm=String(r[2]).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");o=o.replace(new RegExp('<div class="card" style="--c:var\\(--gem\\)"><span class="em">[^<]*</span><span><b>'+nm+'</b>[\\s\\S]*?</span></div>'),"")});
+ return o.replace("<h2>Treat shop</h2>",celList()+"<h2>Treat shop</h2>").replace("Treats cost Marks. Claiming spends them, so choose well.","Treats for you and your hobbies cost Marks. Claiming spends them.")};
+
+/* ---- Today: moments, celebrations and book recaps ---- */
+var _ndK=notesDrawer;
+notesDrawer=function(){var i=where(S.km),k=momKey(i),add="";S.momSeen=S.momSeen||{};
+ if(MOMENTS[i]&&!S.momSeen[k])add+='<div class="vgoal mom" style="--c:var(--orange)"><b>At '+esc(STOPS[i].n)+'</b>'+esc(momText(i))+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="momok" data-id="'+k+'" data-testid="today-moment-keep">Keep it</button></div>';
+ var c=celReady();if(c)add+='<div class="vgoal cel-n" style="--c:var(--gold)"><b>Time to celebrate</b>You have passed '+c[0]+' Marks of hobby time. A lovely excuse for: '+esc(String(c[2]).replace(/<[^>]*>/g,""))+'. Nothing is spent.<div class="row" style="margin-top:8px"><button class="btn" data-a="celebdone" data-id="'+c[0]+'" data-testid="today-celebrate-done">We celebrated</button><button class="btn" data-a="celsnooze" data-id="'+c[0]+'" data-testid="today-celebrate-later">Later</button></div></div>';
+ var o=_ndK();if(S.simple)o=o.replace(/<div class="sty-x"><span><b>New in the casebook\.<\/b>[\s\S]*?<\/button><\/div>/,"");
+ if(!add)return o;
+ if(!o)return _ndWrap(add,1);
+ return o.replace('<div class="tnotes-b">','<div class="tnotes-b">'+add).replace(/(data-testid="today-notes-count">)(\d+)/,function(m,a,n){return a+(+n+(add.match(/class="vgoal/g)||[]).length)})};
+function _ndWrap(inner,n){return'<div class="tnotes'+(TNOPEN?" open":"")+'" data-testid="today-notes"><button class="tnotes-h" data-a="tnotes" aria-expanded="'+TNOPEN+'" data-testid="today-notes-toggle"><span class="tnotes-i"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></svg><i data-testid="today-notes-count">'+n+'</i></span><span class="tnotes-t"><b>Letters & notes</b><small>From the road</small></span><svg class="ni tnotes-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+(TNOPEN?'<div class="tnotes-b">'+inner+'</div>':'')+'</div>'}
+var _vTK=vToday;
+vToday=function(){try{bkSync();kindFix()}catch(e){}var o=_vTK(),f=S.bk&&S.bk.fresh&&S.bk.done&&S.bk.done[S.bk.fresh];
+ if(f&&!S.fiveMin){var rc=bkRecap(S.bk.fresh,f,true),ix=o.indexOf('<div class="eh">');o=ix<0?rc+o:o.slice(0,ix)+rc+o.slice(ix)}return o};
+var _vJK=vJourney;
+vJourney=function(){try{bkSync()}catch(e){}var i=where(S.km);
+ return _vJK().replace('<h1 class="ptitle">The journey</h1>','<h1 class="ptitle">The journey</h1>'+bookCard()).replace('<button class="link jnext-j"','<p class="jmom" data-testid="journey-moment">'+esc(momText(i))+'</p><button class="link jnext-j"')};
+
+/* ---- Simple mode ---- */
+var _rdS=render;
+render=function(){var on=!!S.simple;document.documentElement.toggleAttribute("data-simple",on);if(on&&V==="casebook")V="today";if(on&&(ppTab==="visas"||ppTab==="badges"))ppTab="stamps";_rdS();
+ if(on){try{var r=$("rkl"),l=$("lvl"),nm=(S.cfg&&S.cfg.name||"").trim();if(r)r.textContent=nm||"Traveller";if(l)l.textContent="Near "+STOPS[where(S.km)].n}catch(e){}}};
+var _vSetK=vSettings;
+vSettings=function(){return _vSetK().replace('<section class="sgrp" data-testid="settings-group-appearance">',sgrp("Focus",srow("simpletog","","tasks","Simple mode","Just km, Marks and tasks. Hides Clues, Casebook and extra ranks",!!S.simple),"focus")+'<section class="sgrp" data-testid="settings-group-appearance">')};
 
 setInterval(function(){document.querySelectorAll("[data-timer]").forEach(function(e){if(S.timer)e.textContent=tfmt()})},1000);render();splash();if(!S.tourDone&&!S.cfg)showTour();else if(!S.cfg)setup();else chk();if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0&&location.host.indexOf("claude")<0)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
