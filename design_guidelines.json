@@ -1,0 +1,240 @@
+{
+  "theme": "dark",
+  "app_archetype": "ORGANIC & LUXURY VOYAGE HYBRID (Globetrotter Passport)",
+  "colors": {
+    "palette": {
+      "navy_bg": "#0B111E",
+      "navy_bg_subtle": "#101828",
+      "card_surface": "#162235",
+      "card_surface_elevated": "#1D2D45",
+      "card_border": "#243753",
+      "card_border_subtle": "#1E2F48",
+      "orange_accent": "#FF6B35",
+      "orange_accent_hover": "#E85B28",
+      "orange_glow": "rgba(255, 107, 53, 0.25)",
+      "cream_card": "#F5EFE6",
+      "cream_card_border": "#E5DCce",
+      "cream_text_dark": "#1E2229",
+      "cream_text_muted": "#5A6270",
+      "gold_done_pill": "#F3C350",
+      "gold_done_pill_text": "#3A2A04",
+      "gold_done_pill_hover": "#E5B338",
+      "energy_green": "#34D399",
+      "energy_green_bg": "rgba(52, 211, 153, 0.12)",
+      "energy_green_glow": "rgba(52, 211, 153, 0.4)",
+      "energy_amber": "#FBBF24",
+      "energy_amber_bg": "rgba(251, 191, 36, 0.12)",
+      "energy_red": "#F87171",
+      "energy_red_bg": "rgba(248, 113, 113, 0.12)",
+      "map_ocean": "#0D182A",
+      "map_land": "#1D3B47",
+      "map_land_active": "#245563",
+      "map_route_line": "#FF6B35",
+      "map_marker_active": "#34D399",
+      "tab_bar_bg": "#0B1220",
+      "tab_bar_border": "#1A273D",
+      "tab_active_orange": "#FF6B35",
+      "tab_inactive_muted": "#64748B",
+      "progress_xp_bar": "#38BDF8",
+      "progress_bar_bg": "#1E293B"
+    },
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0B111E",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#38BDF8",
+          "error": "#F87171",
+          "success": "#34D399"
+        }
+      },
+      {
+        "name": "card",
+        "kind": "solid",
+        "bg": "#162235",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#FF6B35",
+          "error": "#F87171",
+          "success": "#34D399"
+        }
+      },
+      {
+        "name": "cream_card",
+        "kind": "solid",
+        "bg": "#F5EFE6",
+        "on_bg": "#1E2229",
+        "on_bg_muted": "#5A6270",
+        "roles": {
+          "link": "#D94814",
+          "error": "#DC2626",
+          "success": "#059669"
+        }
+      },
+      {
+        "name": "energy_tile_green",
+        "kind": "solid",
+        "bg": "#142728",
+        "on_bg": "#34D399",
+        "on_bg_muted": "#A7F3D0"
+      },
+      {
+        "name": "tab_bar",
+        "kind": "solid",
+        "bg": "#0B1220",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#64748B"
+      },
+      {
+        "name": "modal_bottom_sheet",
+        "kind": "solid",
+        "bg": "#121C2D",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8"
+      }
+    ],
+    "accent": "#FF6B35",
+    "on_accent": "#FFFFFF"
+  },
+  "typography": {
+    "font_family_heading": "Fraunces, 'Playfair Display', serif",
+    "font_family_body": "Plus Jakarta Sans, 'DM Sans', sans-serif",
+    "scale_px": {
+      "display": 44,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "body": 16,
+      "caption": 14
+    },
+    "letter_spacing": {
+      "hero_title": "-0.02em",
+      "section_heading": "-0.01em",
+      "eyebrow_label": "0.15em",
+      "caps_label": "0.12em",
+      "body": "0em"
+    },
+    "font_weights": {
+      "heading_serif": "600",
+      "heading_serif_bold": "700",
+      "body_regular": "400",
+      "body_medium": "500",
+      "body_semibold": "600",
+      "label_bold": "700"
+    }
+  },
+  "entry_surfaces": {
+    "/": "gamified passport travel hub — top profile/XP bar, status pill, world map card, stats row, energy selector, up next task cream card, task feed, bottom navigation bar",
+    "/welcome": "bottom-sheet modal with warm serif title, name & hometown input fields, cream 'Stamp my passport' CTA button"
+  },
+  "radii": {
+    "card": "20px",
+    "card_sm": "14px",
+    "pill": "9999px",
+    "button": "14px",
+    "round_btn": "9999px",
+    "bottom_sheet": "28px 28px 0 0",
+    "stat_tile": "16px"
+  },
+  "spacing": {
+    "page_padding_x": "16px",
+    "page_padding_top": "16px",
+    "page_padding_bottom": "90px",
+    "section_gap": "16px",
+    "card_padding": "18px",
+    "card_padding_compact": "14px",
+    "tab_bar_height": "64px"
+  },
+  "ui_components_spec": {
+    "header": {
+      "structure": "flex items-center justify-between",
+      "rank_badge": "uppercase text-xs tracking-[0.15em] text-[#94A3B8] font-semibold",
+      "rank_title": "font-serif text-2xl font-bold text-[#F8FAFC]",
+      "xp_bar": "h-2 w-full bg-[#1E293B] rounded-full overflow-hidden mt-1 with progress fill #38BDF8",
+      "chips": "pill container with gem (💎 / icon) and km (#38BDF8 text) in bg-[#162235] border border-[#243753] rounded-full px-3 py-1",
+      "action_buttons": "w-10 h-10 rounded-full bg-[#162235] border border-[#243753] flex items-center justify-center text-[#94A3B8] hover:text-white transition-colors"
+    },
+    "status_pill_banner": {
+      "style": "bg-[#162235] border border-[#243753] rounded-full px-4 py-2 flex items-center gap-3 relative overflow-hidden",
+      "left_indicator": "w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]",
+      "text": "text-sm text-[#E2E8F0] font-medium"
+    },
+    "world_map_card": {
+      "background": "#0D182A",
+      "border": "1px solid #243753",
+      "border_radius": "20px",
+      "map_visual": "SVG / Canvas map with #1D3B47 landmasses, #FF6B35 route trail, glowing pin on current stop",
+      "leg_label": "text-xs tracking-[0.15em] uppercase text-[#94A3B8] font-bold",
+      "location_title": "font-serif text-2xl font-bold text-[#F8FAFC]",
+      "stats_row": "grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#1E2F48] text-center"
+    },
+    "energy_tiles": {
+      "container": "grid grid-cols-3 gap-3",
+      "tile_base": "p-3 rounded-2xl border flex flex-col items-center justify-center cursor-pointer transition-all",
+      "tile_green_default": "bg-[#162235] border-[#243753] text-[#34D399]",
+      "tile_green_selected": "bg-[#142728] border-[#34D399] shadow-[0_0_14px_rgba(52,211,153,0.35)] text-[#34D399]",
+      "tile_amber_selected": "bg-[#282114] border-[#FBBF24] shadow-[0_0_14px_rgba(251,191,36,0.35)] text-[#FBBF24]",
+      "tile_red_selected": "bg-[#281414] border-[#F87171] shadow-[0_0_14px_rgba(248,113,113,0.35)] text-[#F87171]"
+    },
+    "up_next_cream_card": {
+      "background": "#F5EFE6",
+      "border": "1px solid #E5DCce",
+      "border_radius": "20px",
+      "padding": "20px",
+      "eyebrow": "uppercase text-xs tracking-[0.15em] font-bold text-[#5A6270]",
+      "title": "font-serif text-xl font-bold text-[#1E2229]",
+      "meta_pills": "flex items-center gap-2 mt-2",
+      "time_pill": "bg-[#EAE2D5] text-[#5A6270] text-xs font-semibold px-2.5 py-1 rounded-full",
+      "done_button": "bg-[#F3C350] hover:bg-[#E5B338] text-[#3A2A04] font-bold text-sm px-5 py-2.5 rounded-full shadow-sm active:scale-95 transition-all"
+    },
+    "task_list_cards": {
+      "background": "#162235",
+      "border": "1px solid #243753",
+      "border_radius": "16px",
+      "padding": "16px",
+      "hover": "border-[#FF6B35]/50 -translate-y-0.5 transition-all",
+      "checkbox_style": "w-5 h-5 rounded-md border border-[#334D6E] checked:bg-[#34D399]"
+    },
+    "bottom_tab_bar": {
+      "position": "fixed bottom-0 left-0 right-0 z-50",
+      "background": "#0B1220",
+      "border_top": "1px solid #1A273D",
+      "backdrop_filter": "blur(16px)",
+      "height": "64px",
+      "items": ["Today", "Journey", "Passport", "Casebook", "Hobbies", "More"],
+      "active_tab": "text-[#FF6B35] font-semibold",
+      "inactive_tab": "text-[#64748B] hover:text-[#94A3B8]"
+    },
+    "welcome_bottom_sheet_modal": {
+      "overlay": "fixed inset-0 bg-black/70 backdrop-blur-sm z-50",
+      "sheet": "fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#121C2D] border-t border-[#243753] rounded-t-[28px] p-6 z-50 animate-in slide-in-from-bottom duration-300",
+      "stamp_button": "w-full py-3.5 bg-[#F5EFE6] hover:bg-[#FAF6F0] text-[#1E2229] font-serif font-bold text-lg rounded-2xl shadow-lg active:scale-98 transition-all"
+    }
+  },
+  "motion": {
+    "tap_scale": "transform active:scale-95 transition-transform duration-100",
+    "card_hover": "transition duration-200 ease-out hover:-translate-y-0.5",
+    "glow_pulse": "animate-pulse",
+    "sheet_slide": "slide-in-from-bottom 300ms cubic-bezier(0.16, 1, 0.3, 1)"
+  },
+  "accessibility": {
+    "contrast_check": "All text tokens meet APCA / WCAG AA 4.5:1 ratio against their specific surface tokens",
+    "focus_rings": "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B111E]",
+    "interactive_targets": "Minimum touch target 44x44px for buttons and tabs",
+    "data_testids": "All interactive buttons, chips, tabs, inputs, and cards must include role-based data-testid attributes"
+  },
+  "instructions_to_main_agent": [
+    "Restyle the Globetrotter Passport app with exact tokens provided in this guidelines JSON.",
+    "Use serif font (Fraunces / Playfair Display) for heading elements, rank name, location title, and sheet headings.",
+    "Use geometric sans (Plus Jakarta Sans / DM Sans) for labels, body, timers, and stat numbers.",
+    "Ensure 'Up next' featured task card uses the distinct warm cream background (#F5EFE6) with dark text (#1E2229) and the gold 'Done' pill button (#F3C350).",
+    "Energy selector buttons (Green/Amber/Red) must glow with strong outline and subtle tint background when active (e.g. green active has border #34D399 + shadow-[0_0_14px_rgba(52,211,153,0.35)]).",
+    "Bottom navigation bar stays sticky at bottom with blur, 6 tabs ('Today', 'Journey', 'Passport', 'Casebook', 'Hobbies', 'More'), with active tab colored in vibrant travel orange (#FF6B35).",
+    "Map card must feature dark ocean (#0D182A) and teal-toned land (#1D3B47) with bright orange route line (#FF6B35) and active marker (#34D399).",
+    "Add 'data-testid' to header buttons, status banner, energy tiles, done button, task checkboxes, bottom tabs, and passport modal inputs."
+  ]
+}

@@ -1,0 +1,6 @@
+# Globetrotter Passport (restyle)
+- The app is the user's single-file vanilla HTML/JS app (all state in localStorage key "stronghold-v1"). No backend use, no login.
+- Served at `/` from `frontend/index.html`; a clean downloadable copy is at `/globetrotter-passport-index.html`.
+- Source of truth: `/app/restyle/original-index.html` (user's upload) + `restyle.css`, `restyle.js` (helpers: worldMap, mapCard, journeyTop, energyBlock, upNext) + `patch.py` which applies exact-match replacements. Rebuild: `cd /app/restyle && python patch.py original-index.html index.html && cp index.html ../frontend/index.html && cp index.html ../frontend/public/globetrotter-passport-index.html`.
+- Look: dark navy default (theme "dark"; old "auto" maps to dark), themes Night flight / Airmail(light) / Paper / Dusk / Match device(system). Fraunces headings + Plus Jakarta Sans body (Google Fonts link).
+- Changes: header (RANK label, serif rank name, gem/km chips, sound + settings round buttons), pill status banner, world map card on Today + Journey with stat tiles, energy tiles with Weekend/Holiday, Family and 5 min pills (5-minute toggle moved from header), cream Up next card, task ring, numbered leg cards, bottom-sheet modals + welcome sheet, 6-tab nav with More (= Settings).
