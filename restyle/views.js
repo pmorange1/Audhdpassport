@@ -174,3 +174,48 @@ render=function(){var on=!!S.simple;document.documentElement.toggleAttribute("da
  if(on){try{var r=$("rkl"),l=$("lvl"),nm=(S.cfg&&S.cfg.name||"").trim();if(r)r.textContent=nm||"Traveller";if(l)l.textContent="Near "+STOPS[where(S.km)].n}catch(e){}}};
 var _vSetK=vSettings;
 vSettings=function(){return _vSetK().replace('<section class="sgrp" data-testid="settings-group-appearance">',sgrp("Focus",srow("simpletog","","tasks","Simple mode","Just km, Marks and tasks. Hides Clues, Casebook and extra ranks",!!S.simple),"focus")+'<section class="sgrp" data-testid="settings-group-appearance">')};
+
+/* ---- Covers, threads and recaps (these declarations replace the earlier ones) ---- */
+function thTrig(k,j){var b=BOOKS[k];return b.a+Math.round((b.b-b.a)*[0.4,0.75][j])}
+function thHtml(k,i,full){var t=BTH[k];if(!t)return"";var ds=t.d.map(function(x,j){return i>=thTrig(k,j)||full?'<li data-testid="book-thread-dev-'+k+'-'+j+'">'+esc(x)+'</li>':'<li class="lk">'+lockIc()+'Unseals at '+esc(STOPS[thTrig(k,j)].n)+'</li>'}).join("");
+ return'<div class="bth" data-testid="book-thread-'+k+'"><small class="eyb">This book\'s question</small><b>'+esc(t.q)+'</b><ul>'+ds+'</ul></div>'}
+function bkRecap(key,r,fresh){var b=BOOKS[r.k],nx=BOOKS[r.k+1],t=BTH[r.k];
+ return'<div class="bkr'+(fresh?" fresh":"")+'" data-testid="book-recap-'+r.k+'">'+coverSvg(r.k,true)+'<small class="eyb">Book '+(r.k+1)+' of '+BOOKS.length+' · complete</small><h3 class="bkr-t">'+esc(b.t)+'</h3><p class="bkr-e">'+esc(b.e)+'</p>'
+ +(t?'<div class="bkr-a" data-testid="book-recap-answer-'+r.k+'"><small>The question</small><b>'+esc(t.q)+'</b><p>'+esc(t.a)+'</p></div>':'')+bkStats(r)
+ +(fresh?'<button class="btn bkr-b" data-a="bkok" data-testid="book-recap-close">'+(nx?'Open Book '+(r.k+2)+': '+esc(nx.t):'Close the book')+'</button>':'')+'</div>'}
+function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.km,s0=CUM[b.a],s1=b.b+1<STOPS.length?CUM[b.b+1]:CUM[b.b],len=Math.max(1,s1-s0),pr=Math.max(0,Math.min(1,(km-s0)/len)),left=Math.max(0,s1-km);
+ var sn=(S.bk&&S.bk.snap)||{t:Date.now(),km:S.km},dd=(Date.now()-sn.t)/864e5,pace=dd>=3&&S.km>sn.km?(S.km-sn.km)/dd:180,wk=Math.max(1,Math.round(left/pace/7));
+ var done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).sort(function(a,c){return a[1].t1-c[1].t1}):[];
+ return'<div class="bkc" data-testid="journey-book-card">'+coverSvg(k,false)+'<div class="bkc-in"><small class="eyb">Book '+(k+1)+' of '+BOOKS.length+'</small><b class="bkc-t" data-testid="journey-book-title">'+esc(b.t)+'</b><span class="bkc-r">'+esc(STOPS[b.a].n)+' → '+esc(STOPS[b.b].n)+'</span><i class="bkc-bar"><i style="width:'+(pr*100).toFixed(1)+'%"></i></i><small class="bkc-m" data-testid="journey-book-left">'+nf(left)+' km left · about '+wk+' week'+(wk===1?'':'s')+' at your pace</small>'+thHtml(k,i,false)
+ +(done.length?'<details class="bkc-d"><summary data-testid="journey-books-done">Finished books · '+done.length+'</summary>'+done.map(function(d){return bkRecap(d[0],d[1],false)}).join("")+'</details>':'')+'</div></div>'}
+
+/* ---- Moment archive ---- */
+function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j;
+ for(j=i;j>=0;j--){var k=bookOf(j);if(k!==lb){if(lb>=0)o+='</div>';o+='<div class="sar-b"><small class="eyb sar-h">Book '+(k+1)+' · '+esc(BOOKS[k].t)+'</small>';lb=k}
+  var q=STOPS[j],bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
+  for(var d=1;d>=0;d--)if(BTH[k]&&thTrig(k,d)===j)o+='<div class="sar-t"><small>The plot thickens</small>'+esc(BTH[k].d[d])+'</div>';
+  o+='<div class="sar-i'+(j===i?" cur":"")+'" data-testid="story-archive-'+j+'"><b>'+flag(q.c)+' '+esc(q.n)+'</b><p>'+esc(momText(j))+'</p>'+(bt?'<p class="sar-x">'+esc(bt)+'</p>':'')+'</div>';n++}
+ if(lb>=0)o+='</div>';
+ return'<details class="sar" data-testid="journey-story-archive"><summary><span class="sar-ic"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="sar-tt"><b>Story so far</b><small data-testid="journey-story-count">'+n+' moment'+(n===1?'':'s')+', newest first</small></span><svg class="ni sar-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="sar-l">'+o+'</div></details>'}
+var _vJA=vJourney;
+vJourney=function(){var o=_vJA(),ix=o.indexOf('<details class="legd"');return ix<0?o+storyArchive():o.slice(0,ix)+storyArchive()+o.slice(ix)};
+
+/* ---- Today: plot developments ---- */
+var _ndT=notesDrawer;
+notesDrawer=function(){var i=where(S.km),k=bookOf(i),add="";S.thSeen=S.thSeen||{};
+ [0,1].forEach(function(d){var key=lapN()+":"+k+":"+d;if(BTH[k]&&i>=thTrig(k,d)&&!S.thSeen[key])add+='<div class="vgoal th-n" style="--c:#b9a6ff"><b>The plot thickens · Book '+(k+1)+'</b>'+esc(BTH[k].d[d])+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="thok" data-id="'+key+'" data-testid="today-thread-keep">File it</button></div>'});
+ var o=_ndT();if(!add)return o;if(!o)return _ndWrap(add,(add.match(/class="vgoal/g)||[]).length);
+ return o.replace('<div class="tnotes-b">','<div class="tnotes-b">'+add).replace(/(data-testid="today-notes-count">)(\d+)/,function(m,a,n){return a+(+n+(add.match(/class="vgoal/g)||[]).length)})};
+
+/* ---- Celebration memories ---- */
+var CELED=null,CELIMG={};
+function celList(){S.celebs=S.celebs||{};S.celMem=S.celMem||{};var P=RW.filter(isPeople);if(!P.length)return"";
+ return'<h2 class="cel-h">Celebrations</h2><p class="sub">Moments to share, not things to buy. They unlock as your total Marks earned grows, and never cost a single Mark. Add a photo and a line to keep the memory.</p><div class="cel-l" data-testid="celebrations-list">'+P.map(function(r){var c=r[0],on=(S.mks||0)>=c,dn=S.celebs[c],m=S.celMem[c],ed=CELED===String(c),nm=esc(String(r[2]).replace(/<[^>]*>/g,""));
+  var h='<div class="cel'+(on?" on":"")+(dn?" dn":"")+'" data-testid="celebration-'+c+'"><span class="cel-e">'+r[1]+'</span><span class="cel-t"><b>'+nm+'</b><small>'+(dn?'Celebrated '+esc(dn):on?'Unlocked at '+c+' Marks earned':'Unlocks at '+c+' Marks earned · '+(c-(S.mks||0))+' to go')+'</small></span>'
+   +(dn?(ed?'':'<button class="tpill" data-a="celedit" data-id="'+c+'" data-testid="celebration-memory-'+c+'">'+(m?'Edit':'Add memory')+'</button>'):on?'<button class="tpill cr" data-a="celebdone" data-id="'+c+'" data-testid="celebration-done-'+c+'">We celebrated</button>':'<span class="cel-lk">'+lockIc()+'</span>')+'</div>';
+  if(dn&&m&&!ed)h+='<figure class="celm" data-testid="celebration-memory-view-'+c+'">'+(m.img?'<img src="'+m.img+'" alt="'+nm+'">':'')+(m.line?'<figcaption>'+esc(m.line)+'</figcaption>':'')+'</figure>';
+  if(dn&&ed){var im=CELIMG[c]||(m&&m.img)||"";h+='<div class="celed" data-testid="celebration-editor-'+c+'"><label class="celed-ph">'+(im?'<img src="'+im+'" alt="">':'<span><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</span>')+'<input type="file" accept="image/*" data-celimg="'+c+'" data-testid="celebration-photo-input-'+c+'"></label><input class="inp" id="celline-'+c+'" maxlength="90" placeholder="One line to remember it by" value="'+esc((m&&m.line)||"")+'" data-testid="celebration-line-input-'+c+'"><div class="row"><button class="btn" data-a="celsave" data-id="'+c+'" data-testid="celebration-save-'+c+'">Save memory</button><button class="btn" data-a="celcancel" data-id="'+c+'">Cancel</button>'+(m?'<button class="btn danger" data-a="celdel" data-id="'+c+'">Remove</button>':'')+'</div></div>'}
+  return h}).join("")+'</div>'}
+document.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.celimg||!t.files||!t.files[0])return;var c=t.dataset.celimg,f=t.files[0],rd=new FileReader();
+ rd.onload=function(){var im=new Image();im.onload=function(){var mx=560,sc=Math.min(1,mx/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  var ln=$("celline-"+c),lv=ln?ln.value:"";CELIMG[c]=cv.toDataURL("image/jpeg",0.72);render();var l2=$("celline-"+c);if(l2)l2.value=lv};im.src=rd.result};rd.readAsDataURL(f)});

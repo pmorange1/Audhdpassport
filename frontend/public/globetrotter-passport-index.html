@@ -781,6 +781,64 @@ details.sdet{box-shadow:none!important;border:0!important;border-top:1px solid v
 .cel-lk{color:var(--mute)}.cel-lk .ni{width:18px;height:18px}
 /* ---- Simple mode ---- */
 html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport-tab-visas],html[data-simple] [data-testid=passport-tab-badges],html[data-simple] .xpbar{display:none!important}
+/* ---- Book covers ---- */
+.bcov{display:block;width:100%;height:auto;aspect-ratio:26/15}
+.bcov .bcov-m{fill:none;stroke:var(--ca);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bcov .bcov-m .cf{fill:var(--ca);stroke:none}
+.bcov .bcov-m .fb{stroke-width:1.6;opacity:.7}
+.bcov .bcov-st circle{fill:#fff;opacity:.55}
+.bcov .bcov-f{fill:none;stroke:color-mix(in srgb,var(--ca) 45%,transparent);stroke-width:1}
+.bcov .bcov-n{font:600 22px var(--head);fill:color-mix(in srgb,var(--ca) 80%,#fff);letter-spacing:.04em}
+.bkc{padding:0;overflow:hidden}
+.bkc>.bcov{aspect-ratio:26/12;border-bottom:1px solid var(--line)}
+.bkc-in{padding:16px 20px 18px}
+.bkr .bcov.big{border-radius:16px;margin:0 0 14px;box-shadow:0 18px 30px -22px rgba(0,0,0,.8)}
+.bkr .bcov.big .bcov-m{animation:covin .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes covin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bkr .bcov.big .bcov-m{animation:none}}
+/* ---- Threads ---- */
+.bth{margin-top:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,#b9a6ff 8%,var(--bg));border:1px solid color-mix(in srgb,#b9a6ff 30%,var(--line))}
+.bth .eyb{color:#b9a6ff}
+.bth>b{display:block;font:600 17px/1.35 var(--head);margin:4px 0 8px}
+.bth ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bth li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.bth li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:#b9a6ff}
+.bth li.lk{display:flex;align-items:center;gap:6px;padding-left:0;color:var(--mute);font-size:12.5px}
+.bth li.lk::before{display:none}
+.bth li.lk .ni{width:14px;height:14px}
+.bkr-a{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent)}
+.bkr-a small{font:700 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.bkr-a b{display:block;font:600 15px/1.35 var(--head);margin:4px 0 6px}
+.bkr-a p{margin:0;font-size:14px;line-height:1.55}
+/* ---- Story archive ---- */
+.sar{margin:0 0 16px;border-radius:var(--r3);border:1px solid var(--line);background:var(--surf);overflow:hidden}
+.sar>summary{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;list-style:none;cursor:pointer}
+.sar>summary::-webkit-details-marker{display:none}
+.sar-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--orange) 14%,var(--bg));color:var(--orange)}
+.sar-ic .ni{width:20px;height:20px}
+.sar-tt b{display:block;font:600 17px var(--head)}
+.sar-tt small{color:var(--mute);font-size:12.5px}
+.sar-ch{width:18px;height:18px;color:var(--mute);transition:transform .25s ease}
+.sar[open] .sar-ch{transform:rotate(180deg)}
+.sar-l{max-height:420px;overflow-y:auto;padding:0 16px 14px;overscroll-behavior:contain;scrollbar-width:thin}
+.sar-h{position:sticky;top:0;z-index:1;display:block;padding:10px 0 6px;background:var(--surf);color:var(--gold)}
+.sar-i{padding:10px 0 10px 14px;border-left:2px solid var(--line)}
+.sar-i.cur{border-left-color:var(--orange)}
+.sar-i b{font-size:14px}
+.sar-i p{margin:4px 0 0;font:italic 400 14px/1.5 var(--head);color:var(--ink);opacity:.88}
+.sar-i p.sar-x{font:400 13px/1.5 var(--body);color:var(--mute);opacity:1}
+.sar-t{margin:6px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#b9a6ff 9%,transparent);font-size:13.5px;line-height:1.5}
+.sar-t small{display:block;font:700 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#b9a6ff;margin-bottom:2px}
+/* ---- Celebration memories ---- */
+.celm{margin:-4px 0 4px;padding:0;border-radius:0 0 var(--r3) var(--r3);overflow:hidden;border:1px solid var(--line);border-top:0;background:var(--surf)}
+.celm img{display:block;width:100%;max-height:260px;object-fit:cover}
+.celm figcaption{padding:10px 16px 12px;font:italic 400 15px/1.45 var(--head)}
+.celed{display:grid;gap:10px;margin:-4px 0 4px;padding:14px 16px;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r3) var(--r3);background:var(--surf)}
+.celed-ph{position:relative;display:grid;place-items:center;min-height:120px;border-radius:14px;border:1.5px dashed var(--line);overflow:hidden;cursor:pointer;color:var(--mute);font-size:13px}
+.celed-ph span{display:grid;justify-items:center;gap:6px}
+.celed-ph .ni{width:24px;height:24px}
+.celed-ph img{width:100%;max-height:220px;object-fit:cover}
+.celed-ph input{position:absolute;inset:0;opacity:0;cursor:pointer}
 
 </style>
 </head>
@@ -1913,6 +1971,11 @@ function act(a,id,x,el){roll();
  if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}
  if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}
  if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}
+ if(a==="thok"){S.thSeen=S.thSeen||{};S.thSeen[id]=1;sfx("thud");save();render();return}
+ if(a==="celedit"){CELED=id;render();return}
+ if(a==="celcancel"){CELED=null;delete CELIMG[id];render();return}
+ if(a==="celdel"){S.celMem=S.celMem||{};delete S.celMem[id];CELED=null;save();render();return}
+ if(a==="celsave"){S.celMem=S.celMem||{};var cm=S.celMem[id],cl=$("celline-"+id);S.celMem[id]={img:CELIMG[id]||(cm&&cm.img)||"",line:cl?cl.value.trim().slice(0,90):"",d:today()};try{localStorage.setItem("gp-quota-test","x");localStorage.removeItem("gp-quota-test");save();var ok=JSON.stringify(S).length<4.6e6;if(!ok){S.celMem[id].img=cm&&cm.img||"";save();say("That photo is too big to keep on this device. Try a smaller one.")}else say("Memory saved.")}catch(e){say("Could not save the photo on this device.")}CELED=null;delete CELIMG[id];render();return}
  if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}
  if(a==="quiet"||a==="focusmode"){a="fivetog"}
  if(a==="ambok"){S.ambientSeen=S.ambientSeen||{};S.ambientSeen[id]=1;save();render();return}
@@ -2250,6 +2313,45 @@ var BOOKS=[
  {a:180,b:186,t:"The Long Way Home",e:"An opera house in the jungle at Manaus. 'The Americas are the long way home,' Tomas said in Santiago, and smiled. Kofi danced in Buenos Aires. Very carefully, but he danced."},
  {a:187,b:201,t:"A Left-Leaning Apology",e:"Cool water in a Mérida cenote. In Caracas a grey envelope came with an apology inside, the handwriting leaning left. Only a few towers are still dark. Light, Yuki says, finds its way in everywhere."},
  {a:202,b:221,t:"Home Was Never the Point",e:"A kettle, a pigeon, a crew. London again. Every tower is lit, and Marlowe's map is complete because you walked it, one small day at a time. Home was never the point. You were."}
+];
+/* ---- Book covers: self-contained SVG illustrations ---- */
+var BCOV=[
+ ["#1b2f4a","#0b1728","#f2703f",'<rect x="170" y="52" width="110" height="74" rx="6"/><path d="M170 58l55 38 55-38M170 126l40-34M280 126l-40-34"/><circle cx="225" cy="98" r="11" class="cf"/>'],
+ ["#2a2f3d","#121521","#c9ccd4",'<path d="M200 70h36v18l10 14v32h-56v-32l10-14z"/><path d="M214 60h8v10h-8z"/><path d="M262 116q6 -16 0 -26q-6 10 0 26z" class="cf"/><path d="M120 140h50M160 132l10 8-10 8"/>'],
+ ["#3a2a1f","#140f0b","#e6b04a",'<circle cx="225" cy="90" r="38"/><circle cx="225" cy="90" r="30"/><path d="M212 104l13-30 13 30M217 94h16"/><path d="M120 128h70M126 118h70M132 108h70"/>'],
+ ["#4a3420","#1a120b","#f2c46b",'<circle cx="250" cy="64" r="18" class="cf"/><path d="M110 150q50 -40 100 -10t120 -20M110 136q60 -30 120 -4t110 -16"/>'],
+ ["#123a46","#0a1a22","#f2d98a",'<path d="M218 140l8 -72h12l8 72z"/><path d="M222 68h20v-10h-20z"/><path d="M242 62l46 -18M242 66l46 10M222 62l-46 -18M222 66l-46 10" class="fb"/><rect x="168" y="36" width="128" height="116" rx="4" stroke-dasharray="3 4"/>'],
+ ["#2c3f2a","#0f170e","#9ad08a",'<circle cx="225" cy="92" r="40"/><path d="M225 46v92M179 92h92"/><path d="M225 56l8 36-8 36-8-36z" class="cf"/><path d="M262 50l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" class="cf"/>'],
+ ["#1e3550","#0a1626","#7fd3c4",'<path d="M120 150l40 -46h120l40 46z"/><path d="M234 104v-40"/><path d="M226 64h16"/><path d="M220 56q14 -14 28 0M212 48q22 -22 44 0M204 40q30 -30 60 0" class="fb"/>'],
+ ["#2b2350","#100c22","#b9a6ff",'<path d="M110 150l40 -60 30 40 40 -70 40 60 30 -30 30 60"/><path d="M150 90v-18M220 60v-18M280 90v-18"/><path d="M150 70q35 -40 70 -10M220 42q30 -10 60 30" class="fb" stroke-dasharray="4 4"/>'],
+ ["#3d1f2a","#150a0e","#f08a8a",'<path d="M190 150v-62a35 35 0 0 1 70 0v62"/><rect x="208" y="104" width="34" height="28" rx="5" class="cf"/><path d="M214 104v-10a11 11 0 0 1 22 0v10"/>'],
+ ["#22405e","#0b1828","#cfe3ff",'<path d="M140 120a16 16 0 0 1 28 -12a20 20 0 0 1 38 6a14 14 0 0 1 -2 28h-56a12 12 0 0 1 -8 -22z"/><circle cx="260" cy="54" r="2.5" class="cf"/><circle cx="290" cy="80" r="2" class="cf"/><circle cx="236" cy="40" r="1.8" class="cf"/><path d="M240 150q20 -14 40 0"/>'],
+ ["#1f3b3b","#0b1616","#e7c9a0",'<path d="M206 150v-62q0 -24 20 -24t20 24v62"/><path d="M216 92h8M232 92h8M220 112h16"/><path d="M110 150q30 -8 60 0t60 0t60 0t60 0" class="fb"/>'],
+ ["#1d3b26","#0a160d","#f2c46b",'<path d="M200 130h60v-24a30 30 0 0 0 -60 0z"/><path d="M230 76v-10"/><path d="M120 150q20 -60 50 -70M130 150q10 -40 40 -46M330 150q-20 -60 -50 -70" class="fb"/>'],
+ ["#2e2a44","#110f1c","#f2a38a",'<rect x="160" y="54" width="90" height="100" rx="4" transform="rotate(-6 205 104)"/><path d="M176 80l58 -6M178 96l58 -6M180 112l46 -5" class="fb"/><circle cx="282" cy="70" r="22"/><path d="M282 48v44" class="fb"/>'],
+ ["#3b2a1d","#160f0a","#f2703f",'<path d="M190 140h70l-6 -40h-58z"/><path d="M196 100q30 -14 58 0"/><path d="M260 112q16 0 16 12t-16 12"/><path d="M214 84q-8 -10 0 -20t0 -20M232 84q-8 -10 0 -20t0 -20" class="fb"/>']
+];
+function coverSvg(k,big){var c=BCOV[k%BCOV.length],id="bcv"+k+(big?"b":"");
+ return'<svg class="bcov'+(big?" big":"")+'" viewBox="100 20 260 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cover of Book '+(k+1)+'" data-testid="book-cover-'+k+'" style="--ca:'+c[2]+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect x="100" y="20" width="260" height="150" fill="url(#'+id+')"/>'
+ +'<g class="bcov-st">'+[0,1,2,3,4,5,6,7].map(function(n){return'<circle cx="'+(110+((n*53+k*17)%240))+'" cy="'+(28+((n*37+k*11)%60))+'" r="'+(0.8+(n%3)*0.4)+'"/>'}).join("")+'</g>'
+ +'<g class="bcov-m">'+c[3]+'</g><rect x="108" y="28" width="244" height="134" rx="6" class="bcov-f"/><text x="118" y="156" class="bcov-n">'+(k+1<10?"0":"")+(k+1)+'</text></svg>'}
+
+/* ---- Book threads: each book's own small mystery (question, two developments, answer) ---- */
+var BTH=[
+ {q:"Who keeps leaving a blank letter with a grey fingerprint at every poste restante?",d:["The clerk in Brussels had grey ink on his cuffs. Kofi matches the shade to a Department inkwell.","In Bern the town clock runs exactly 6 minutes 7 seconds slow. Someone has been adjusting clocks along Marlowe's route."],a:"The blank letters are a Department test: anyone who keeps walking after an empty envelope is 'inappropriately persistent'. You are. Tomas has the letters framed."},
+ {q:"Who is sweeping away Marlowe's chalk arrows, and why do they always leave exactly one?",d:["In Prague a grey envelope is pinned to the clock. Inside: a timetable of every chalk arrow, ticked off neatly in a left-leaning hand.","Bucharest. The grey seal on your letter is warm. Whoever pressed it was here less than an hour ago."],a:"A junior Department clerk sweeps the arrows on orders, but cannot bring himself to remove the last one. He leaves it pointing east, every time. Somebody in the Department is on your side, a little."},
+ {q:"What is the Department of Appropriate Behaviour actually for?",d:["Tbilisi. A Department letter signed only 'A.' says travel 'should be quick, tidy and quiet'. Lucía says that describes nobody she loves.","Amman. Priya decodes a tower pattern: short, long, short. It is a Department rule number. Rule 3: 'No unscheduled kindness.'"],a:"The Department was set up to keep people on 'efficient' paths. Marlowe's loop was the opposite: slow, round and kind. She did not break their rules. She just walked around them, and so do you."},
+ {q:"Who sailed from Muscat with a tin of tea and no map, and where did she go?",d:["Khartoum. A boat-hire ledger lists 'I. M., one tin of tea, destination: wherever the river suggests'.","Rabat. In the unfinished tower, a tea tin is wedged into the stone with a note: 'Room to grow.'"],a:"It was Marlowe, years ago, testing whether a route can be followed by trust instead of maps. The tea tin is now Yuki's. She refuses to drink what is inside. It is 'evidence'."},
+ {q:"Why do Marlowe's newest envelopes carry a lighthouse stamp no post office has ever issued?",d:["Freetown. A shopkeeper says a woman with a lighthouse brooch bought stamps here and asked for 'the slowest post you have'.","Porto-Novo. A lighthouse envelope has been opened and carefully resealed. The new glue smells faintly of the Department's grey ink."],a:"Yuki's grandmother engraved the lighthouse stamp for Marlowe. Each one marks a place where a tower once stood. The Department has been reading them, but the stamps only make sense to someone walking the loop."},
+ {q:"Who is the man with the briefcase marked A.V.?",d:["Kampala. He takes your bus and gets off early. He leaves behind a sock: grey, neatly darned, slightly too small.","Kigali. Sef spots him buying a ticket. He pays with his left hand, quickly, and looks back once, as if hoping to be caught."],a:"His name is Aldous Vane, junior clerk, the Hush. He has been sent to keep the towers dark. He is terrible at it, because he keeps stopping to read Marlowe's letters."},
+ {q:"Can a dark tower be switched back on without the Department noticing?",d:["Windhoek. Priya builds a tiny receiver from a biscuit tin. It picks up a faint hum from the south.","Cape Town. The tower under Table Mountain switches on by itself. A thank-you note is taped to the door, unsigned."],a:"Yes, from the inside. Someone with a key let the Cape tower hum again and left before you arrived. The key was Department issue. The handwriting leaned left."},
+ {q:"Why are the towers suddenly answering one another across Asia?",d:["Mumbai. The towers begin talking, mountain to mountain. Priya says they are passing one message, over and over.","Tashkent. The repeated message is four notes long. Sef says it is the start of his tune, the part before the missing note."],a:"The towers are relaying Sef's tune, the one Marlowe taught him as a child. It is the loop's real signal: a song, not a code. The missing note is the one that switches the last towers on."},
+ {q:"Who padlocked Marlowe's tower in Beijing from the outside?",d:["Shanghai. Kofi finds a Department receipt for 'one padlock, appropriate, grey'.","Seoul. Sef plays the missing note in a subway corridor, briefly. Two towers on Priya's map blink awake."],a:"The Department ordered it, and Aldous Vane signed the receipt. He also slipped the key into Tomas's post bag in Hong Kong. Tomas only found it today, under a parcel of very good tea."},
+ {q:"What does Marlowe mean when she says the Pacific is 'mostly sky'?",d:["Kathmandu. Her letter: 'Being slow is not the same as being stuck.' The paper smells of salt.","Surabaya. A man in a grey coat buys the last pencil in the shop. He leaves a sketch of the Pacific with the towers drawn in as stars."],a:"Across the ocean the towers are on islands so small that, at night, they look like stars. Marlowe mapped them as a constellation. The loop, she wrote, is a shape you can see from anywhere you look up."},
+ {q:"Who hums the missing note, and why only children seem to know it?",d:["South Tarawa. A child hums the note without thinking. Her grandmother says a woman taught it to the whole village long ago.","Apia. Sef writes a lullaby with every note in it, and plays it softly to the sea."],a:"Marlowe taught the note to children everywhere she went, because children never forget a tune that is kind to them. The note was never lost. It was being kept safe in a hundred small voices."},
+ {q:"Is Aldous Vane still following you?",d:["Buenos Aires. Kofi dances, very carefully, and spots a grey coat at the edge of the milonga, nodding along.","Manaus. At the opera house a seat in the back row is labelled 'A.V., observer'. It is empty, but warm."],a:"He is, but he stopped reporting back months ago. His last Department memo reads: 'Subject continues to walk. Recommend no further action. Recommend biscuits.'"},
+ {q:"What does the left-leaning apology really say?",d:["Caracas. The apology is written in grey ink: 'I was told quiet was safe. It was only quiet.'","Paramaribo. Only a few towers are still dark. Priya realises they are the ones Aldous personally switched off."],a:"Aldous Vane is sorry. He switched off the towers because he was told to, and kept Marlowe's letters because he could not throw them away. He asks, in a postscript, whether he can walk the last stretch with you."},
+ {q:"Where is Dr Ines Marlowe?",d:["Mexico City. Her letter: 'Almost home. Home was never the point. You were.' It is postmarked tomorrow.","Halifax. The last letter in Tomas's sack is addressed to you, in your own handwriting."],a:"Marlowe was never missing. She was always one stop ahead, posting letters dated tomorrow so the road would feel kinder. She is waiting in London with a kettle and a spare chair for Aldous. The map is complete because you walked it."}
 ];
 
 /* ---- Story Every Stop: one hand-written moment per stop (index-aligned with STOPS) ---- */
@@ -2654,6 +2756,51 @@ render=function(){var on=!!S.simple;document.documentElement.toggleAttribute("da
  if(on){try{var r=$("rkl"),l=$("lvl"),nm=(S.cfg&&S.cfg.name||"").trim();if(r)r.textContent=nm||"Traveller";if(l)l.textContent="Near "+STOPS[where(S.km)].n}catch(e){}}};
 var _vSetK=vSettings;
 vSettings=function(){return _vSetK().replace('<section class="sgrp" data-testid="settings-group-appearance">',sgrp("Focus",srow("simpletog","","tasks","Simple mode","Just km, Marks and tasks. Hides Clues, Casebook and extra ranks",!!S.simple),"focus")+'<section class="sgrp" data-testid="settings-group-appearance">')};
+
+/* ---- Covers, threads and recaps (these declarations replace the earlier ones) ---- */
+function thTrig(k,j){var b=BOOKS[k];return b.a+Math.round((b.b-b.a)*[0.4,0.75][j])}
+function thHtml(k,i,full){var t=BTH[k];if(!t)return"";var ds=t.d.map(function(x,j){return i>=thTrig(k,j)||full?'<li data-testid="book-thread-dev-'+k+'-'+j+'">'+esc(x)+'</li>':'<li class="lk">'+lockIc()+'Unseals at '+esc(STOPS[thTrig(k,j)].n)+'</li>'}).join("");
+ return'<div class="bth" data-testid="book-thread-'+k+'"><small class="eyb">This book\'s question</small><b>'+esc(t.q)+'</b><ul>'+ds+'</ul></div>'}
+function bkRecap(key,r,fresh){var b=BOOKS[r.k],nx=BOOKS[r.k+1],t=BTH[r.k];
+ return'<div class="bkr'+(fresh?" fresh":"")+'" data-testid="book-recap-'+r.k+'">'+coverSvg(r.k,true)+'<small class="eyb">Book '+(r.k+1)+' of '+BOOKS.length+' · complete</small><h3 class="bkr-t">'+esc(b.t)+'</h3><p class="bkr-e">'+esc(b.e)+'</p>'
+ +(t?'<div class="bkr-a" data-testid="book-recap-answer-'+r.k+'"><small>The question</small><b>'+esc(t.q)+'</b><p>'+esc(t.a)+'</p></div>':'')+bkStats(r)
+ +(fresh?'<button class="btn bkr-b" data-a="bkok" data-testid="book-recap-close">'+(nx?'Open Book '+(r.k+2)+': '+esc(nx.t):'Close the book')+'</button>':'')+'</div>'}
+function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.km,s0=CUM[b.a],s1=b.b+1<STOPS.length?CUM[b.b+1]:CUM[b.b],len=Math.max(1,s1-s0),pr=Math.max(0,Math.min(1,(km-s0)/len)),left=Math.max(0,s1-km);
+ var sn=(S.bk&&S.bk.snap)||{t:Date.now(),km:S.km},dd=(Date.now()-sn.t)/864e5,pace=dd>=3&&S.km>sn.km?(S.km-sn.km)/dd:180,wk=Math.max(1,Math.round(left/pace/7));
+ var done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).sort(function(a,c){return a[1].t1-c[1].t1}):[];
+ return'<div class="bkc" data-testid="journey-book-card">'+coverSvg(k,false)+'<div class="bkc-in"><small class="eyb">Book '+(k+1)+' of '+BOOKS.length+'</small><b class="bkc-t" data-testid="journey-book-title">'+esc(b.t)+'</b><span class="bkc-r">'+esc(STOPS[b.a].n)+' → '+esc(STOPS[b.b].n)+'</span><i class="bkc-bar"><i style="width:'+(pr*100).toFixed(1)+'%"></i></i><small class="bkc-m" data-testid="journey-book-left">'+nf(left)+' km left · about '+wk+' week'+(wk===1?'':'s')+' at your pace</small>'+thHtml(k,i,false)
+ +(done.length?'<details class="bkc-d"><summary data-testid="journey-books-done">Finished books · '+done.length+'</summary>'+done.map(function(d){return bkRecap(d[0],d[1],false)}).join("")+'</details>':'')+'</div></div>'}
+
+/* ---- Moment archive ---- */
+function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j;
+ for(j=i;j>=0;j--){var k=bookOf(j);if(k!==lb){if(lb>=0)o+='</div>';o+='<div class="sar-b"><small class="eyb sar-h">Book '+(k+1)+' · '+esc(BOOKS[k].t)+'</small>';lb=k}
+  var q=STOPS[j],bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
+  for(var d=1;d>=0;d--)if(BTH[k]&&thTrig(k,d)===j)o+='<div class="sar-t"><small>The plot thickens</small>'+esc(BTH[k].d[d])+'</div>';
+  o+='<div class="sar-i'+(j===i?" cur":"")+'" data-testid="story-archive-'+j+'"><b>'+flag(q.c)+' '+esc(q.n)+'</b><p>'+esc(momText(j))+'</p>'+(bt?'<p class="sar-x">'+esc(bt)+'</p>':'')+'</div>';n++}
+ if(lb>=0)o+='</div>';
+ return'<details class="sar" data-testid="journey-story-archive"><summary><span class="sar-ic"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="sar-tt"><b>Story so far</b><small data-testid="journey-story-count">'+n+' moment'+(n===1?'':'s')+', newest first</small></span><svg class="ni sar-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="sar-l">'+o+'</div></details>'}
+var _vJA=vJourney;
+vJourney=function(){var o=_vJA(),ix=o.indexOf('<details class="legd"');return ix<0?o+storyArchive():o.slice(0,ix)+storyArchive()+o.slice(ix)};
+
+/* ---- Today: plot developments ---- */
+var _ndT=notesDrawer;
+notesDrawer=function(){var i=where(S.km),k=bookOf(i),add="";S.thSeen=S.thSeen||{};
+ [0,1].forEach(function(d){var key=lapN()+":"+k+":"+d;if(BTH[k]&&i>=thTrig(k,d)&&!S.thSeen[key])add+='<div class="vgoal th-n" style="--c:#b9a6ff"><b>The plot thickens · Book '+(k+1)+'</b>'+esc(BTH[k].d[d])+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="thok" data-id="'+key+'" data-testid="today-thread-keep">File it</button></div>'});
+ var o=_ndT();if(!add)return o;if(!o)return _ndWrap(add,(add.match(/class="vgoal/g)||[]).length);
+ return o.replace('<div class="tnotes-b">','<div class="tnotes-b">'+add).replace(/(data-testid="today-notes-count">)(\d+)/,function(m,a,n){return a+(+n+(add.match(/class="vgoal/g)||[]).length)})};
+
+/* ---- Celebration memories ---- */
+var CELED=null,CELIMG={};
+function celList(){S.celebs=S.celebs||{};S.celMem=S.celMem||{};var P=RW.filter(isPeople);if(!P.length)return"";
+ return'<h2 class="cel-h">Celebrations</h2><p class="sub">Moments to share, not things to buy. They unlock as your total Marks earned grows, and never cost a single Mark. Add a photo and a line to keep the memory.</p><div class="cel-l" data-testid="celebrations-list">'+P.map(function(r){var c=r[0],on=(S.mks||0)>=c,dn=S.celebs[c],m=S.celMem[c],ed=CELED===String(c),nm=esc(String(r[2]).replace(/<[^>]*>/g,""));
+  var h='<div class="cel'+(on?" on":"")+(dn?" dn":"")+'" data-testid="celebration-'+c+'"><span class="cel-e">'+r[1]+'</span><span class="cel-t"><b>'+nm+'</b><small>'+(dn?'Celebrated '+esc(dn):on?'Unlocked at '+c+' Marks earned':'Unlocks at '+c+' Marks earned · '+(c-(S.mks||0))+' to go')+'</small></span>'
+   +(dn?(ed?'':'<button class="tpill" data-a="celedit" data-id="'+c+'" data-testid="celebration-memory-'+c+'">'+(m?'Edit':'Add memory')+'</button>'):on?'<button class="tpill cr" data-a="celebdone" data-id="'+c+'" data-testid="celebration-done-'+c+'">We celebrated</button>':'<span class="cel-lk">'+lockIc()+'</span>')+'</div>';
+  if(dn&&m&&!ed)h+='<figure class="celm" data-testid="celebration-memory-view-'+c+'">'+(m.img?'<img src="'+m.img+'" alt="'+nm+'">':'')+(m.line?'<figcaption>'+esc(m.line)+'</figcaption>':'')+'</figure>';
+  if(dn&&ed){var im=CELIMG[c]||(m&&m.img)||"";h+='<div class="celed" data-testid="celebration-editor-'+c+'"><label class="celed-ph">'+(im?'<img src="'+im+'" alt="">':'<span><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</span>')+'<input type="file" accept="image/*" data-celimg="'+c+'" data-testid="celebration-photo-input-'+c+'"></label><input class="inp" id="celline-'+c+'" maxlength="90" placeholder="One line to remember it by" value="'+esc((m&&m.line)||"")+'" data-testid="celebration-line-input-'+c+'"><div class="row"><button class="btn" data-a="celsave" data-id="'+c+'" data-testid="celebration-save-'+c+'">Save memory</button><button class="btn" data-a="celcancel" data-id="'+c+'">Cancel</button>'+(m?'<button class="btn danger" data-a="celdel" data-id="'+c+'">Remove</button>':'')+'</div></div>'}
+  return h}).join("")+'</div>'}
+document.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.celimg||!t.files||!t.files[0])return;var c=t.dataset.celimg,f=t.files[0],rd=new FileReader();
+ rd.onload=function(){var im=new Image();im.onload=function(){var mx=560,sc=Math.min(1,mx/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  var ln=$("celline-"+c),lv=ln?ln.value:"";CELIMG[c]=cv.toDataURL("image/jpeg",0.72);render();var l2=$("celline-"+c);if(l2)l2.value=lv};im.src=rd.result};rd.readAsDataURL(f)});
 
 setInterval(function(){document.querySelectorAll("[data-timer]").forEach(function(e){if(S.timer)e.textContent=tfmt()})},1000);render();splash();if(!S.tourDone&&!S.cfg)showTour();else if(!S.cfg)setup();else chk();if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0&&location.host.indexOf("claude")<0)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
