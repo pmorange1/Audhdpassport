@@ -38,4 +38,4 @@ var ALD=[
  "Halifax. He helps Tomas sort the last sack of post and finds a letter addressed to himself, in Marlowe's hand. He saves it for London.",
  "London. Aldous opens Marlowe's letter by the kettle. It says: 'Welcome back, A. There is always a spare chair.' He sits down."
 ];
-function aldLine(j){var a=BOOKS[13].a,dn=S.bk&&S.bk.done&&Object.keys(S.bk.done).some(function(k){return S.bk.done[k].k===12});return j>=a&&j<=BOOKS[13].b&&(dn||where(S.km)>=a)?(function(m){var p=STOPS[j].n+".";return m.indexOf(p)===0?m.slice(p.length).trim():m})(ALD[j-a]||""):""}
+function aldLine(j){fitBooks();if(STOPS.length!==222||!BOOKS[13])return"";var a=BOOKS[13].a,dn=S.bk&&S.bk.done&&Object.keys(S.bk.done).some(function(k){return S.bk.done[k].k===12});return j>=a&&j<=BOOKS[13].b&&(dn||where(S.km)>=a)?(function(m){var p=STOPS[j].n+".";return m.indexOf(p)===0?m.slice(p.length).trim():m})(ALD[j-a]||""):""}

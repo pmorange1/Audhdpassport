@@ -2020,7 +2020,8 @@ function act(a,id,x,el){roll();
  if(a==="celedit"){CELED=id;render();return}
  if(a==="celcancel"){CELED=null;delete CELIMG[id];render();return}
  if(a==="celdel"){S.celMem=S.celMem||{};delete S.celMem[id];CELED=null;save();render();return}
- if(a==="celsave"){S.celMem=S.celMem||{};var cm=S.celMem[id],cl=$("celline-"+id);S.celMem[id]={img:CELIMG[id]||(cm&&cm.img)||"",line:cl?cl.value.trim().slice(0,90):"",d:today()};try{localStorage.setItem("gp-quota-test","x");localStorage.removeItem("gp-quota-test");save();var ok=JSON.stringify(S).length<4.6e6;if(!ok){S.celMem[id].img=cm&&cm.img||"";save();say("That photo is too big to keep on this device. Try a smaller one.")}else say("Memory saved.")}catch(e){say("Could not save the photo on this device.")}CELED=null;delete CELIMG[id];render();return}
+ if(a==="celsave"){celSave(id);return}
+ if(a==="hardreset"){try{indexedDB.deleteDatabase("gp")}catch(e){}}
  if(a==="scrapbook"){scrapOpen(el);return}
  if(a==="scrapshare"){scrapShare(el);return}
  if(a==="scrapsend"){scrapSend();return}
@@ -2424,7 +2425,7 @@ var ALD=[
  "Halifax. He helps Tomas sort the last sack of post and finds a letter addressed to himself, in Marlowe's hand. He saves it for London.",
  "London. Aldous opens Marlowe's letter by the kettle. It says: 'Welcome back, A. There is always a spare chair.' He sits down."
 ];
-function aldLine(j){var a=BOOKS[13].a,dn=S.bk&&S.bk.done&&Object.keys(S.bk.done).some(function(k){return S.bk.done[k].k===12});return j>=a&&j<=BOOKS[13].b&&(dn||where(S.km)>=a)?(function(m){var p=STOPS[j].n+".";return m.indexOf(p)===0?m.slice(p.length).trim():m})(ALD[j-a]||""):""}
+function aldLine(j){fitBooks();if(STOPS.length!==222||!BOOKS[13])return"";var a=BOOKS[13].a,dn=S.bk&&S.bk.done&&Object.keys(S.bk.done).some(function(k){return S.bk.done[k].k===12});return j>=a&&j<=BOOKS[13].b&&(dn||where(S.km)>=a)?(function(m){var p=STOPS[j].n+".";return m.indexOf(p)===0?m.slice(p.length).trim():m})(ALD[j-a]||""):""}
 
 /* ---- Story Every Stop: one hand-written moment per stop (index-aligned with STOPS) ---- */
 var MOMENTS=[
@@ -2767,7 +2768,12 @@ vCasebook=function(){var o=_vCB2();if(cbTab!=="clues")return o;
  return'<div class="cbv clues">'+o+'</div>'};
 
 /* ---- Leg Books ---- */
-function bookOf(i){for(var k=0;k<BOOKS.length;k++)if(i>=BOOKS[k].a&&i<=BOOKS[k].b)return k;return BOOKS.length-1}
+var BOOKS0=BOOKS.slice();
+function fitBooks(){var n=STOPS.length;if(fitBooks.n===n)return;fitBooks.n=n;if(n===222){BOOKS=BOOKS0.slice();return}
+ var tot=CUM[n-1]+(STOPS[n-1].d||0),k=Math.max(1,Math.min(BOOKS0.length,Math.round(tot/9800))),per=tot/k,out=[],a=0,j;
+ for(var q=0;q<k;q++){var lim=(q+1)*per;for(j=a;j<n-1&&CUM[j+1]<lim;j++);if(q===k-1)j=n-1;if(j<a)j=a;out.push({a:a,b:j,t:BOOKS0[q].t,e:BOOKS0[q].e});a=j+1;if(a>n-1)break}
+ out[out.length-1].b=n-1;BOOKS=out}
+function bookOf(i){fitBooks();for(var k=0;k<BOOKS.length;k++)if(i>=BOOKS[k].a&&i<=BOOKS[k].b)return k;return BOOKS.length-1}
 function lapN(){return LAP?Math.floor(S.km/LAP)+1:1}
 function xpTot(){var x=0;HOB.forEach(function(h){x+=S.xp[h.id]||0});return x}
 function bkSnap(part){return{t:Date.now(),km:S.km,xp:xpTot(),pz:Object.keys(S.pz||{}).length,d:today(),part:!!part}}
@@ -2775,7 +2781,7 @@ function bkSync(){S.bk=S.bk||{};S.bk.done=S.bk.done||{};var i=where(S.km),k=book
  if(!S.bk.cur){S.bk.cur=key;S.bk.snap=bkSnap(i>BOOKS[k].a||S.km>0);try{save()}catch(e){}return}
  if(S.bk.cur===key)return;
  var p=S.bk.cur.split(":"),pl=+p[0],pk=+p[1],nl=lapN();
- if(nl>pl||(nl===pl&&k>pk)){var sn=S.bk.snap||bkSnap(true),cu=bkSnap(),a=BOOKS[pk],cs={},act=0,j;for(j=a.a;j<=a.b;j++)cs[STOPS[j].c]=1;
+ if(nl>pl||(nl===pl&&k>pk)){var sn=S.bk.snap||bkSnap(true),cu=bkSnap(),a=BOOKS[pk]||BOOKS[BOOKS.length-1],cs={},act=0,j;for(j=a.a;j<=a.b;j++)cs[STOPS[j].c]=1;
   Object.keys(S.hist||{}).forEach(function(d){var h=S.hist[d];if(d>=sn.d&&h&&h.km>0)act++});
   S.bk.done[S.bk.cur]={k:pk,t0:sn.t,t1:cu.t,km:Math.round(cu.km-sn.km),stops:a.b-a.a+1,cn:Object.keys(cs).length,hh:Math.round((cu.xp-sn.xp)/6)/10,pz:Math.max(0,cu.pz-sn.pz),act:act,part:!!sn.part};
   S.bk.fresh=S.bk.cur}
@@ -2784,7 +2790,7 @@ function bkStats(r){var days=Math.max(1,Math.round((r.t1-r.t0)/864e5));
  return'<div class="bkr-g">'+[[days,days===1?"day":"days"],[nf(r.km),"km"],[r.stops,"stops"],[r.cn,"countries"],[r.hh,"hobby hours"],[r.pz,"puzzles"]].map(function(x){return'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div>'+(r.part?'<small class="bkr-n">Counted from when books were added, so some early days are missing.</small>':'')}
 
 /* ---- Story every stop ---- */
-function momText(i){var m=MOMENTS[i]||"",n=STOPS[i].n+".";return m.indexOf(n)===0?m.slice(n.length).trim():m}
+function momText(i){var m=MOMENTS[i]||"",n=STOPS[i].n;if(m.indexOf(n)!==0)return"";m=m.slice(n.length);return m.replace(/^\.\s*/,"").trim()}
 function momKey(i){return lapN()+":"+i}
 
 /* ---- Kinder rewards ---- */
@@ -2799,7 +2805,7 @@ vHobbies=function(){kindFix();if(hbTab!=="treats")return _vHobK();var o=_vHobK()
 /* ---- Today: moments, celebrations and book recaps ---- */
 var _ndK=notesDrawer;
 notesDrawer=function(){var i=where(S.km),k=momKey(i),bk=bookOf(i),add="",al=aldLine(i);S.momSeen=S.momSeen||{};S.thSeen=S.thSeen||{};
- if(MOMENTS[i]&&!S.momSeen[k])add+='<div class="vgoal mom" style="--c:var(--orange)"><b>At '+esc(STOPS[i].n)+'</b>'+esc(momText(i))+(al?'<span class="ald"><b>Aldous.</b> '+esc(al)+'</span>':'')+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="momok" data-id="'+k+'" data-testid="today-moment-keep">Keep it</button></div>';
+ if(momText(i)&&!S.momSeen[k])add+='<div class="vgoal mom" style="--c:var(--orange)"><b>At '+esc(STOPS[i].n)+'</b>'+esc(momText(i))+(al?'<span class="ald"><b>Aldous.</b> '+esc(al)+'</span>':'')+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="momok" data-id="'+k+'" data-testid="today-moment-keep">Keep it</button></div>';
  [0,1].forEach(function(d){var key=lapN()+":"+bk+":"+d;if(BTH[bk]&&i>=thTrig(bk,d)&&!S.thSeen[key])add+='<div class="vgoal th-n" style="--c:#b9a6ff"><b>The plot thickens · Book '+(bk+1)+'</b>'+esc(BTH[bk].d[d])+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="thok" data-id="'+key+'" data-testid="today-thread-keep">File it</button></div>'});
  var c=celReady();if(c)add+='<div class="vgoal cel-n" style="--c:var(--gold)"><b>Time to celebrate</b>You have passed '+c[0]+' Marks of hobby time. A lovely excuse for: '+esc(String(c[2]).replace(/<[^>]*>/g,""))+'. Nothing is spent.<div class="row" style="margin-top:8px"><button class="btn" data-a="celebdone" data-id="'+c[0]+'" data-testid="today-celebrate-done">We celebrated</button><button class="btn" data-a="celsnooze" data-id="'+c[0]+'" data-testid="today-celebrate-later">Later</button></div></div>';
  var o=_ndK();if(S.simple)o=o.replace(/<div class="sty-x"><span><b>New in the casebook\.<\/b>[\s\S]*?<\/button><\/div>/,"");
@@ -2866,7 +2872,7 @@ var _rdF=render;render=function(){_rdF();try{finAnim()}catch(e){}};
 
 /* ---- Memory scrapbook ---- */
 function memList(){S.celMem=S.celMem||{};return RW.filter(isPeople).filter(function(r){var m=S.celMem[r[0]];return m&&(m.img||m.line)}).map(function(r){return{r:r,m:S.celMem[r[0]],nm:String(r[2]).replace(/<[^>]*>/g,"")}})}
-function scrapHtml(){var M=memList();return'<div class="scrap" data-testid="scrapbook"><small class="eyb">Shared memories</small><h3 class="scrap-t">Our scrapbook</h3><div class="scrap-g">'+M.map(function(x,n){return'<figure class="scrap-i" style="--rot:'+((n*7)%9-4)+'deg">'+(x.m.img?'<img src="'+x.m.img+'" alt="'+esc(x.nm)+'">':'<span class="scrap-e">'+x.r[1]+'</span>')+'<figcaption><b>'+esc(x.nm)+'</b>'+(x.m.line?esc(x.m.line):'')+'</figcaption></figure>'}).join("")+'</div><button class="btn" style="width:100%;margin-top:14px" data-a="scrapshare" data-testid="scrapbook-share">Make one shareable card</button></div>'}
+function scrapHtml(){var M=memList();return'<div class="scrap" data-testid="scrapbook"><small class="eyb">Shared memories</small><h3 class="scrap-t">Our scrapbook</h3><div class="scrap-g">'+M.map(function(x,n){return'<figure class="scrap-i" style="--rot:'+((n*7)%9-4)+'deg">'+(x.m.img?'<img src="'+x.m.img+'" alt="'+esc(x.nm)+'">':'<span class="scrap-e">'+x.r[1]+'</span>')+'<figcaption><b>'+esc(x.nm)+'</b>'+(x.m.line?esc(x.m.line):'')+'</figcaption></figure>'}).join("")+'</div><div class="row" style="margin-top:14px"><button class="btn" data-a="scrapshare" data-testid="scrapbook-share">Make one shareable card</button><button class="btn" data-a="cancel" data-testid="scrapbook-close">Close</button></div></div>'}
 function scrapCard(cb){var M=memList().slice(0,6),W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
  x.fillStyle="#0b1728";x.fillRect(0,0,W,H);x.fillStyle="#f2703f";x.font="700 26px sans-serif";x.fillText("GLOBETROTTER PASSPORT · SCRAPBOOK",70,96);x.fillStyle="#f3ede2";x.font="600 64px Georgia,serif";x.fillText("Our celebrations",70,176);
  var cols=2,cw=440,ch=470,gx=70,gy=240,left=M.length;if(!left){cb(cv.toDataURL("image/png"));return}
@@ -2876,8 +2882,13 @@ function scrapCard(cb){var M=memList().slice(0,6),W=1080,H=1350,cv=document.crea
   var im=new Image();im.onload=function(){var r=Math.max(cw/im.width,260/im.height),w=im.width*r,h=im.height*r;x.save();x.beginPath();x.rect(cx,cy,cw,260);x.clip();x.drawImage(im,cx+(cw-w)/2,cy+(260-h)/2,w,h);x.restore();txt()};im.onerror=txt;im.src=it.m.img})}
 var SCRAPURL="";
 function scrapOpen(el){openModal(scrapHtml(),el)}
-function scrapShare(el){scrapCard(function(u){SCRAPURL=u;openModal('<div class="scrap"><h3 class="scrap-t">Ready to share</h3><img src="'+u+'" alt="Scrapbook card" class="scrap-card" data-testid="scrapbook-card-image"><div class="row" style="margin-top:12px"><a class="btn" href="'+u+'" download="our-celebrations.jpg" data-testid="scrapbook-download">Save image</a>'+(navigator.share?'<button class="btn" data-a="scrapsend" data-testid="scrapbook-send">Share</button>':'')+'</div></div>',el)})}
+function scrapShare(el){scrapCard(function(u){SCRAPURL=u;openModal('<div class="scrap"><h3 class="scrap-t">Ready to share</h3><img src="'+u+'" alt="Scrapbook card" class="scrap-card" data-testid="scrapbook-card-image"><div class="row" style="margin-top:12px"><a class="btn" href="'+u+'" download="our-celebrations.jpg" data-testid="scrapbook-download">Save image</a>'+(navigator.share?'<button class="btn" data-a="scrapsend" data-testid="scrapbook-send">Share</button>':'')+'<button class="btn" data-a="cancel" data-testid="scrapbook-card-close">Close</button></div></div>',el)})}
 function scrapSend(){try{fetch(SCRAPURL).then(function(r){return r.blob()}).then(function(b){var f=new File([b],"our-celebrations.jpg",{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"Our celebrations"}).catch(function(){});else navigator.share({title:"Our celebrations"}).catch(function(){})})}catch(e){}}
+
+function celSave(id){S.celMem=S.celMem||{};var cm=S.celMem[id],cl=$("celline-"+id);S.celMem[id]={img:CELIMG[id]||(cm&&cm.img)||"",line:cl?cl.value.trim().slice(0,90):"",d:today()};save();
+ var ok=false;try{ok=localStorage.getItem(KEY)===JSON.stringify(S)}catch(e){}
+ if(!ok){if(cm)S.celMem[id]=cm;else delete S.celMem[id];save();say("Could not save that memory on this device. Try a smaller photo, or back up and free some space.");render();return}
+ say("Memory saved.");CELED=null;delete CELIMG[id];render()}
 
 setInterval(function(){document.querySelectorAll("[data-timer]").forEach(function(e){if(S.timer)e.textContent=tfmt()})},1000);render();splash();if(!S.tourDone&&!S.cfg)showTour();else if(!S.cfg)setup();else chk();if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0&&location.host.indexOf("claude")<0)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
