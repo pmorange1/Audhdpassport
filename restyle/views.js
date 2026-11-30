@@ -135,7 +135,8 @@ function bkStats(r){var days=Math.max(1,Math.round((r.t1-r.t0)/864e5));
  return'<div class="bkr-g">'+[[days,days===1?"day":"days"],[nf(r.km),"km"],[r.stops,"stops"],[r.cn,"countries"],[r.hh,"hobby hours"],[r.pz,"puzzles"]].map(function(x){return'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div>'+(r.part?'<small class="bkr-n">Counted from when books were added, so some early days are missing.</small>':'')}
 
 /* ---- Story every stop ---- */
-function momText(i){var m=MOMENTS[i]||"",n=STOPS[i].n;if(m.indexOf(n)!==0)return"";m=m.slice(n.length);return m.replace(/^\.\s*/,"").trim()}
+function momRaw(i){var n=STOPS[i].n;if(STOPS.length===222)return MOMENTS[i]||"";if(i>0&&i===STOPS.length-1&&MOMENTS[221].indexOf(n)===0)return MOMENTS[221];for(var k=0;k<MOMENTS.length;k++)if(MOMENTS[k].indexOf(n)===0)return MOMENTS[k];return""}
+function momText(i){var m=momRaw(i),n=STOPS[i].n;if(m.indexOf(n)!==0)return"";m=m.slice(n.length);return m.replace(/^\.\s*/,"").trim()}
 function momKey(i){return lapN()+":"+i}
 
 /* ---- Kinder rewards ---- */
@@ -172,7 +173,7 @@ vSettings=function(){return _vSetK().replace('<section class="sgrp" data-testid=
 function thTrig(k,j){var b=BOOKS[k];return b.a+Math.round((b.b-b.a)*[0.4,0.75][j])}
 function thHtml(k,i,full){var t=BTH[k];if(!t)return"";var ds=t.d.map(function(x,j){return i>=thTrig(k,j)||full?'<li data-testid="book-thread-dev-'+k+'-'+j+'">'+esc(x)+'</li>':'<li class="lk">'+lockIc()+'Unseals at '+esc(STOPS[thTrig(k,j)].n)+'</li>'}).join("");
  return'<div class="bth" data-testid="book-thread-'+k+'"><small class="eyb">This book\'s question</small><b>'+esc(t.q)+'</b><ul>'+ds+'</ul></div>'}
-function bkRecap(key,r,fresh){var b=BOOKS[r.k],nx=BOOKS[r.k+1],t=BTH[r.k],an=fresh&&!FINDONE[key]&&S.motion!=="off";
+function bkRecap(key,r,fresh){if(!r||!BOOKS[r.k])return"";var b=BOOKS[r.k],nx=BOOKS[r.k+1],t=BTH[r.k],an=fresh&&!FINDONE[key]&&S.motion!=="off";
  return'<div class="bkr'+(fresh?" fresh":"")+(an?" anim":"")+'" data-testid="book-recap-'+r.k+'" data-key="'+esc(key)+'"><div class="bkr-cv">'+coverSvg(r.k,true)+(an?'<i class="bkr-lid" aria-hidden="true" style="--ca:'+BCOV[r.k][2]+';--c0:'+BCOV[r.k][0]+'"><b>'+esc(b.t)+'</b></i>':'')+'</div><small class="eyb">Book '+(r.k+1)+' of '+BOOKS.length+' · complete</small><h3 class="bkr-t">'+esc(b.t)+'</h3><p class="bkr-e"'+(an?' data-type="1"':'')+' data-testid="book-recap-ending">'+esc(b.e)+'</p>'
  +(t?'<div class="bkr-a" data-testid="book-recap-answer-'+r.k+'"><small>The question</small><b>'+esc(t.q)+'</b><p>'+esc(t.a)+'</p></div>':'')+bkStats(r)
  +(fresh?'<button class="btn bkr-b" data-a="bkok" data-testid="book-recap-close">'+(nx?'Open Book '+(r.k+2)+': '+esc(nx.t):'Close the book')+'</button>':'')+'</div>'}
@@ -182,7 +183,7 @@ function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.k
  +'<details class="bkc-q"><summary data-testid="journey-book-question-toggle"><span>This book\'s question</span><small>'+un+' of 2 clues unsealed</small></summary>'+thHtml(k,i,false)+'</details></div>'}
 
 /* ---- Moment archive ---- */
-function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j,done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).sort(function(a,c){return c[1].t1-a[1].t1}):[];
+function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j,done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).filter(function(d){return d[1]&&BOOKS[d[1].k]}).sort(function(a,c){return c[1].t1-a[1].t1}):[];
  for(j=i;j>=0;j--){var k=bookOf(j);if(k!==lb){if(lb>=0)o+='</div>';o+='<div class="sar-b"><small class="eyb sar-h">Book '+(k+1)+' · '+esc(BOOKS[k].t)+'</small>';lb=k}
   var q=STOPS[j],bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"",al=aldLine(j);
   for(var d=1;d>=0;d--)if(BTH[k]&&thTrig(k,d)===j)o+='<div class="sar-t"><small>The plot thickens</small>'+esc(BTH[k].d[d])+'</div>';
@@ -200,9 +201,11 @@ function celList(){S.celebs=S.celebs||{};S.celMem=S.celMem||{};var P=RW.filter(i
   if(dn&&m&&!ed)h+='<figure class="celm" data-testid="celebration-memory-view-'+c+'">'+(m.img?'<img src="'+m.img+'" alt="'+nm+'">':'')+(m.line?'<figcaption>'+esc(m.line)+'</figcaption>':'')+'</figure>';
   if(dn&&ed){var im=CELIMG[c]||(m&&m.img)||"";h+='<div class="celed" data-testid="celebration-editor-'+c+'"><label class="celed-ph">'+(im?'<img src="'+im+'" alt="">':'<span><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</span>')+'<input type="file" accept="image/*" data-celimg="'+c+'" data-testid="celebration-photo-input-'+c+'"></label><input class="inp" id="celline-'+c+'" maxlength="90" placeholder="One line to remember it by" value="'+esc((m&&m.line)||"")+'" data-testid="celebration-line-input-'+c+'"><div class="row"><button class="btn" data-a="celsave" data-id="'+c+'" data-testid="celebration-save-'+c+'">Save memory</button><button class="btn" data-a="celcancel" data-id="'+c+'">Cancel</button>'+(m?'<button class="btn danger" data-a="celdel" data-id="'+c+'">Remove</button>':'')+'</div></div>'}
   return h}).join("")+'</div>'}
-document.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.celimg||!t.files||!t.files[0])return;var c=t.dataset.celimg,f=t.files[0],rd=new FileReader();
+var CELPEND={};
+function celFail(c){delete CELPEND[c];say("That photo could not be read. Try a JPEG or PNG image.")}
+document.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.celimg||!t.files||!t.files[0])return;var c=t.dataset.celimg,f=t.files[0],rd=new FileReader();CELPEND[c]=1;rd.onerror=function(){celFail(c)};
  rd.onload=function(){var im=new Image();im.onload=function(){var mx=560,sc=Math.min(1,mx/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
-  var ln=$("celline-"+c),lv=ln?ln.value:"";CELIMG[c]=cv.toDataURL("image/jpeg",0.72);render();var l2=$("celline-"+c);if(l2)l2.value=lv};im.src=rd.result};rd.readAsDataURL(f)});
+  var ln=$("celline-"+c),lv=ln?ln.value:"";CELIMG[c]=cv.toDataURL("image/jpeg",0.72);delete CELPEND[c];render();var l2=$("celline-"+c);if(l2)l2.value=lv};im.onerror=function(){celFail(c)};im.src=rd.result};rd.readAsDataURL(f)});
 
 /* ---- Book finale animation ---- */
 var FINDONE={};
@@ -230,7 +233,9 @@ function scrapOpen(el){openModal(scrapHtml(),el)}
 function scrapShare(el){scrapCard(function(u){SCRAPURL=u;openModal('<div class="scrap"><h3 class="scrap-t">Ready to share</h3><img src="'+u+'" alt="Scrapbook card" class="scrap-card" data-testid="scrapbook-card-image"><div class="row" style="margin-top:12px"><a class="btn" href="'+u+'" download="our-celebrations.jpg" data-testid="scrapbook-download">Save image</a>'+(navigator.share?'<button class="btn" data-a="scrapsend" data-testid="scrapbook-send">Share</button>':'')+'<button class="btn" data-a="cancel" data-testid="scrapbook-card-close">Close</button></div></div>',el)})}
 function scrapSend(){try{fetch(SCRAPURL).then(function(r){return r.blob()}).then(function(b){var f=new File([b],"our-celebrations.jpg",{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"Our celebrations"}).catch(function(){});else navigator.share({title:"Our celebrations"}).catch(function(){})})}catch(e){}}
 
-function celSave(id){S.celMem=S.celMem||{};var cm=S.celMem[id],cl=$("celline-"+id);S.celMem[id]={img:CELIMG[id]||(cm&&cm.img)||"",line:cl?cl.value.trim().slice(0,90):"",d:today()};save();
+function celSave(id,tries){if(CELPEND[id]&&(tries||0)<40){setTimeout(function(){celSave(id,(tries||0)+1)},150);return}S.celMem=S.celMem||{};var cm=S.celMem[id],cl=$("celline-"+id);S.celMem[id]={img:CELIMG[id]||(cm&&cm.img)||"",line:cl?cl.value.trim().slice(0,90):"",d:today()};save();
  var ok=false;try{ok=localStorage.getItem(KEY)===JSON.stringify(S)}catch(e){}
  if(!ok){if(cm)S.celMem[id]=cm;else delete S.celMem[id];save();say("Could not save that memory on this device. Try a smaller photo, or back up and free some space.");render();return}
  say("Memory saved.");CELED=null;delete CELIMG[id];render()}
+
+function idbClear(){try{var rq=indexedDB.open("gp");rq.onsuccess=function(){var db=rq.result,names=[].slice.call(db.objectStoreNames);if(!names.length){db.close();return}var tx=db.transaction(names,"readwrite");names.forEach(function(n){tx.objectStore(n).clear()});tx.oncomplete=function(){db.close()};tx.onerror=function(){db.close()}}}catch(e){}}
