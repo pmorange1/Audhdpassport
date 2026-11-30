@@ -273,3 +273,32 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 
 .seg.slim{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important}
 .seg.slim button{flex:1 0 auto!important;width:auto!important}
+/* ---- Decluttered Today ---- */
+.tmore{margin:2px 0 6px}
+.tmore-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;padding:10px 2px;color:var(--mute);font:500 13.5px/1.4 var(--body);text-align:left;cursor:pointer}
+.tmore-c{flex:none;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:12px;letter-spacing:.04em;color:var(--ink);opacity:.8}
+.tmore-c .ni{width:14px;height:14px;transition:transform .25s ease}
+.tmore.open .tmore-c .ni,.tnotes.open .tnotes-ch{transform:rotate(180deg)}
+.tmore-b{padding:4px 0 8px;animation:sheetup .3s ease both}
+.tnotes{margin:14px 0 6px;border-radius:var(--r3);border:1px solid var(--line);background:color-mix(in srgb,var(--surf) 85%,transparent);overflow:hidden}
+.tnotes-h{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px 16px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .2s ease}
+.tnotes-h:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tnotes-i{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 16%,var(--bg));color:var(--gold)}
+.tnotes-i .ni{width:20px;height:20px}
+.tnotes-i i{position:absolute;top:-3px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--orange);color:var(--cream-ink);font:800 10.5px/18px var(--body);font-style:normal;text-align:center}
+.tnotes-t b{display:block;font:600 17px/1.2 var(--head)}
+.tnotes-t small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px;text-transform:capitalize}
+.tnotes-ch{width:18px;height:18px;color:var(--mute);transition:transform .25s ease}
+.tnotes-b{padding:0 16px 14px;display:grid;gap:10px;animation:sheetup .3s ease both}
+.tnotes-b .sty{margin:0;padding:0;border:0;background:none}
+.tnotes-b .vgoal{margin:0!important}
+.tnotes-b .btn{min-height:40px!important}
+.tlist .card{min-height:0;padding:12px 14px}
+.tlist .card small{font-size:12.5px}
+.tbonus{margin-top:10px}
+.tfoot{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.tfoot .tpill{color:var(--mute)}
+.tmood{margin:8px 2px 0;font-size:13.5px}
+.eh{flex-wrap:wrap!important;row-gap:10px!important}
+.eh h2{flex:1 1 100%!important;white-space:nowrap}
+.eh-p{justify-content:flex-start!important;flex-wrap:nowrap!important}
