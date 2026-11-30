@@ -181,3 +181,13 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 .next-block .start.un-done{padding:0 18px}.next-block .btn.tp{padding:0 15px}.un-acts{gap:8px}
 @media (max-width:420px){.chips{gap:5px}.chip{padding:0 10px;height:38px;font-size:14px}.hud .mute-btn{width:38px;height:38px;min-width:38px;min-height:38px}.who{font-size:19.5px}.hud{padding:14px 14px 12px}.eh h2{font-size:26px}}
 .foot>.btn,.row>.btn{white-space:normal;min-width:0;line-height:1.25}
+
+.mc-map{position:relative}
+.mstamp{position:absolute;right:16px;top:12px;pointer-events:none;display:grid;place-items:center;animation:mstamp 4.2s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}
+.mstamp-in{display:grid;justify-items:center;gap:1px;padding:8px 14px;border:3px double var(--gem,#f2703f);border-radius:10px;color:var(--gem,#f2703f);background:color-mix(in srgb,var(--bg,#0b1626) 55%,transparent);backdrop-filter:blur(2px);transform:rotate(-9deg)}
+.mstamp-in small{font:700 9px var(--body,sans-serif);letter-spacing:.22em}
+.mstamp-in b{font:800 15px var(--head,serif);letter-spacing:.04em;white-space:nowrap}
+.mstamp-ink{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gem,#f2703f) 45%,transparent) 0 30%,transparent 62%);animation:mink 4.2s var(--d,0ms) ease-out both}
+@keyframes mstamp{0%{opacity:0;transform:scale(2.4)}12%{opacity:1;transform:scale(.92)}17%{transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes mink{0%,9%{opacity:0;transform:scale(.3)}14%{opacity:.9}40%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mstamp{animation:mfade 4.2s var(--d,0ms) both}.mstamp-ink{display:none}@keyframes mfade{0%,85%{opacity:1}100%{opacity:0}}}

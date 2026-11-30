@@ -517,6 +517,16 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 @media (max-width:420px){.chips{gap:5px}.chip{padding:0 10px;height:38px;font-size:14px}.hud .mute-btn{width:38px;height:38px;min-width:38px;min-height:38px}.who{font-size:19.5px}.hud{padding:14px 14px 12px}.eh h2{font-size:26px}}
 .foot>.btn,.row>.btn{white-space:normal;min-width:0;line-height:1.25}
 
+.mc-map{position:relative}
+.mstamp{position:absolute;right:16px;top:12px;pointer-events:none;display:grid;place-items:center;animation:mstamp 4.2s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}
+.mstamp-in{display:grid;justify-items:center;gap:1px;padding:8px 14px;border:3px double var(--gem,#f2703f);border-radius:10px;color:var(--gem,#f2703f);background:color-mix(in srgb,var(--bg,#0b1626) 55%,transparent);backdrop-filter:blur(2px);transform:rotate(-9deg)}
+.mstamp-in small{font:700 9px var(--body,sans-serif);letter-spacing:.22em}
+.mstamp-in b{font:800 15px var(--head,serif);letter-spacing:.04em;white-space:nowrap}
+.mstamp-ink{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gem,#f2703f) 45%,transparent) 0 30%,transparent 62%);animation:mink 4.2s var(--d,0ms) ease-out both}
+@keyframes mstamp{0%{opacity:0;transform:scale(2.4)}12%{opacity:1;transform:scale(.92)}17%{transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes mink{0%,9%{opacity:0;transform:scale(.3)}14%{opacity:.9}40%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mstamp{animation:mfade 4.2s var(--d,0ms) both}.mstamp-ink{display:none}@keyframes mfade{0%,85%{opacity:1}100%{opacity:0}}}
+
 </style>
 </head>
 <body>
@@ -1597,9 +1607,15 @@ function worldMap(i){var id=++WMID,o="",land="",grid="",route="",done="",pre=nul
  return'<svg viewBox="0 0 340 172" class="wmap" role="img" aria-label="World map showing your position"><defs><clipPath id="wmc'+id+'"><ellipse cx="170" cy="86" rx="168" ry="84"/></clipPath><radialGradient id="wmo'+id+'" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="var(--map-o1)"/><stop offset="1" stop-color="var(--map-o2)"/></radialGradient></defs><ellipse cx="170" cy="86" rx="168" ry="84" fill="url(#wmo'+id+')" class="wm-oc"/><g clip-path="url(#wmc'+id+')"><path d="'+grid+'" class="wm-g"/><path d="'+land+'" class="wm-l"/><path d="'+route+'" class="wm-r"/><path d="'+done+'" class="wm-d"/>'+dots+'</g><circle cx="'+cp[0].toFixed(1)+'" cy="'+cp[1].toFixed(1)+'" r="3" class="wm-p1"/><circle cx="'+cp[0].toFixed(1)+'" cy="'+cp[1].toFixed(1)+'" r="2.4" class="wm-p2"/></svg>'}
 function legLabel(i){var leg=legOf(i),nm=String((LEGS[leg]&&LEGS[leg][0])||"").replace(/^Leg \d+:\s*/,"");return"Leg "+(leg+1)+" of "+LEGS.length+(nm?" · "+nm:"")}
 function legPct(i){try{var leg=legOf(i),from=CUM[LS[leg]]||0,to=(LE[leg]+1<CUM.length?CUM[LE[leg]+1]:LAP)||LAP;return Math.max(0,Math.min(100,(S.km-from)/Math.max(1,to-from)*100))}catch(e){return 0}}
+var MSTAMP=null;
+function arrStamp(i){var now=Date.now();if(!MSTAMP)MSTAMP={i:i,t:0};else if(i>MSTAMP.i)MSTAMP={i:i,t:0,p:1};else if(i<MSTAMP.i)MSTAMP={i:i,t:0};
+ if(MSTAMP.p){if(!MSTAMP.w)MSTAMP.w=setTimeout(function go(){var ov=function(){return document.querySelector(".intro[role=dialog]")};function fire(){MSTAMP.p=0;MSTAMP.w=0;MSTAMP.t=Date.now();render()}
+  if(!ov())return fire();var o=new MutationObserver(function(){if(!ov()){o.disconnect();fire()}});o.observe(document.body,{childList:true})},700);return''}
+ var el=now-MSTAMP.t;if(el>4200)return'';var q=STOPS[i];
+ return'<div class="mstamp" style="--d:-'+el+'ms" aria-live="polite" data-testid="map-arrival-stamp"><i class="mstamp-ink" aria-hidden="true"></i><span class="mstamp-in"><small>Arrived</small><b data-testid="map-arrival-stamp-name">'+flag(q.c)+' '+esc(q.n)+'</b><small>'+new Date().toLocaleDateString(undefined,{day:"numeric",month:"short"}).toUpperCase()+'</small></span></div>'}
 function mapCard(mode){var i=where(S.km),a=STOPS[i],b=STOPS[i+1],head=mode==="t"?'<button class="mc-head" data-a="view" data-id="journey" data-testid="map-card-open-journey"><span><small class="eyb">'+esc(legLabel(i))+'</small><b class="mc-t" data-testid="map-card-location">Near '+flag(a.c)+' '+esc(a.n)+'</b></span><svg class="ni mc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="mc-bar" aria-hidden="true"><i style="width:'+legPct(i).toFixed(1)+'%"></i></div>':'';
  var stats=mode==="t"?'<div class="mc-stats"><div><small>Today</small><b data-testid="map-card-today-km">'+nf(S.tkm)+' km</b></div><div><small>Next stop</small><b data-testid="map-card-next-stop">'+(b?flag(b.c)+' '+esc(b.n):'Home')+'</b></div><div><small>To go</small><b data-testid="map-card-to-go">'+(b?nf(CUM[i+1]-S.km)+' km':'0 km')+'</b></div></div>':'';
- return'<div class="mcard'+(mode==="t"?"":" mcard-j")+'" data-testid="world-map-card">'+head+'<div class="mc-map" data-a="stopinfo" data-id="'+i+'" role="button" tabindex="0" aria-label="Current stop details" data-testid="world-map">'+worldMap(i)+'</div>'+stats+'</div>'}
+ return'<div class="mcard'+(mode==="t"?"":" mcard-j")+'" data-testid="world-map-card">'+head+'<div class="mc-map" data-a="stopinfo" data-id="'+i+'" role="button" tabindex="0" aria-label="Current stop details" data-testid="world-map">'+worldMap(i)+(mode==="t"?arrStamp(i):'')+'</div>'+stats+'</div>'}
 function journeyTop(i){var b=STOPS[i+1],lap=Math.floor(S.km/LAP)+1,pc=Math.floor((S.km%LAP)/LAP*100),st=0;STOPS.forEach(function(q,j){if(CUM[j]<=S.km)st++});
  return'<small class="eyb" data-testid="journey-lap-label">Lap '+lap+' · '+pc+'% round the world</small><h1 class="ptitle">The journey</h1>'+mapCard("j")
  +'<div class="jstats"><div><small>Travelled</small><b data-testid="journey-travelled">'+nf(S.km)+'</b><span>km</span></div><div><small>Stops</small><b data-testid="journey-stops">'+st+'</b><span>of '+STOPS.length+'</span></div><div><small>Next</small><b data-testid="journey-next-km">'+(b?nf(CUM[i+1]-S.km):0)+'</b><span>'+(b?'km to '+esc(b.n):'You are home')+'</span></div></div>'}
