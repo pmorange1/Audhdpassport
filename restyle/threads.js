@@ -15,3 +15,27 @@ var BTH=[
  {q:"What does the left-leaning apology really say?",d:["Caracas. The apology is written in grey ink: 'I was told quiet was safe. It was only quiet.'","Paramaribo. Only a few towers are still dark. Priya realises they are the ones Aldous personally switched off."],a:"Aldous Vane is sorry. He switched off the towers because he was told to, and kept Marlowe's letters because he could not throw them away. He asks, in a postscript, whether he can walk the last stretch with you."},
  {q:"Where is Dr Ines Marlowe?",d:["Mexico City. Her letter: 'Almost home. Home was never the point. You were.' It is postmarked tomorrow.","Halifax. The last letter in Tomas's sack is addressed to you, in your own handwriting."],a:"Marlowe was never missing. She was always one stop ahead, posting letters dated tomorrow so the road would feel kinder. She is waiting in London with a kettle and a spare chair for Aldous. The map is complete because you walked it."}
 ];
+/* ---- Aldous walks along: his own line at every stop of Book 14 (stops 202–221) ---- */
+var ALD=[
+ "Mexico City. 'I have never walked anywhere without a memo,' he says. He holds the map upside down, on purpose, to see if it feels different. It does.",
+ "Havana. He taps his foot to Sef's tune, out of time, then in time. 'I switched off the tower here,' he says quietly. Priya switches it back on. He claps.",
+ "Nassau. Aldous takes off his grey coat for the first time. Underneath is a jumper with a small, faded lighthouse on it.",
+ "Kingston. He buys everyone a patty with his last Department expenses card. 'Inappropriate,' he says, delighted.",
+ "Port-au-Prince. He finds a painting of a man in grey walking into colour. He stands in front of it for a long time.",
+ "Santo Domingo. 'I used to count how quickly people walked,' he admits. 'I never once asked where they were going.'",
+ "Basseterre. Aldous tries a hammock. The hammock wins. Tomas takes a photograph for the archive.",
+ "St. John's. He writes his resignation on the back of a beach menu. It is very short and very polite.",
+ "Roseau. At the boiling lake he says the Department called people like you 'inefficient'. Then he says, 'They were wrong.'",
+ "Castries. The pigeon sits on his shoulder. He does not move for an hour. He says it is the most important meeting he has ever attended.",
+ "Kingstown. He posts his old Department badge in a box with no address. Kofi files the receipt under Endings, Good.",
+ "Bridgetown. Lucía teaches him to cook flying fish. He burns two and is forgiven both times.",
+ "St. George's. He smells nutmeg and says it reminds him of his gran's kitchen, before he learned to be quiet.",
+ "Port of Spain. Sef hands him a steel-pan mallet. Aldous plays the missing note. It is a little wrong. Everyone cheers anyway.",
+ "Houston. Looking up at the rockets, he says, 'I thought quiet was safe.' Yuki says, 'Quiet can be. Lonely isn't.'",
+ "Washington, D.C. In the great library he finds Marlowe's first map, filed under the wrong name. He files it under the right one.",
+ "New York. He walks the whole of a long avenue without checking the time once. He looks at you, amazed.",
+ "Ottawa. He asks if he can keep walking after London. 'Is that allowed?' Tomas says it is the only rule.",
+ "Halifax. He helps Tomas sort the last sack of post and finds a letter addressed to himself, in Marlowe's hand. He saves it for London.",
+ "London. Aldous opens Marlowe's letter by the kettle. It says: 'Welcome back, A. There is always a spare chair.' He sits down."
+];
+function aldLine(j){var a=BOOKS[13].a,dn=S.bk&&S.bk.done&&Object.keys(S.bk.done).some(function(k){return S.bk.done[k].k===12});return j>=a&&j<=BOOKS[13].b&&(dn||where(S.km)>=a)?(function(m){var p=STOPS[j].n+".";return m.indexOf(p)===0?m.slice(p.length).trim():m})(ALD[j-a]||""):""}
