@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Globetrotter Passport</title><meta name="theme-color" content="#0b1728"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<title>Globetrotter Passport</title><meta name="theme-color" content="#0b1728"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1728%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
 <style>
 :root{--bg:#e8f1f5;--surf:#fff;--ink:#0f2740;--mute:#546879;--line:#cddce6;--gold:#946300;--green:#14795a;--amber:#9a5700;--red:#c0392f;--gem:#1f5fbf;--tier:var(--green);--head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -526,6 +526,22 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 @keyframes mstamp{0%{opacity:0;transform:scale(2.4)}12%{opacity:1;transform:scale(.92)}17%{transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 @keyframes mink{0%,9%{opacity:0;transform:scale(.3)}14%{opacity:.9}40%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.mstamp{animation:mfade 4.2s var(--d,0ms) both}.mstamp-ink{display:none}@keyframes mfade{0%,85%{opacity:1}100%{opacity:0}}}
+
+.mc-wrap{position:relative}
+.mzoom{position:absolute;left:12px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--surf) 78%,transparent);backdrop-filter:blur(6px);color:var(--ink);font:700 11px var(--body);letter-spacing:.04em;cursor:pointer;transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+.mzoom .ni{width:14px;height:14px}
+.mzoom:hover{border-color:var(--gold);transform:translateY(-1px)}
+.mzoom:active{transform:scale(.96)}
+.mzoom:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wmap.zm{animation:mzin .45s cubic-bezier(.2,.8,.2,1) both}
+.wmap.zm path,.wmap.zm ellipse,.wmap.zm circle{vector-effect:non-scaling-stroke}
+.wmap.zm .wm-d{stroke-width:2.4}
+.wmap.zm .wm-r{stroke-width:1;stroke-dasharray:3 4}
+.wm-lb{fill:var(--ink);opacity:.62;font-family:var(--body);font-weight:600;paint-order:stroke;stroke:var(--map-o2);stroke-width:2.4px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.wm-lb.on{opacity:.9}
+.wm-lb.cur{fill:var(--gold);opacity:1;font-weight:800}
+@keyframes mzin{from{opacity:.3;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wmap.zm{animation:none}}
 
 </style>
 </head>
@@ -1596,7 +1612,7 @@ var IC={settings:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="
 /* ---- Restyle helpers: map card, energy block, up-next card, journey header ---- */
 var MOREV=["settings","skills","reports","insights","customise"],WMID=0;
 function wmXY(la,lo){var rx=168,ry=84,k=Math.sqrt(Math.max(0,1-Math.pow(la/90,2)));return[170+lo/180*rx*k,86-la/90*ry]}
-function worldMap(i){var id=++WMID,o="",land="",grid="",route="",done="",pre=null,j,p,q,c=locOf(S.km),cp=wmXY(c[0],c[1]);
+function worldMap(i,zm){var id=++WMID,o="",land="",grid="",route="",done="",pre=null,j,p,q,c=locOf(S.km),cp=wmXY(c[0],c[1]);
  LD.forEach(function(pl){land+="M"+pl.map(function(q){var r=wmXY(q[1],q[0]);return r[0].toFixed(1)+" "+r[1].toFixed(1)}).join("L")+"Z"});
  for(var lo=-150;lo<=150;lo+=30){var g="";for(var la=-84;la<=84;la+=12){p=wmXY(la,lo);g+=(g?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}grid+=g}
  for(var la2=-60;la2<=60;la2+=30){p=wmXY(la2,-180);q=wmXY(la2,180);grid+="M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+"L"+q[0].toFixed(1)+" "+q[1].toFixed(1)}
@@ -1604,18 +1620,28 @@ function worldMap(i){var id=++WMID,o="",land="",grid="",route="",done="",pre=nul
  for(j=0;j<STOPS.length;j++){var a=XY[STOPS[j].n],b=XY[(STOPS[j+1]||STOPS[0]).n];route+=seg(a,b);if(j<i)done+=seg(a,b);}
  done+=seg(XY[STOPS[i].n],c);
  var dots="";for(j=0;j<=i;j++){var s=XY[STOPS[j].n];if(!s)continue;p=wmXY(s[0],s[1]);dots+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(j<=i?1.3:.8)+'" class="wm-st'+(j<=i?" on":"")+'"/>'}
- return'<svg viewBox="0 0 340 172" class="wmap" role="img" aria-label="World map showing your position"><defs><clipPath id="wmc'+id+'"><ellipse cx="170" cy="86" rx="168" ry="84"/></clipPath><radialGradient id="wmo'+id+'" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="var(--map-o1)"/><stop offset="1" stop-color="var(--map-o2)"/></radialGradient></defs><ellipse cx="170" cy="86" rx="168" ry="84" fill="url(#wmo'+id+')" class="wm-oc"/><g clip-path="url(#wmc'+id+')"><path d="'+grid+'" class="wm-g"/><path d="'+land+'" class="wm-l"/><path d="'+route+'" class="wm-r"/><path d="'+done+'" class="wm-d"/>'+dots+'</g><circle cx="'+cp[0].toFixed(1)+'" cy="'+cp[1].toFixed(1)+'" r="3" class="wm-p1"/><circle cx="'+cp[0].toFixed(1)+'" cy="'+cp[1].toFixed(1)+'" r="2.4" class="wm-p2"/></svg>'}
+ var vb="0 0 340 172",k=1,lbl="",leg=legOf(i);
+ var za=Math.max(LS[leg],i-3),zb=Math.min(LE[leg],i+6);
+ if(zm){var xs=[],ys=[];for(j=za;j<=zb;j++){var z=XY[STOPS[j].n];if(!z)continue;p=wmXY(z[0],z[1]);xs.push(p[0]);ys.push(p[1])}
+  if(xs.length){var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),cx=(x0+x1)/2,cy=(y0+y1)/2,w=Math.max(46,(x1-x0)*1.3+16),h=Math.max(24,(y1-y0)*1.3+16);
+   if(w/h<340/172)w=h*340/172;else h=w*172/340;if(w>=330){zm=false}else{k=340/w;vb=(cx-w/2).toFixed(1)+" "+(cy-h/2).toFixed(1)+" "+w.toFixed(1)+" "+h.toFixed(1);
+    var fs=8.5/k,box=[],ord=[];for(j=za;j<=zb;j++)ord.push(j);ord.sort(function(m,n){return Math.abs(m-i-.4)-Math.abs(n-i-.4)});
+    ord.forEach(function(j){var z2=XY[STOPS[j].n];if(!z2)return;var pt=wmXY(z2[0],z2[1]);lbl+='<circle cx="'+pt[0].toFixed(2)+'" cy="'+pt[1].toFixed(2)+'" r="'+(2.2/k).toFixed(2)+'" class="wm-st'+(j<=i?" on":"")+'"/>';
+     var tw=STOPS[j].n.length*fs*.56,cand=[[pt[0]+3.2/k,pt[1]+fs*.35],[pt[0]-3.2/k-tw,pt[1]+fs*.35],[pt[0]-tw/2,pt[1]-3/k],[pt[0]-tw/2,pt[1]+fs+2.4/k]],ok=null;
+     cand.some(function(c){var r=[c[0],c[1]-fs,c[0]+tw,c[1]+fs*.2];if(box.every(function(q){return r[2]<q[0]||r[0]>q[2]||r[3]<q[1]||r[1]>q[3]})){ok=c;box.push(r);return true}});
+     if(ok)lbl+='<text x="'+ok[0].toFixed(2)+'" y="'+ok[1].toFixed(2)+'" font-size="'+fs.toFixed(2)+'" class="wm-lb'+(j===i?" cur":j<i?" on":"")+'">'+esc(STOPS[j].n)+'</text>'})}}else zm=false}
+ return'<svg viewBox="'+vb+'" class="wmap'+(zm?" zm":"")+'" role="img" aria-label="'+(zm?"Map of this leg with every stop labelled":"World map showing your position")+'" data-testid="world-map-svg"><defs><clipPath id="wmc'+id+'"><ellipse cx="170" cy="86" rx="168" ry="84"/></clipPath><radialGradient id="wmo'+id+'" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="var(--map-o1)"/><stop offset="1" stop-color="var(--map-o2)"/></radialGradient></defs><ellipse cx="170" cy="86" rx="168" ry="84" fill="url(#wmo'+id+')" class="wm-oc"/><g clip-path="url(#wmc'+id+')"><path d="'+grid+'" class="wm-g"/><path d="'+land+'" class="wm-l"/><path d="'+route+'" class="wm-r"/><path d="'+done+'" class="wm-d"/>'+(zm?'':dots)+'</g>'+lbl+'<circle cx="'+cp[0].toFixed(2)+'" cy="'+cp[1].toFixed(2)+'" r="'+(3/k).toFixed(2)+'" class="wm-p1"/><circle cx="'+cp[0].toFixed(2)+'" cy="'+cp[1].toFixed(2)+'" r="'+(2.4/k).toFixed(2)+'" class="wm-p2"/></svg>'}
 function legLabel(i){var leg=legOf(i),nm=String((LEGS[leg]&&LEGS[leg][0])||"").replace(/^Leg \d+:\s*/,"");return"Leg "+(leg+1)+" of "+LEGS.length+(nm?" · "+nm:"")}
 function legPct(i){try{var leg=legOf(i),from=CUM[LS[leg]]||0,to=(LE[leg]+1<CUM.length?CUM[LE[leg]+1]:LAP)||LAP;return Math.max(0,Math.min(100,(S.km-from)/Math.max(1,to-from)*100))}catch(e){return 0}}
 var MSTAMP=null;
 function arrStamp(i){var now=Date.now();if(!MSTAMP)MSTAMP={i:i,t:0};else if(i>MSTAMP.i)MSTAMP={i:i,t:0,p:1};else if(i<MSTAMP.i)MSTAMP={i:i,t:0};
- if(MSTAMP.p){if(!MSTAMP.w)MSTAMP.w=setTimeout(function go(){var ov=function(){return document.querySelector(".intro[role=dialog]")};function fire(){MSTAMP.p=0;MSTAMP.w=0;MSTAMP.t=Date.now();render()}
+ if(MSTAMP.p){if(!MSTAMP.w)MSTAMP.w=setTimeout(function go(){var ov=function(){return document.querySelector(".intro[role=dialog]")};function fire(){MSTAMP.p=0;MSTAMP.w=0;MSTAMP.t=Date.now();render();sfx("thud")}
   if(!ov())return fire();var o=new MutationObserver(function(){if(!ov()){o.disconnect();fire()}});o.observe(document.body,{childList:true})},700);return''}
  var el=now-MSTAMP.t;if(el>4200)return'';var q=STOPS[i];
  return'<div class="mstamp" style="--d:-'+el+'ms" aria-live="polite" data-testid="map-arrival-stamp"><i class="mstamp-ink" aria-hidden="true"></i><span class="mstamp-in"><small>Arrived</small><b data-testid="map-arrival-stamp-name">'+flag(q.c)+' '+esc(q.n)+'</b><small>'+new Date().toLocaleDateString(undefined,{day:"numeric",month:"short"}).toUpperCase()+'</small></span></div>'}
 function mapCard(mode){var i=where(S.km),a=STOPS[i],b=STOPS[i+1],head=mode==="t"?'<button class="mc-head" data-a="view" data-id="journey" data-testid="map-card-open-journey"><span><small class="eyb">'+esc(legLabel(i))+'</small><b class="mc-t" data-testid="map-card-location">Near '+flag(a.c)+' '+esc(a.n)+'</b></span><svg class="ni mc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="mc-bar" aria-hidden="true"><i style="width:'+legPct(i).toFixed(1)+'%"></i></div>':'';
  var stats=mode==="t"?'<div class="mc-stats"><div><small>Today</small><b data-testid="map-card-today-km">'+nf(S.tkm)+' km</b></div><div><small>Next stop</small><b data-testid="map-card-next-stop">'+(b?flag(b.c)+' '+esc(b.n):'Home')+'</b></div><div><small>To go</small><b data-testid="map-card-to-go">'+(b?nf(CUM[i+1]-S.km)+' km':'0 km')+'</b></div></div>':'';
- return'<div class="mcard'+(mode==="t"?"":" mcard-j")+'" data-testid="world-map-card">'+head+'<div class="mc-map" data-a="stopinfo" data-id="'+i+'" role="button" tabindex="0" aria-label="Current stop details" data-testid="world-map">'+worldMap(i)+(mode==="t"?arrStamp(i):'')+'</div>'+stats+'</div>'}
+ return'<div class="mcard'+(mode==="t"?"":" mcard-j")+'" data-testid="world-map-card">'+head+'<div class="mc-wrap"><div class="mc-map" data-a="stopinfo" data-id="'+i+'" role="button" tabindex="0" aria-label="Current stop details" data-testid="world-map">'+worldMap(i,!!S.mapZoom)+(mode==="t"?arrStamp(i):'')+'</div><button class="mzoom" data-a="mapzoom" aria-pressed="'+!!S.mapZoom+'" data-testid="map-zoom-toggle"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+(S.mapZoom?'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>':'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>')+'</svg>'+(S.mapZoom?'World':'This leg')+'</button></div>'+stats+'</div>'}
 function journeyTop(i){var b=STOPS[i+1],lap=Math.floor(S.km/LAP)+1,pc=Math.floor((S.km%LAP)/LAP*100),st=0;STOPS.forEach(function(q,j){if(CUM[j]<=S.km)st++});
  return'<small class="eyb" data-testid="journey-lap-label">Lap '+lap+' · '+pc+'% round the world</small><h1 class="ptitle">The journey</h1>'+mapCard("j")
  +'<div class="jstats"><div><small>Travelled</small><b data-testid="journey-travelled">'+nf(S.km)+'</b><span>km</span></div><div><small>Stops</small><b data-testid="journey-stops">'+st+'</b><span>of '+STOPS.length+'</span></div><div><small>Next</small><b data-testid="journey-next-km">'+(b?nf(CUM[i+1]-S.km):0)+'</b><span>'+(b?'km to '+esc(b.n):'You are home')+'</span></div></div>'}
@@ -1638,6 +1664,7 @@ function render(){syncOff();applyCustom();var t=tierDef();document.documentEleme
  $("nav").innerHTML=[["today","Today"],["journey","Journey"],["charter","Passport"],["casebook","Casebook"],["hobbies","Hobbies"],["settings","More"]].map(function(n){var cur=V===n[0]||(n[0]==="settings"&&MOREV.indexOf(V)>-1);return'<button data-a="view" data-id="'+n[0]+'" data-testid="nav-tab-'+n[1].toLowerCase()+'"'+(cur?' aria-current="page"':'')+'><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span>'+(n[0]==="casebook"?(actionCount()>0?'<i class="ndot"></i>':(S.cbSeen!==cbKey()?'<i class="ndot"></i>':"")):"")+'</button>'}).join("")}
 
 function act(a,id,x,el){roll();
+ if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}
  if(a==="quiet"||a==="focusmode"){a="fivetog"}
  if(a==="ambok"){S.ambientSeen=S.ambientSeen||{};S.ambientSeen[id]=1;save();render();return}
  if(a==="arrok"){S.arrivalSeen=S.arrivalSeen||{};S.arrivalSeen[id]=1;save();render();return}

@@ -5,4 +5,7 @@
 - Look: dark navy default (theme "dark"; old "auto" maps to dark), themes Night flight / Airmail(light) / Paper / Dusk / Match device(system). Fraunces headings + Plus Jakarta Sans body (Google Fonts link).
 - Arrival stamp: when the current stop index rises during a session, the Today map card shows an animated "ARRIVED · stop" stamp for ~4s, starting once the postcard/any dialog is closed (arrStamp in restyle.js; not persisted, never on page load).
 - `frontend/public/sw.js`: network-first offline service worker (navigation only) — the app registers "sw.js".
+- Map zoom: "This leg"/"World" pill on both map cards toggles S.mapZoom (saved). Zoomed view frames the current stop plus 3 before / 6 after within the leg, with collision-avoiding stop labels (current in gold). Action "mapzoom" is added to act() by patch.py.
+- Arrival stamp plays sfx("thud") (respects mute).
+- Home-screen icon: navy + orange globe (`frontend/public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `manifest.webmanifest`); favicon recoloured to match.
 - Changes: header (RANK label, serif rank name, gem/km chips, sound + settings round buttons), pill status banner, world map card on Today + Journey with stat tiles, energy tiles with Weekend/Holiday, Family and 5 min pills (5-minute toggle moved from header), cream Up next card, task ring, numbered leg cards, bottom-sheet modals + welcome sheet, 6-tab nav with More (= Settings).
