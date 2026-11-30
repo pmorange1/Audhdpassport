@@ -153,13 +153,14 @@ var _ndK=notesDrawer;
 notesDrawer=function(){var i=where(S.km),k=momKey(i),bk=bookOf(i),add="",al=aldLine(i);S.momSeen=S.momSeen||{};S.thSeen=S.thSeen||{};
  if(momText(i)&&!S.momSeen[k])add+='<div class="vgoal mom" style="--c:var(--orange)"><b>At '+esc(STOPS[i].n)+'</b>'+esc(momText(i))+(al?'<span class="ald"><b>Aldous.</b> '+esc(al)+'</span>':'')+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="momok" data-id="'+k+'" data-testid="today-moment-keep">Keep it</button></div>';
  [0,1].forEach(function(d){var key=lapN()+":"+bk+":"+d;if(BTH[bk]&&i>=thTrig(bk,d)&&!S.thSeen[key])add+='<div class="vgoal th-n" style="--c:#b9a6ff"><b>The plot thickens · Book '+(bk+1)+'</b>'+esc(BTH[bk].d[d])+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="thok" data-id="'+key+'" data-testid="today-thread-keep">File it</button></div>'});
+ var pc=paceCards(i,bk);add=pc.h+add;add+=intCard(bk,pc.fresh||/class="vgoal (mom|th-n)"/.test(add));
  var c=celReady();if(c)add+='<div class="vgoal cel-n" style="--c:var(--gold)"><b>Time to celebrate</b>You have passed '+c[0]+' Marks of hobby time. A lovely excuse for: '+esc(String(c[2]).replace(/<[^>]*>/g,""))+'. Nothing is spent.<div class="row" style="margin-top:8px"><button class="btn" data-a="celebdone" data-id="'+c[0]+'" data-testid="today-celebrate-done">We celebrated</button><button class="btn" data-a="celsnooze" data-id="'+c[0]+'" data-testid="today-celebrate-later">Later</button></div></div>';
  var o=_ndK();if(S.simple)o=o.replace(/<div class="sty-x"><span><b>New in the casebook\.<\/b>[\s\S]*?<\/button><\/div>/,"");
  if(!add)return o;var na=(add.match(/class="vgoal/g)||[]).length;if(!o)return _ndWrap(add,na);
  return o.replace('<div class="tnotes-b">','<div class="tnotes-b">'+add).replace(/(data-testid="today-notes-count">)(\d+)/,function(m,a,n){return a+(+n+na)})};
 function _ndWrap(inner,n){return'<div class="tnotes'+(TNOPEN?" open":"")+'" data-testid="today-notes"><button class="tnotes-h" data-a="tnotes" aria-expanded="'+TNOPEN+'" data-testid="today-notes-toggle"><span class="tnotes-i"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></svg><i data-testid="today-notes-count">'+n+'</i></span><span class="tnotes-t"><b>Letters & notes</b><small>From the road</small></span><svg class="ni tnotes-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+(TNOPEN?'<div class="tnotes-b">'+inner+'</div>':'')+'</div>'}
 var _vTK=vToday;
-vToday=function(){try{bkSync();kindFix()}catch(e){}var o=_vTK(),f=S.bk&&S.bk.fresh&&S.bk.done&&S.bk.done[S.bk.fresh];
+vToday=function(){try{bkSync();kindFix();trackVisit()}catch(e){}var o=_vTK(),f=S.bk&&S.bk.fresh&&S.bk.done&&S.bk.done[S.bk.fresh];
  if(f&&!S.fiveMin){var rc=bkRecap(S.bk.fresh,f,true),ix=o.indexOf('<div class="eh">');o=ix<0?rc+o:o.slice(0,ix)+rc+o.slice(ix)}return o};
 
 /* ---- Simple mode ---- */
@@ -186,6 +187,7 @@ function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.k
 function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j,done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).filter(function(d){return d[1]&&BOOKS[d[1].k]}).sort(function(a,c){return c[1].t1-a[1].t1}):[];
  for(j=i;j>=0;j--){var k=bookOf(j);if(k!==lb){if(lb>=0)o+='</div>';o+='<div class="sar-b"><small class="eyb sar-h">Book '+(k+1)+' · '+esc(BOOKS[k].t)+'</small>';lb=k}
   var q=STOPS[j],bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"",al=aldLine(j);
+  if(apOn()&&APC[k]&&apTrig(k)===j)o+='<div class="sar-t apc"><small>A postcard, grey ink</small>'+esc(APC[k])+'</div>';
   for(var d=1;d>=0;d--)if(BTH[k]&&thTrig(k,d)===j)o+='<div class="sar-t"><small>The plot thickens</small>'+esc(BTH[k].d[d])+'</div>';
   o+='<div class="sar-i'+(j===i?" cur":"")+'" data-testid="story-archive-'+j+'"><b>'+flag(q.c)+' '+esc(q.n)+'</b><p>'+esc(momText(j))+'</p>'+(al?'<p class="sar-x"><b>Aldous.</b> '+esc(al)+'</p>':'')+(bt?'<p class="sar-x">'+esc(bt)+'</p>':'')+'</div>';n++}
  if(lb>=0)o+='</div>';
@@ -239,3 +241,37 @@ function celSave(id,tries){if(CELPEND[id]&&(tries||0)<40){setTimeout(function(){
  say("Memory saved.");CELED=null;delete CELIMG[id];render()}
 
 function idbClear(){try{var rq=indexedDB.open("gp");rq.onsuccess=function(){var db=rq.result,names=[].slice.call(db.objectStoreNames);if(!names.length){db.close();return}var tx=db.transaction(names,"readwrite");names.forEach(function(n){tx.objectStore(n).clear()});tx.oncomplete=function(){db.close()};tx.onerror=function(){db.close()}}}catch(e){}}
+
+/* ---- Pacing & continuity: Aldous postcards, weekly interludes, "previously" recap ---- */
+function apTrig(k){var b=BOOKS[k];return b.a+Math.round((b.b-b.a)*0.6)}
+function apOn(){return STOPS.length===222}
+function dayN(k){var p=String(k).split("-");return Date.UTC(+p[0],p[1]-1,+p[2])/864e5}
+function paceCards(i,bk){var add="",td=today(),fresh=false;S.apSeen=S.apSeen||{};S.intUsed=S.intUsed||{};S.prevDone=S.prevDone||{};
+ if(apOn()&&APC[bk]&&i>=apTrig(bk)){var ak=lapN()+":"+bk;if(!S.apSeen[ak]){fresh=true;add+='<div class="vgoal apc" style="--c:#9aa6b8" data-testid="today-aldous-postcard"><b>A postcard, grey ink</b><span class="apc-t">'+esc(APC[bk])+'</span><button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="apok" data-id="'+ak+'" data-testid="today-aldous-postcard-keep">Keep it</button></div>'}}
+ if(S.prevShow===td&&!S.prevDone[td]&&BTH[bk]){var dv=[1,0].filter(function(d){return i>=thTrig(bk,d)})[0],last="";for(var j=i;j>=0&&!last;j--)last=momText(j)?STOPS[j].n+": "+momText(j):"";
+  add+='<div class="vgoal prev" style="--c:var(--gold)" data-testid="today-previously"><b>Previously, in Book '+(bk+1)+'</b><span>'+esc(BTH[bk].q)+'</span>'+(dv!==undefined?'<span class="prev-d">'+esc(BTH[bk].d[dv])+'</span>':'')+(last?'<span class="prev-d">'+esc(last)+'</span>':'')+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="prevok" data-id="'+td+'" data-testid="today-previously-ok">Carry on</button></div>'}
+ return{h:add,fresh:fresh}}
+function intCard(bk,anyFresh){var td=today(),used=S.intUsed[lapN()+":"+bk]||0;
+ if(anyFresh||!S.storyDay){S.storyDay=S.storyDay&&!anyFresh?S.storyDay:td;return""}
+ if(S.intOn&&S.intOn.k===bk&&S.intOn.l===lapN())return intHtml(bk,S.intOn.n);
+ if(dayN(td)-dayN(S.storyDay)>=5&&INT[bk]&&used<INT[bk].length){S.intOn={k:bk,n:used,l:lapN()};return intHtml(bk,used)}return""}
+function intHtml(bk,n){return'<div class="vgoal int" style="--c:#7fd3c4" data-testid="today-interlude"><b>Meanwhile, on the road</b>'+esc(INT[bk][n])+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="intok" data-testid="today-interlude-keep">Keep it</button></div>'}
+function trackVisit(){var td=today();if(S.lastDay&&S.lastDay!==td&&dayN(td)-dayN(S.lastDay)>=4)S.prevShow=td;S.lastDay=td}
+
+/* ---- First-run tour with mini screenshots of the new app ---- */
+TX=[["Your days walk you round the world","Every task you finish moves you along a 140,000 km loop of 222 real cities. No race, no deadline.","map"],
+ ["Start with your energy","Pick Green, Amber or Red each day. The list shrinks to fit. Red days are valid days.","tiers"],
+ ["One next step","Today shows a single Up next card. Tap Done and watch the kilometres land.","next"],
+ ["A story at every stop","Each city has its own moment. Letters, plot twists and postcards wait in Letters & notes.","notes"],
+ ["Hobbies earn Marks","Log time with +15m, +30m or the timer. Every hour earns a Mark for treats. Celebrations with people never cost a Mark.","hobby"],
+ ["Fourteen books","The loop is told in books of about six to eight weeks, each with its own question, ending and recap.","book"],
+ ["Gentle by design","Try 5 min mode on hard days, Calm options for less noise, or Simple mode for just km, Marks and tasks.","calm"]];
+function tourShot(k){var S2={
+ map:'<div class="tmk-map"><svg viewBox="0 0 200 90" aria-hidden="true"><ellipse cx="100" cy="45" rx="96" ry="42" class="tm-oc"/><path d="M30 40q20-14 40-4t40-6 40 8 30-4" class="tm-l"/><path d="M40 52q30-20 60-10t60-6" class="tm-r"/><circle cx="72" cy="45" r="4" class="tm-p"/></svg><span>Near London · 535 km to Edinburgh</span></div>',
+ tiers:'<div class="tmk-tiers"><i class="g">Green<small>Full day</small></i><i class="a on">Amber<small>Some energy</small></i><i class="r">Red<small>Minimums</small></i></div>',
+ next:'<div class="tmk-next"><small>UP NEXT</small><b>Morning departure</b><span>About 10 min · +15 km</span><i>Done</i></div>',
+ notes:'<div class="tmk-notes"><div><i>3</i><b>Letters &amp; notes</b></div><p><b>At Edinburgh</b>Fog sits on the castle like a lid…</p></div>',
+ hobby:'<div class="tmk-hob"><div><i>&#127929;</i><b>Music</b><small>Not started</small></div><p><em>+ 15m</em><em>+ 30m</em><em>+ 60m</em><em class="c">Timer</em></p></div>',
+ book:'<div class="tmk-book">'+coverSvg(0,false)+'<span><small>BOOK 1 OF 14</small><b>The Envelope</b><i><i style="width:35%"></i></i></span></div>',
+ calm:'<div class="tmk-calm"><em>5 min</em><em>Calm options</em><em>Simple mode</em><em>Family weekend</em></div>'};return'<div class="tmk" aria-hidden="true">'+(S2[k]||"")+'</div>'}
+tourHtml=function(st){var n=TX.length;return'<div class="pg tour2" data-testid="tour-step-'+(st+1)+'"><small>Step '+(st+1)+' of '+n+'</small><div class="mini" style="--c:var(--orange);margin:6px 0 12px"><i style="width:'+Math.round((st+1)/n*100)+'%"></i></div>'+tourShot(TX[st][2])+'<h3>'+esc(TX[st][0])+'</h3><p>'+esc(TX[st][1])+'</p><button class="btn" style="min-height:46px" data-i="next" data-testid="tour-next">'+(st<n-1?"Next":"Start walking")+'</button>'+(st?'<button class="link" data-i="back" data-testid="tour-back">Back</button>':'')+'<button class="link" data-i="skip" data-testid="tour-skip">Skip</button></div>'};
