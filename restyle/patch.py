@@ -108,10 +108,14 @@ openModal('<small class="eyb brand">Globetrotter Passport</small><h3 class="wl-t
 rep('function closeModal(){clearInterval(window._cd);', 'function closeModal(){$("modal").classList.remove("welcome");clearInterval(window._cd);')
 
 # ---- map zoom action (restyle) ---------------------------------------------
-rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n')
+rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n if(a==="ppleg"){PPLEG=+id;render();return}\n if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}\n')
 # ---- navy + orange icon ------------------------------------------------------
 rep('fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23fff%27',
     'fill=%27%230b1728%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23f2703f%27')
+
+# ---- streamlined views (overrides placed after the originals) -------------
+VIEWS = (Path(__file__).parent / "views.js").read_text(encoding="utf-8")
+rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
 
 Path(sys.argv[2]).write_text(src, encoding="utf-8")
 print("ok", len(src))
