@@ -71,9 +71,12 @@ Then edit `restyle/chapters.js` (and related files), push to `main`, and let the
 ## Vercel notes
 
 - Project is connected to this GitHub repo.
-- Production URL: https://audhdpassport-owid.vercel.app
-- A normal Vercel Git integration deploy is enough once the rebuilt `frontend/index.html` is on `main`.
-- Optional future improvement: set a Vercel Build Command that also runs `patch.py` as a safety net. The GitHub Action is preferred so the built file stays in the repo and is reviewable.
+- Production URLs:
+  - https://audhdpassport-owid.vercel.app
+  - https://audhdpassport.vercel.app
+- Zero-dependency static build configured via `vercel.json` with `framework: null`, `buildCommand: node build.cjs`, and `outputDirectory: dist`.
+- `build.cjs` assembles `dist/` with `index.html` and public assets (`manifest.webmanifest`, `sw.js`, icons) at the root, running `restyle/patch.py` automatically as a safety check when Python is available.
+- Works consistently whether Vercel's root directory is set to `.` or `frontend/`.
 
 ---
 

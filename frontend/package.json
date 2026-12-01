@@ -1,0 +1,9 @@
+{
+  "name": "audhdpassport-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Globetrotter Passport frontend production build",
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}
