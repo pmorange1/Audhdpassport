@@ -51,13 +51,14 @@ jobs:
           python patch.py original-index.html index.html
           cp index.html ../frontend/index.html
           cp index.html ../frontend/public/globetrotter-passport-index.html
+          cp index.html ../index.html
           echo "Rebuilt size: $(wc -c < index.html) bytes"
 
       - name: Commit and push rebuilt files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add restyle/index.html frontend/index.html frontend/public/globetrotter-passport-index.html
+          git add restyle/index.html frontend/index.html frontend/public/globetrotter-passport-index.html index.html
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
