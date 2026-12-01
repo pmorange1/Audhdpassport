@@ -931,6 +931,9 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 .pc-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pc .pc-act .btn{width:100%}
 .pc .pc-act .btn:last-child{background:transparent;color:#15202e;border:1.5px solid #15202e}
+/* postcard taller than the screen: start at the top and scroll, never clip it */
+#pcard{place-items:start center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pcard .pc{margin:auto}
 
 </style>
 </head>
@@ -1216,7 +1219,7 @@ el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b
 document.addEventListener("keydown",kd);lock(true);document.body.appendChild(el);cover()}
 function sfx(t){if(S.muted||S.sfx===false)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var n=AC.currentTime,tn=function(f,d,v,ty,at){at=at||0;var o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,n+at);g.gain.setValueAtTime(v,n+at);g.gain.exponentialRampToValueAtTime(.001,n+at+d);o.connect(g);g.connect(AC.destination);o.start(n+at);o.stop(n+at+d+.02)};
 if(t==="thud"){tn(120,.18,.3,"triangle");tn(60,.25,.25)}else if(t==="chime"){tn(659.25,.7,.1);tn(880,.9,.09,"sine",.18)}else if(t==="page"){var b=AC.createBuffer(1,Math.floor(AC.sampleRate*.18),AC.sampleRate),d=b.getChannelData(0),i;for(i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)*.5;var q=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type="bandpass";f.frequency.value=2400;g.gain.value=.12;q.buffer=b;q.connect(f);f.connect(g);g.connect(AC.destination);q.start(n)}}catch(e){}}
-function ov(id,label,html,fn){if($(id))return null;var el=document.createElement("div");el.id=id;el.className="intro";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",label);el.innerHTML=X(html);var lk=function(on){["app","nav"].forEach(function(i){var n=$(i);if(n)n.inert=on})};function kd(e){if(e.key==="Escape")el.close()}el.close=function(){lk(false);el.remove();document.removeEventListener("keydown",kd)};el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)fn(b.dataset.i,el)});document.addEventListener("keydown",kd);lk(true);document.body.appendChild(el);var f=el.querySelector("button,textarea");if(f)f.focus();return el}
+function ov(id,label,html,fn){if($(id))return null;var el=document.createElement("div");el.id=id;el.className="intro";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",label);el.innerHTML=X(html);var lk=function(on){["app","nav"].forEach(function(i){var n=$(i);if(n)n.inert=on})};function kd(e){if(e.key==="Escape")el.close()}el.close=function(){lk(false);el.remove();document.removeEventListener("keydown",kd)};el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)fn(b.dataset.i,el)});document.addEventListener("keydown",kd);lk(true);document.body.appendChild(el);var f=id==="pcard"?null:el.querySelector("button,textarea");if(f)f.focus();if(id==="pcard"){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollTop=0}return el}
 function stopBeat(j){
   var q=STOPS[j],cn=ctry(q.c),h=nameHash(q.n),t=h%6,w,sh,ciph,pair;
   if(t===0){
