@@ -33,13 +33,8 @@ var _vCase=vCasebook;
 function magIc(){return'<svg class="cbh-mag" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="20"/><path d="M43 43l15 15"/></svg>'}
 vCasebook=function(){var i0=where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0],sv=Object.keys(S.pz||{}).length+Object.keys(S.wp||{}).filter(function(k){return S.wp[k]==="s"}).length,ac=actionCount(),bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
  if(bt.length>130)bt=bt.slice(0,bt.lastIndexOf(" ",126))+"…";
- S.noticed=S.noticed||[];
- var obs=S.noticed.length
-  ?('<div class="cb-obs" data-testid="casebook-observations"><small class="eyb">Noticed from the story</small><ul class="noticed-list">'+S.noticed.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul><p class="sub cb-obs-note">These appear when you keep a chapter. They quietly strengthen the case.</p></div>')
-  :('<div class="cb-obs empty" data-testid="casebook-observations"><small class="eyb">Noticed from the story</small><p class="sub">Nothing noticed yet. Keep reading the story; observations will appear here.</p></div>');
- var hd='<small class="eyb ppe" data-testid="casebook-eyebrow">The Marlowe investigation</small><h1 class="ptitle cb-t">Casebook</h1><p class="sub hb-s">Every stamp adds evidence. Every puzzle opens another margin. The story itself is also evidence.</p>'
-  +'<div class="cbh" data-testid="casebook-chapter-card">'+magIc()+'<small class="eyb">Current chapter · '+(l+1)+'</small><b class="cbh-c" data-testid="casebook-chapter-city">'+flag(q.c)+' '+esc(q.n)+'</b>'+(bt?'<p>'+esc(bt)+'</p>':'')+'<div class="cbh-r"><span class="hb-gem" data-n="'+sv+'">'+sv+'</span><span><b data-testid="casebook-solved">'+sv+' puzzle'+(sv===1?"":"s")+' solved</b><small data-testid="casebook-waiting">'+(ac?ac+' waiting for you':'Nothing waiting right now')+'</small></span></div></div>'
-  +obs;
+ var hd='<small class="eyb ppe" data-testid="casebook-eyebrow">The Marlowe investigation</small><h1 class="ptitle cb-t">Casebook</h1><p class="sub hb-s">Every stamp adds evidence. Every puzzle opens another margin.</p>'
+  +'<div class="cbh" data-testid="casebook-chapter-card">'+magIc()+'<small class="eyb">Current chapter · '+(l+1)+'</small><b class="cbh-c" data-testid="casebook-chapter-city">'+flag(q.c)+' '+esc(q.n)+'</b>'+(bt?'<p>'+esc(bt)+'</p>':'')+'<div class="cbh-r"><span class="hb-gem" data-n="'+sv+'">'+sv+'</span><span><b data-testid="casebook-solved">'+sv+' puzzle'+(sv===1?"":"s")+' solved</b><small data-testid="casebook-waiting">'+(ac?ac+' waiting for you':'Nothing waiting right now')+'</small></span></div></div>';
  return hd+_vCase()};
 
 /* ---- Decluttered Today + globe-free Journey ---- */
@@ -176,7 +171,7 @@ var _vSetK=vSettings;
 vSettings=function(){return _vSetK().replace('<section class="sgrp" data-testid="settings-group-appearance">',sgrp("Focus",srow("simpletog","","tasks","Simple mode","Just km, Marks and tasks. Hides Clues, Casebook and extra ranks",!!S.simple),"focus")+'<section class="sgrp" data-testid="settings-group-appearance">')};
 
 /* ---- Covers, threads and recaps ---- */
-function thTrig(k,j){var b=BOOKS[k];return b.a+Math.round((b.b-b.a)*[0.4,0.75][j])}
+function thTrig(k,j){var b=BOOKS[k],t=b.a+Math.round((b.b-b.a)*[0.4,0.75][j]),s=BTH[k].d[j],m=0,i,n;for(i=b.a;i<=b.b;i++){n=STOPS[i]&&STOPS[i].n;if(n&&s.indexOf(n)>-1)m=i}return Math.min(b.b,Math.max(t,m))}
 function thHtml(k,i,full){var t=BTH[k];if(!t)return"";var ds=t.d.map(function(x,j){return i>=thTrig(k,j)||full?'<li data-testid="book-thread-dev-'+k+'-'+j+'">'+esc(x)+'</li>':'<li class="lk">'+lockIc()+'Unseals at '+esc(STOPS[thTrig(k,j)].n)+'</li>'}).join("");
  return'<div class="bth" data-testid="book-thread-'+k+'"><small class="eyb">This book\'s question</small><b>'+esc(t.q)+'</b><ul>'+ds+'</ul></div>'}
 function bkRecap(key,r,fresh){if(!r||!BOOKS[r.k])return"";var b=BOOKS[r.k],nx=BOOKS[r.k+1],t=BTH[r.k],an=fresh&&!FINDONE[key]&&S.motion!=="off";
@@ -259,8 +254,8 @@ function paceCards(i,bk){var add="",td=today(),fresh=false;S.apSeen=S.apSeen||{}
 function intCard(bk,anyFresh){var td=today(),used=S.intUsed[lapN()+":"+bk]||0;
  if(anyFresh||!S.storyDay){S.storyDay=S.storyDay&&!anyFresh?S.storyDay:td;return""}
  if(S.intOn&&S.intOn.k===bk&&S.intOn.l===lapN())return intHtml(bk,S.intOn.n);
- if(dayN(td)-dayN(S.storyDay)>=5&&INT[bk]&&used<INT[bk].length){S.intOn={k:bk,n:used,l:lapN()};return intHtml(bk,used)}return""}
-function intHtml(bk,n){return'<div class="vgoal int" style="--c:#7fd3c4" data-testid="today-interlude"><b>Meanwhile, on the road</b>'+esc(INT[bk][n])+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="intok" data-testid="today-interlude-keep">Keep it</button></div>'}
+ if(dayN(td)-dayN(S.storyDay)>=5&&INTL[bk]&&used<INTL[bk].length){S.intOn={k:bk,n:used,l:lapN()};return intHtml(bk,used)}return""}
+function intHtml(bk,n){return'<div class="vgoal int" style="--c:#7fd3c4" data-testid="today-interlude"><b>Meanwhile, on the road</b>'+esc(INTL[bk][n])+'<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="intok" data-testid="today-interlude-keep">Keep it</button></div>'}
 function trackVisit(){var td=today();if(S.lastDay&&S.lastDay!==td&&dayN(td)-dayN(S.lastDay)>=4)S.prevShow=td;S.lastDay=td}
 
 /* ---- First-run tour with mini screenshots of the new app ---- */
@@ -280,3 +275,44 @@ function tourShot(k){var S2={
  book:'<div class="tmk-book">'+coverSvg(0,false)+'<span><small>BOOK 1 OF 14</small><b>The Envelope</b><i><i style="width:35%"></i></i></span></div>',
  calm:'<div class="tmk-calm"><em>5 min</em><em>Calm options</em><em>Simple mode</em><em>Family weekend</em></div>'};return'<div class="tmk" aria-hidden="true">'+(S2[k]||"")+'</div>'}
 tourHtml=function(st){var n=TX.length;return'<div class="pg tour2" data-testid="tour-step-'+(st+1)+'"><small>Step '+(st+1)+' of '+n+'</small><div class="mini" style="--c:var(--orange);margin:6px 0 12px"><i style="width:'+Math.round((st+1)/n*100)+'%"></i></div>'+tourShot(TX[st][2])+'<h3>'+esc(TX[st][0])+'</h3><p>'+esc(TX[st][1])+'</p><button class="btn" style="min-height:46px" data-i="next" data-testid="tour-next">'+(st<n-1?"Next":"Start walking")+'</button>'+(st?'<button class="link" data-i="back" data-testid="tour-back">Back</button>':'')+'<button class="link" data-i="skip" data-testid="tour-skip">Skip</button></div>'};
+
+/* ---- Chapters, Campfires, Roadside notes: cards on Today, entries in Story so far ---- */
+function chDay(){return new Date().toISOString().slice(0,10)}
+function chDoy(){var d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)}
+function chBtn(a,id,label,tid){return '<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="'+a+'" data-id="'+id+'" data-testid="'+tid+'">'+label+'</button>'}
+
+function chCards(){
+ var i=where(S.km),k=bookOf(i),L=lapN(),o="",j,n,key,f;
+ S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
+ if(CHAP[k]){for(j=0;j<CHAP[k].length;j++){key=L+":"+k+":"+j;
+  if(i>=CHAP[k][j][0]&&!S.chSeen[key]){
+   o+='<div class="vgoal th-n" style="--c:#e8b86b" data-testid="today-chapter"><b>Book '+(k+1)+' · '+esc(BOOKS[k].t)+' · '+(j+1)+' of '+CHAP[k].length+'</b>'+esc(CHAP[k][j][1])+chBtn("chok",key,"Keep reading","today-chapter-keep")+'</div>';
+   break}}}
+ if(FIRE[k]){for(n=0;n<FIRE[k].length&&!o;n++){var F=FIRE[k][n];key=L+":"+k+":"+n;f=S.fire[key];
+  if(i>=F.at&&!(f&&f.d)){
+   if(!f)o+='<div class="vgoal th-n" style="--c:#ff9d5c" data-testid="today-campfire"><b>Campfire · Book '+(k+1)+'</b>'+esc(F.q)+chBtn("fire",key+"|0",esc(F.a[0]),"today-campfire-a")+chBtn("fire",key+"|1",esc(F.b[0]),"today-campfire-b")+'</div>';
+   else{var R=F[f.c?"b":"a"];o+='<div class="vgoal th-n" style="--c:#ff9d5c" data-testid="today-campfire-result"><b>Campfire · '+esc(R[0])+'</b>'+esc(R[1])+chBtn("fireok",key,"Keep it","today-campfire-keep")+'</div>'}}}}
+ if(!o&&!S.dnSeen[chDay()])o+='<div class="vgoal th-n" style="--c:#9aa6b8" data-testid="today-roadside">'+esc(DAILY[chDoy()%DAILY.length])+chBtn("dnok",chDay(),"Got it","today-roadside-keep")+'</div>';
+ return o}
+
+function chAct(a,id){
+ S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
+ if(a==="chok")S.chSeen[id]=1;
+ else if(a==="dnok")S.dnSeen[id]=1;
+ else if(a==="fire"){var p=id.split("|");S.fire[p[0]]={c:+p[1]}}
+ else if(a==="fireok"){S.fire[id]=S.fire[id]||{c:0};S.fire[id].d=1}
+ save();render()}
+
+var _vTC=vToday;
+vToday=function(){var o=_vTC(),c="";if(S.fiveMin)return o;try{c=chCards()}catch(e){}
+ if(!c)return o;var ix=o.indexOf('<div class="eh">');return ix<0?c+o:o.slice(0,ix)+c+o.slice(ix)};
+
+/* ---- Story so far: chapters and answered Campfires slot in beside the stop they belong to ---- */
+var _saC=storyArchive;
+storyArchive=function(){var h=_saC();
+ try{var i=where(S.km),L=lapN(),ins={};
+  CHAP.forEach(function(arr,bk){arr.forEach(function(c){if(c[0]<=i)(ins[c[0]]=ins[c[0]]||[]).unshift('<div class="sar-t"><small>Chapter · '+esc(BOOKS[bk].t)+'</small>'+esc(c[1])+'</div>')})});
+  FIRE.forEach(function(arr,bk){arr.forEach(function(F,n){var s=(S.fire||{})[L+":"+bk+":"+n];if(F.at<=i&&s){var R=F[s.c?"b":"a"];(ins[F.at]=ins[F.at]||[]).unshift('<div class="sar-t"><small>Campfire · '+esc(R[0])+'</small>'+esc(R[1])+'</div>')}})});
+  Object.keys(ins).forEach(function(at){var p=h.indexOf('data-testid="story-archive-'+at+'"');if(p<0)return;var q=h.lastIndexOf('<div class="sar-i',p);if(q<0)return;h=h.slice(0,q)+ins[at].join("")+h.slice(q)})
+ }catch(e){}
+ return h};
