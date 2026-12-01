@@ -119,6 +119,10 @@ rep(r"""</small><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'
 rep(r"""</div>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<img id="pc-img" class="pc-img" alt="Your photo"><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label><div class="row"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>'""",
     r"""</div><p class="pc-eb">Clues</p>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<p class="pc-eb">Keep</p><img id="pc-img" class="pc-img" alt="Your photo"><details class="more pc-more"><summary>Make it yours (optional)</summary><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>'""")
 
+# ---- postcard opens at the top: do not focus the first text box (keyboard + scroll jump) ----
+rep(r"""var f=el.querySelector("button,textarea");if(f)f.focus();return el}""",
+    r"""var f=id==="pcard"?null:el.querySelector("button,textarea");if(f)f.focus();if(id==="pcard"){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollTop=0}return el}""")
+
 # ---- streamlined views (overrides placed after the originals) -------------
 VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js"))
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')

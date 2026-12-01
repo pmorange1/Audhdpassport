@@ -596,3 +596,6 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 .pc-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pc .pc-act .btn{width:100%}
 .pc .pc-act .btn:last-child{background:transparent;color:#15202e;border:1.5px solid #15202e}
+/* postcard taller than the screen: start at the top and scroll, never clip it */
+#pcard{place-items:start center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pcard .pc{margin:auto}
