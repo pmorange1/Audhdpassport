@@ -1,0 +1,70 @@
+name: Rebuild Globetrotter Passport
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'restyle/**'
+      - 'scripts/**'
+      - '.github/workflows/rebuild-passport.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Guard against placeholder sources
+        run: |
+          set -e
+          for f in restyle/chapters.js restyle/views.js restyle/patch.py restyle/fixes.js; do
+            if [ ! -f "$f" ]; then
+              echo "Missing $f"
+              exit 1
+            fi
+            size=$(wc -c < "$f")
+            if [ "$size" -lt 500 ]; then
+              echo "$f looks like a placeholder ($size bytes). Aborting rebuild."
+              exit 1
+            fi
+          done
+          if grep -q 'PLACEHOLDER' restyle/chapters.js 2>/dev/null; then
+            echo "restyle/chapters.js still contains PLACEHOLDER. Aborting."
+            exit 1
+          fi
+          echo "Source files look valid."
+
+      - name: Story continuity check
+        run: python3 scripts/check_continuity.py
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rebuild frontend/index.html
+        run: node build.cjs
+
+      - name: Commit and push rebuilt file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/index.html
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: rebuild passport index.html from restyle sources [skip ci]"
+            git push
+          fi
