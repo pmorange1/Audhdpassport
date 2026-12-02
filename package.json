@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "description": "Globetrotter Passport production build",
   "scripts": {
-    "build": "node build.cjs"
+    "build": "node build.cjs",
+    "start": "node build.cjs && node frontend/serve.cjs",
+    "test": "python3 scripts/check_continuity.py && node --check restyle/*.js frontend/*.cjs build.cjs"
   }
 }

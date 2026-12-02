@@ -37,13 +37,12 @@ After the Action finishes, Vercel picks up the new commit and deploys the full a
 
 ---
 
-## Manual rebuild (local or Codespace)
+## Local workflow (scripts)
 
 ```bash
-node build.cjs
-git add frontend/index.html
-git commit -m "chore: rebuild passport index.html"
-git push
+npm test     # Runs story continuity checks and verifies JS syntax
+npm start    # Builds and starts local preview server on http://localhost:3000
+npm run build # Stitches restyle sources, minifies with slim.js, and populates dist/
 ```
 
 ---
@@ -52,7 +51,7 @@ git push
 
 1. **Never commit a placeholder** for `restyle/chapters.js` or `restyle/views.js`. The Action will refuse to rebuild if those files look empty or contain the word `PLACEHOLDER`.
 2. **Source of truth for story and UI** is the files under `restyle/`. `frontend/index.html` is a generated output.
-3. **Order in `patch.py` matters**: `story.js`, then `views.js`, then `chapters.js` (it wraps `vToday`, `vCasebook` and `storyArchive`).
+3. **Order in `patch.py` matters**: `story.js`, then `views.js`, then `chapters.js`, then `fixes.js` (it wraps views with safeguards and fixes).
 4. **Story Focus actions** (`sfok`, `sfnay`) and chapter actions (`chok`, `fire`, `fireok`, `dnok`) must stay wired in the `act()` replacement inside `patch.py`.
 
 ---
