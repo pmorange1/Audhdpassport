@@ -4,6 +4,7 @@
  * 7. Merge Allies + POI + Suspect board into one People list
  * 8. Fold visas/badges from primary Passport tabs; strengthen Simple mode (without removing Casebook)
  * + Restore Casebook access from Journey book card + never-blank fallback
+ * + Protect main render so any view error shows a recovery panel instead of a blank screen
  */
 (function () {
   "use strict";
@@ -321,7 +322,31 @@
     };
   }
 
+  // 3. Stop auto-forcing Simple mode
   try {
     // no longer force S.simple = true
   } catch (e) {}
+
+  // 4. Protect the main view router so a broken view never blanks the whole app
+  if (typeof render === "function") {
+    var _renderOrig = render;
+    render = function () {
+      try {
+        return _renderOrig.apply(this, arguments);
+      } catch (err) {
+        console.error("Render error", err);
+        try {
+          var app = document.getElementById("app");
+          if (app) {
+            app.innerHTML =
+              '<div class="panel" style="margin:16px">' +
+              "<h2>Something went quiet</h2>" +
+              '<p class="sub">This page had a hiccup. Head back to Today or Journey and try again.</p>' +
+              '<button class="btn" data-a="view" data-id="today" style="width:100%;margin-top:10px">Back to Today</button>' +
+              "</div>";
+          }
+        } catch (e2) {}
+      }
+    };
+  }
 })();
