@@ -330,7 +330,15 @@ function chFocusOffer(){
   return "";
 }
 
+/* one-time: carry read markers over from the pre-v4.1 chapter list (keys are array positions) */
+var CH_OLD=[[0,3,6,8,13,16,18,21],[22,23,26,31,34,37,42,46],[47,51,56,58,60,64,67,68],[69,71,72,73,76,78,79,80],[82,85,88,90,92,94,97,100],[102,105,108,109,111,113,114,115],[116,117,119,120,121,124,126,127],[128,130,133,135,136,137,138,139],[140,141,142,143,145,146,147,149],[151,153,154,156,158,159,160,161],[162,166,167,172,174,176,178,179],[180,181,182,183,184,185,186,186],[187,188,190,192,193,196,199,201],[202,204,215,217,218,219,220,221]];
+function chMigrate(){if(S.chV===2)return;var old=S.chSeen||{},nw={},mx={};
+ Object.keys(old).forEach(function(key){var p=key.split(":"),k=+p[1],n=+p[2],st=CH_OLD[k]&&CH_OLD[k][n];if(st==null)return;var b=p[0]+":"+k;if(mx[b]==null||st>mx[b])mx[b]=st});
+ Object.keys(mx).forEach(function(b){var k=+b.split(":")[1];(CHAP[k]||[]).forEach(function(c,j){if(c[0]<=mx[b])nw[b+":"+j]=1})});
+ S.chSeen=nw;S.chV=2}
+
 function chCards(){
+ chMigrate();
  var i=where(S.km),k=bookOf(i),L=lapN(),o="",j,n,key,f;
  S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
  // Story Focus can surface the next unseen chapter even if stop has not advanced
@@ -397,6 +405,17 @@ vCasebook=function(){var o=_vCBn();if(cbTab!=="clues"||!(S.noticed||[]).length)r
 var _vTC=vToday;
 vToday=function(){var o=_vTC(),c="";if(S.fiveMin)return o;try{c=chCards()}catch(e){}
  if(!c)return o;var ix=o.indexOf('<div class="eh">');return ix<0?c+o:o.slice(0,ix)+c+o.slice(ix)};
+
+/* Journey book card: when the next chapter arrives */
+function chNextHtml(){
+ chMigrate();var i=where(S.km),L=lapN(),km=LAP?S.km%LAP:S.km,k,j,c;S.chSeen=S.chSeen||{};
+ if(CHAP[bookOf(i)]&&CHAP[bookOf(i)].some(function(c,n){return c[0]<=i&&!S.chSeen[L+":"+bookOf(i)+":"+n]}))
+  return '<p class="bkc-nx" data-testid="journey-next-chapter">A new chapter is waiting on Today.</p>';
+ for(k=bookOf(i);k<CHAP.length;k++)for(j=0;j<CHAP[k].length;j++){c=CHAP[k][j];if(c[0]>i&&!S.chSeen[L+":"+k+":"+j]&&STOPS[c[0]])
+  return '<p class="bkc-nx" data-testid="journey-next-chapter">Next chapter at '+flag(STOPS[c[0]].c)+' '+esc(STOPS[c[0]].n)+' · '+nf(Math.max(0,Math.round(CUM[c[0]]-km)))+' km to go'+(k>bookOf(i)?' (Book '+(k+1)+')':'')+'</p>'}
+ return ""}
+var _bkC=bookCard;
+bookCard=function(){var o=_bkC(),h="";try{h=chNextHtml()}catch(e){}var ix=o.indexOf('<details class="bkc-q">');return !h||ix<0?o:o.slice(0,ix)+h+o.slice(ix)};
 
 /* ---- Story so far: chapters and answered Campfires slot in beside the stop they belong to ---- */
 var _saC=storyArchive;

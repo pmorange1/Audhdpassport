@@ -877,7 +877,10 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 .pc .pc-act .btn:last-child{background:transparent;color:#15202e;border:1.5px solid #15202e}
 #pcard{place-items:start center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #pcard .pc{margin:auto}
-#splash.out{pointer-events:none}</style>
+#splash.out{pointer-events:none}
+.bkc-nx{margin:0;padding:0 16px 12px;font-size:13px;color:var(--gold,#e8b86b);display:flex;gap:6px;align-items:center}
+.bkc-nx::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.tpill.hb-undo{background:transparent;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);opacity:.85}</style>
 </head>
 <body>
 <header class="hud"><div class="hl"><small class="rk" id="rkl" data-testid="hud-rank-label"></small><div class="who" id="lvl" data-testid="hud-rank-name"></div><div class="xpbar"><i id="xpf"></i></div></div><div class="chips"><span class="chip mk" id="cm" data-testid="hud-gems-chip"><i></i><b id="mks">0</b></span><span class="chip km" id="ck" data-testid="hud-km-chip"><b id="kmv">0 km</b></span><button class="mute-btn" id="mbtn" data-a="mute" title="Toggle sound" aria-label="Toggle sound" data-testid="hud-sound-button"></button></div></header>
@@ -1134,8 +1137,8 @@ var ICL={127929:"Keys",129419:"Folding",127918:"Gaming",9973:"Sailing",129495:"C
 function icSel(id,cur){var cp=(String(cur).match(/\d+/)||["0"])[0];return'<select class="inp" id="'+id+'" aria-label="Icon">'+Object.keys(ICL).map(function(k){return'<option value="'+k+'"'+(k===cp?" selected":"")+'>'+ICL[k]+'</option>'}).join("")+'</select>'}
 function vCustom(){var c=S.custom||{hob:HOB,rw:RW,rn:RN,master:200};return'<h2>Customise</h2><p class="sub">Edit your hobbies, skill ranks and rewards. Saved on this device and included in backups.</p><div class="row"><button class="btn" data-a="chsave">Save changes</button><button class="btn" data-a="view" data-id="charter">Back</button></div><h2>Hobbies</h2>'+c.hob.map(function(a,i){return'<div class="panel" style="--c:'+esc(a.c)+'"><label class="fl2">Name<input class="inp" id="ch-n-'+i+'" value="'+esc(a.n)+'"></label><label class="fl2">Description<input class="inp" id="ch-d-'+i+'" value="'+esc(a.d)+'"></label><div class="row"><label class="fl2">Icon'+icSel("ch-e-"+i,a.e)+'</label><label class="fl2">Colour<input type="color" id="ch-c-'+i+'" value="'+esc(a.c)+'" aria-label="Colour"></label></div><label class="fl2">Weekly pace<input class="inp" id="ch-p-'+i+'" value="'+esc(a.pace)+'"></label><label class="fl2">Four milestones, one per line<textarea class="inp" id="ch-o-'+i+'" rows="4">'+esc(a.obj.map(function(o){return typeof o==="string"?o:(o.d+" · "+o.h+"h · "+o.t)}).join("\n"))+'</textarea></label><button class="link" data-a="chdel" data-id="'+i+'">Remove hobby</button></div>'}).join("")+'<div class="row" style="margin-top:12px"><button class="btn" data-a="chadd">Add a hobby</button></div><div class="row" style="margin-top:8px"><label class="fl2">Add hobbies from a starter pack<select class="inp" id="ch-pack">'+packOpts()+'</select></label><button class="btn" data-a="packadd">Add pack</button></div><h2>Skill ranks</h2><label class="fl2">Hours to reach Master<input class="inp" type="number" min="10" max="2000" id="ch-m" value="'+c.master+'"></label><div class="panel">'+c.rn.map(function(n,i){return'<label class="fl2">Rank '+(i+1)+'<input class="inp" id="ch-r-'+i+'" value="'+esc(n)+'"></label>'}).join("")+'</div><h2>Rewards</h2><p class="sub">Each unlocks at its Stamp count. The last one is the Grand Prize.</p>'+c.rw.map(function(r,i){return'<div class="panel"><div class="row"><label class="fl2">Marks<input class="inp" type="number" min="1" id="ch-t-'+i+'" value="'+r[0]+'"></label><label class="fl2">Icon'+icSel("ch-i-"+i,r[1])+'</label></div><label class="fl2">Reward<input class="inp" id="ch-w-'+i+'" value="'+esc(r[2])+'"></label><button class="link" data-a="rwdel" data-id="'+i+'">Remove reward</button></div>'}).join("")+'<div class="row" style="margin-top:12px"><button class="btn" data-a="rwadd">Add a reward</button></div><div class="row" style="margin:16px 0"><button class="btn" data-a="chsave">Save changes</button><button class="btn" data-a="chblank">Start blank</button><button class="btn danger" data-a="chreset">Restore defaults</button></div>'}
 function chObj(cur,txt){var ser=function(o){return typeof o==="string"?o:(o.d+" · "+o.h+"h · "+o.t)},ls=txt.split("\n").map(function(x){return x.trim()}).filter(Boolean);
-if(ls.join("\n")===cur.map(ser).join("\n"))return cur;
-if(!cur.some(function(o){return typeof o!=="string"})){while(ls.length<4)ls.push(ls.length?ls[ls.length-1]:"Keep showing up");return ls}
+if(ls.join("\n")===cur.map(ser).join("\n")&&!cur.some(function(o){return typeof o==="string"}))return cur;
+if(!ls.length)ls=["Keep showing up"];
 var h=0;return ls.map(function(l){var old=cur.filter(function(o){return ser(o)===l})[0];if(old&&typeof old!=="string"){h=old.h;return old}
 var m=l.match(/^(.*?) · (\d+(?:\.\d+)?)h · (.+)$/);if(m){h=+m[2];return{d:m[1],h:h,t:m[3]}}h+=5;return{d:"Custom",h:h,t:l}})}
 function chCollect(){var c=S.custom||(S.custom={hob:JSON.parse(JSON.stringify(HOB)),rw:JSON.parse(JSON.stringify(RW)),rn:RN.slice(),master:200}),g=function(i){var e=$(i);return e?e.value:null};
@@ -1202,7 +1205,7 @@ function nf(x){return Math.round(x).toLocaleString("en-GB")}
 function addKm(n){var o=S.km,b=lvOf(o),m="";S.km=Math.max(0,o+n);S.tkm=Math.max(0,S.tkm+n);if(n>0){STOPS.forEach(function(q,j){if(j>0&&CUM[j]>o&&CUM[j]<=S.km){m="Arrived in "+q.n+"! "+flag(q.c);stampTxt=flag(q.c)+" "+q.n;pcQ=q;if(!S.cards[q.n])S.cards[q.n]={d:today(),note:""};legQ=LE.indexOf(j);lgS=LS.indexOf(j);celeb="Arrived in "+flag(q.c)+" "+q.n+"!"+(S.wishlist[j]?" (Wishlist Stop!)":"")}});var a=lvOf(S.km);if(a>b){m=(m?m+" ":"")+"Rank up! Travel Rank "+a+": "+lname(a)+".";celeb="Travel Rank "+a+": "+lname(a)+"!"}if(m)up=m}}
 function hob(id,m,hasNote){
 var q=qualityBonus(m,!!hasNote),effective=Math.round(m*q.mult);
-var o=S.xp[id]||0,b=rk(id),w=Math.max(0,o+effective);S.xp[id]=w;if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective}
+var o=S.xp[id]||0,b=rk(id),w=Math.max(0,o+effective);S.xp[id]=w;if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective;S.hstk=S.hstk||{};(S.hstk[id]=S.hstk[id]||[]).push(effective);if(S.hstk[id].length>30)S.hstk[id].shift()}
 var d=Math.floor(w/60)-Math.floor(o/60);
 if(m>0)updateStreak();
 var sb=0;
@@ -1363,7 +1366,7 @@ return tag+" · "+esc(t.t)+link;
 }
 function activeDays(){var n=0,i;for(i=0;i<7;i++){var d=parseKey(S.day);d.setDate(d.getDate()-i);var k=fmtKey(d),h=S.hist[k];if(i===0?S.hlog.length:(h&&h.hmin>0))n++}return n}
 function updateStreak(){var d=today(),gap=S.lastHobbyDay?Math.round((parseKey(d)-parseKey(S.lastHobbyDay))/864e5):99;if(S.lastHobbyDay===d)return;if(gap===1){S.streak=(S.streak||0)+1;S.graceUsed=false}else if(gap===2&&!S.graceUsed){S.streak=(S.streak||0)+1;S.graceUsed=true}else{S.streak=1;S.graceUsed=false}S.lastHobbyDay=d;if(S.streak>(S.streakBest||0))S.streakBest=S.streak}
-function qualityBonus(m,hasNote){var mult=1;if(m>=45){mult=1.25;S.deepSessions=(S.deepSessions||0)+1}return{mult:mult}}
+function qualityBonus(m,hasNote){var mult=1;if(m>=45){S.deepSessions=(S.deepSessions||0)+1}return{mult:mult}}
 function currentSeason(){var m=new Date().getMonth();if(m<3)return{id:"foundations",n:"Foundations",desc:"Build the basics"};if(m<6)return{id:"expression",n:"Expression",desc:"Make things that feel like you"};if(m<9)return{id:"craft",n:"Craft",desc:"Refine technique"};return{id:"mastery",n:"Mastery",desc:"Polish and own your work"}}
 var BRANCHES={music:{live:"Live Performance",studio:"Studio Craft",design:"Sound Design"},origami:{wildlife:"Wildlife Sculptor",geometric:"Geometric / Modular",teacher:"Designer / Teacher"},play:{story:"Story Completist",challenge:"Challenge Runner",ritual:"Shared Ritual"},sail:{solo:"Solo Helm",racing:"Racing Mindset",instruct:"Instructor Path"},boulder:{strength:"Strength & Overhangs",technique:"Technique & Slabs",project:"Project Hunter"},build:{furniture:"Furniture Craftsman",atmosphere:"Atmosphere Designer",systems:"Systems Integrator"}};
 var LD=["-168,66 -160,71 -140,70 -125,70 -95,72 -80,68 -62,60 -55,52 -66,45 -70,42 -76,35 -81,31 -80,25 -90,29 -97,26 -105,22 -110,24 -117,32 -124,40 -124,48 -135,58 -150,60 -165,60", "-80,10 -72,12 -62,10 -52,5 -44,-3 -35,-7 -39,-15 -48,-26 -58,-35 -65,-42 -68,-52 -72,-52 -74,-42 -72,-30 -70,-18 -76,-14 -81,-5 -78,2", "-55,60 -45,60 -20,70 -20,82 -45,83 -65,80 -70,76 -58,68", "-9,37 -9,43 -1,46 -5,48 2,51 8,54 8,57 5,59 5,62 14,67 23,70 30,70 40,67 44,68 60,69 70,73 80,73 100,77 115,74 140,72 160,70 180,68 178,64 165,60 156,57 160,52 142,53 140,48 133,43 129,36 126,38 122,40 122,31 118,24 110,21 108,16 106,10 100,13 101,3 98,8 98,16 92,21 88,22 80,15 77,8 73,17 70,22 66,25 57,26 56,24 52,17 44,12 38,20 35,28 34,31 36,36 27,37 26,40 23,37 20,40 14,45 12,44 16,40 10,44 3,43 0,39 -5,36", "-17,21 -13,28 -6,35 10,37 11,33 20,32 32,31 35,28 38,18 43,12 51,12 40,-3 40,-15 35,-25 32,-29 20,-35 16,-28 12,-17 13,-5 9,3 -8,4 -13,9 -17,14", "114,-22 122,-18 130,-12 137,-12 142,-11 146,-19 153,-27 150,-37 141,-38 135,-34 129,-32 115,-34", "-5,50 1,51 2,53 -3,58 -6,56 -3,54 -5,52", "130,31 135,34 141,38 142,45 140,41 135,36", "44,-25 49,-15 48,-13 44,-17", "-24,64 -14,64 -14,66 -22,66", "95,5 98,3 106,-6 104,-6 96,2", "109,2 117,7 119,1 116,-4 110,-3", "172,-35 178,-38 175,-41 172,-41", "-180,-72 -150,-76 -120,-73 -90,-72 -60,-68 -30,-70 0,-70 30,-68 60,-67 90,-66 120,-66 150,-70 180,-72 180,-90 -180,-90"].map(function(p){return p.split(" ").map(function(q){return q.split(",").map(Number)})}),CL=[[-100,40],[-30,50],[20,20],[80,55],[130,10],[-60,-20],[30,-30],[160,-35],[-150,10],[100,-10]],CO=[[0,8],[8,4],[10,-3],[4,-8],[-6,-7],[-10,0],[-6,6]];
@@ -2015,12 +2018,12 @@ return;
 }
 else if(a==="savestop"){S.stopNotes[id]=$("st-note").value.trim();closeModal();say("Stop note saved.")}
 else if(a==="wishfilt"){wishOnly=!wishOnly;render();return}
-else if(a==="hlog"){var m=+x;S.hlog.push({id:id,m:m});var dm=hob(id,m,false);say(dm>0?"+"+dm+" Stamp"+(dm>1?"s":"")+". "+m+" minutes logged.":m+" minutes logged.")}
-else if(a==="hcust"){var m=Math.max(5,Math.min(300,+$("cm-"+id).value||20)),n=$("cn-"+id).value.trim();S.hlog.push({id:id,m:m,n:n});var dm=hob(id,m,!!n);say(dm>0?"+"+dm+" Stamp. "+m+"m logged.":m+"m logged.")}
+else if(a==="hlog"){var m=+x;S.hlog.push({id:id,m:m});var dm=hob(id,m,false);say(dm>0?"+"+dm+" Mark"+(dm>1?"s":"")+". "+m+" minutes logged.":m+" minutes logged.")}
+else if(a==="hcust"){var m=Math.max(5,Math.min(300,+$("cm-"+id).value||20)),n=$("cn-"+id).value.trim();S.hlog.push({id:id,m:m,n:n});var dm=hob(id,m,!!n);say(dm>0?"+"+dm+" Mark. "+m+"m logged.":m+"m logged.")}
 else if(a==="setbranch"){S.branch=S.branch||{};S.branch[id]=x;say("Path chosen")}
 else if(a==="clearmbranch"){if(S.branch)delete S.branch[id];say("Path cleared")}
 else if(a==="addwin"){var note=(($("win-"+id)||{}).value||"").trim();if(!note){say("Write a short win first.");return}S.wins=S.wins||{};S.wins[id]=S.wins[id]||[];S.wins[id].push({t:note,date:today()});if($("win-"+id))$("win-"+id).value="";say("Win added")}
-else if(a==="hundo"){for(var i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){var u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);hob(id,-u);break}}
+else if(a==="hundo"){var hs=(S.hstk||{})[id],u=null,i;if(hs&&hs.length){u=hs.pop();for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){S.hlog.splice(i,1);break}}else for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);break}if(u!=null){hob(id,-u);say("Removed "+u+" minutes.")}}
 else if(a==="claim"){var cpr=+id;if(!S.claimed[id]&&spend(cpr)){S.claimed[id]=1;beep("mark");say("Treat claimed. Go and enjoy it. -"+cpr+" Marks")}else say("Not enough Marks yet.")}
 else if(a==="calprev"){calDate.setMonth(calDate.getMonth()-1)}
 else if(a==="calnext"){calDate.setMonth(calDate.getMonth()+1)}
@@ -2624,6 +2627,7 @@ var st=(x?hm(x).replace(/^0h /,""):"Not started")+(cur&&!cur.done?' · '+Math.ma
 var det='';if(op){var keep=hbId;hbId=a.id;var o=_vHob(),i=o.indexOf('<div class="panel"');o=i<0?'':o.slice(i);var ai=o.indexOf('<div class="acts2">');if(ai>=0){var ae=o.indexOf('</div>',ai);o=o.slice(0,ai)+o.slice(ae+6)}det=o?'<div class="hb-det" data-testid="hobby-details-'+a.id+'">'+o+'</div>':'';hbId=keep}
 return'<div class="hbc'+(op?" open":"")+'" style="--c:'+a.c+'" data-testid="hobby-card-'+a.id+'"><button class="hbc-h" data-a="hbopen" data-id="'+a.id+'" aria-expanded="'+op+'" data-testid="hobby-open-'+a.id+'"><span class="hbc-e">'+a.e+'</span><span class="hbc-n"><b>'+esc(a.n)+'</b><small>'+st+'</small><i class="hbc-bar"><i style="width:'+((x%60)/60*100)+'%"></i></i></span><span class="hbc-c">'+dn+'/'+tt+'</span></button>'
 +'<div class="hbc-a"><button class="tpill" data-a="hlog" data-id="'+a.id+'" data-m="15" data-testid="hobby-log15-'+a.id+'">+ 15m</button><button class="tpill" data-a="hlog" data-id="'+a.id+'" data-m="30" data-testid="hobby-log30-'+a.id+'">+ 30m</button><button class="tpill" data-a="hlog" data-id="'+a.id+'" data-m="60" data-testid="hobby-log60-'+a.id+'">+ 60m</button>'
++(function(){var hs=(S.hstk||{})[a.id],u=hs&&hs.length?hs[hs.length-1]:null,j;if(u==null)for(j=S.hlog.length-1;j>=0;j--)if(S.hlog[j].id===a.id){u=S.hlog[j].e!=null?S.hlog[j].e:S.hlog[j].m;break}return u==null?'':'<button class="tpill hb-undo" data-a="hundo" data-id="'+a.id+'" data-testid="hobby-undo-'+a.id+'" aria-label="Undo last '+u+' minutes">Undo '+u+'m</button>'})()
 +(run?'<button class="tpill cr" data-a="tstop" data-id="'+a.id+'" data-testid="hobby-timer-stop-'+a.id+'">Stop <span data-timer>'+tfmt()+'</span></button>':'<button class="tpill cr" data-a="tstart" data-id="'+a.id+'" data-testid="hobby-timer-'+a.id+'"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4"/></svg>Timer</button>')+'</div>'+det+'</div>'}).join("")+'</div>';
 return h};
 var _vCase=vCasebook;
@@ -3139,7 +3143,13 @@ return '<div class="vgoal th-n" style="--c:#9ad08a" data-testid="today-story-foc
 }
 return "";
 }
+var CH_OLD=[[0,3,6,8,13,16,18,21],[22,23,26,31,34,37,42,46],[47,51,56,58,60,64,67,68],[69,71,72,73,76,78,79,80],[82,85,88,90,92,94,97,100],[102,105,108,109,111,113,114,115],[116,117,119,120,121,124,126,127],[128,130,133,135,136,137,138,139],[140,141,142,143,145,146,147,149],[151,153,154,156,158,159,160,161],[162,166,167,172,174,176,178,179],[180,181,182,183,184,185,186,186],[187,188,190,192,193,196,199,201],[202,204,215,217,218,219,220,221]];
+function chMigrate(){if(S.chV===2)return;var old=S.chSeen||{},nw={},mx={};
+Object.keys(old).forEach(function(key){var p=key.split(":"),k=+p[1],n=+p[2],st=CH_OLD[k]&&CH_OLD[k][n];if(st==null)return;var b=p[0]+":"+k;if(mx[b]==null||st>mx[b])mx[b]=st});
+Object.keys(mx).forEach(function(b){var k=+b.split(":")[1];(CHAP[k]||[]).forEach(function(c,j){if(c[0]<=mx[b])nw[b+":"+j]=1})});
+S.chSeen=nw;S.chV=2}
 function chCards(){
+chMigrate();
 var i=where(S.km),k=bookOf(i),L=lapN(),o="",j,n,key,f;
 S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
 var focus=S.storyFocus===chDay();
@@ -3197,6 +3207,15 @@ var ix=o.lastIndexOf('</div>');return ix<0?o+p:o.slice(0,ix)+p+o.slice(ix)};
 var _vTC=vToday;
 vToday=function(){var o=_vTC(),c="";if(S.fiveMin)return o;try{c=chCards()}catch(e){}
 if(!c)return o;var ix=o.indexOf('<div class="eh">');return ix<0?c+o:o.slice(0,ix)+c+o.slice(ix)};
+function chNextHtml(){
+chMigrate();var i=where(S.km),L=lapN(),km=LAP?S.km%LAP:S.km,k,j,c;S.chSeen=S.chSeen||{};
+if(CHAP[bookOf(i)]&&CHAP[bookOf(i)].some(function(c,n){return c[0]<=i&&!S.chSeen[L+":"+bookOf(i)+":"+n]}))
+return '<p class="bkc-nx" data-testid="journey-next-chapter">A new chapter is waiting on Today.</p>';
+for(k=bookOf(i);k<CHAP.length;k++)for(j=0;j<CHAP[k].length;j++){c=CHAP[k][j];if(c[0]>i&&!S.chSeen[L+":"+k+":"+j]&&STOPS[c[0]])
+return '<p class="bkc-nx" data-testid="journey-next-chapter">Next chapter at '+flag(STOPS[c[0]].c)+' '+esc(STOPS[c[0]].n)+' · '+nf(Math.max(0,Math.round(CUM[c[0]]-km)))+' km to go'+(k>bookOf(i)?' (Book '+(k+1)+')':'')+'</p>'}
+return ""}
+var _bkC=bookCard;
+bookCard=function(){var o=_bkC(),h="";try{h=chNextHtml()}catch(e){}var ix=o.indexOf('<details class="bkc-q">');return !h||ix<0?o:o.slice(0,ix)+h+o.slice(ix)};
 var _saC=storyArchive;
 storyArchive=function(){var h=_saC();
 try{var i=where(S.km),L=lapN(),ins={};

@@ -601,3 +601,6 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 #pcard .pc{margin:auto}
 
 #splash.out{pointer-events:none}
+.bkc-nx{margin:0;padding:0 16px 12px;font-size:13px;color:var(--gold,#e8b86b);display:flex;gap:6px;align-items:center}
+.bkc-nx::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.tpill.hb-undo{background:transparent;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);opacity:.85}

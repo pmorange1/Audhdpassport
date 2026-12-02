@@ -150,11 +150,22 @@ rep('else if(a==="hardreset"){S=fresh();prev={};', 'else if(a==="hardreset"){S=f
 rep('var o=g("ch-o-"+i).split("\\n").map(function(x){return x.trim()}).filter(Boolean);while(o.length<4)o.push(o.length?o[o.length-1]:"Keep showing up");a.obj=o.slice(0,4)',
     'a.obj=chObj(a.obj,g("ch-o-"+i))')
 rep('function chCollect(){', r"""function chObj(cur,txt){var ser=function(o){return typeof o==="string"?o:(o.d+" · "+o.h+"h · "+o.t)},ls=txt.split("\n").map(function(x){return x.trim()}).filter(Boolean);
- if(ls.join("\n")===cur.map(ser).join("\n"))return cur;
- if(!cur.some(function(o){return typeof o!=="string"})){while(ls.length<4)ls.push(ls.length?ls[ls.length-1]:"Keep showing up");return ls}
+ if(ls.join("\n")===cur.map(ser).join("\n")&&!cur.some(function(o){return typeof o==="string"}))return cur;
+ if(!ls.length)ls=["Keep showing up"];
  var h=0;return ls.map(function(l){var old=cur.filter(function(o){return ser(o)===l})[0];if(old&&typeof old!=="string"){h=old.h;return old}
   var m=l.match(/^(.*?) · (\d+(?:\.\d+)?)h · (.+)$/);if(m){h=+m[2];return{d:m[1],h:h,t:m[3]}}h+=5;return{d:"Custom",h:h,t:l}})}
 function chCollect(){""")
+
+# hobbies: exactly one Mark per logged hour (no long-session multiplier), Mark wording, undo feedback
+rep('if(m>=45){mult=1.25;S.deepSessions', 'if(m>=45){S.deepSessions')
+rep('"+dm+" Stamp"+(dm>1?"s":"")', '"+dm+" Mark"+(dm>1?"s":"")')
+rep('"+dm+" Stamp. "+m+"m logged."', '"+dm+" Mark. "+m+"m logged."')
+
+# undo history per hobby survives day rollover / Reset today (S.hlog is the daily log)
+rep('if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective}',
+    'if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective;S.hstk=S.hstk||{};(S.hstk[id]=S.hstk[id]||[]).push(effective);if(S.hstk[id].length>30)S.hstk[id].shift()}')
+rep('else if(a==="hundo"){for(var i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){var u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);hob(id,-u);break}}',
+    'else if(a==="hundo"){var hs=(S.hstk||{})[id],u=null,i;if(hs&&hs.length){u=hs.pop();for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){S.hlog.splice(i,1);break}}else for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);break}if(u!=null){hob(id,-u);say("Removed "+u+" minutes.")}}')
 
 Path(sys.argv[2]).write_text(src, encoding="utf-8")
 print("ok", len(src))
