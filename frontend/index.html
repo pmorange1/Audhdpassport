@@ -3280,6 +3280,17 @@ var q = typeof BTH !== "undefined" && BTH[bi] && BTH[bi].q ? BTH[bi].q : "Keep w
 var h = '<div class="season-card" data-testid="season-card" style="--season:' + sea.accent + ";background:linear-gradient(135deg," + sea.wash + "cc,var(--surf,#0f1a28));border:1px solid " + sea.accent + '33;border-radius:16px;padding:14px 16px;margin:12px 0">';
 h += '<small class="eyb" style="color:' + sea.accent + '">Book ' + (bi + 1) + " · " + sea.label + "</small>";
 h += '<b style="display:block;font-size:1.15rem;margin:4px 0 8px">' + E(title) + "</b>";
+try {
+if (typeof BOOKS !== "undefined" && BOOKS[bi]) {
+var bk = BOOKS[bi], left = "";
+if (typeof CUM !== "undefined" && typeof where === "function") {
+var endKm = CUM[Math.min(bk.b + 1, CUM.length - 1)] || 0;
+var rem = Math.max(0, endKm - (S.km || 0));
+left = (typeof nf === "function" ? nf(rem) : rem) + " km left";
+}
+h += '<p class="sub" style="margin:0 0 6px">Book ' + (bi + 1) + " of " + BOOKS.length + (left ? " · " + left : "") + "</p>";
+}
+} catch (eProg) {}
 h += '<p class="sub" style="margin:0 0 10px">' + E(q) + "</p>";
 if (ev && !st.seen) h += '<button class="btn" style="width:100%;min-height:44px;margin-bottom:8px" data-a="bkev" data-id="' + bi + '" data-testid="season-event-cta">' + E(ev.cta) + "</button>";
 else if (ev && st.seen && !st.solved) h += '<button class="btn" style="width:100%;min-height:44px;margin-bottom:8px" data-a="bkpz" data-id="' + bi + '" data-testid="season-puzzle-cta">This book\'s puzzle</button>';
@@ -3331,10 +3342,9 @@ function injectJourneyCard() {
 if (typeof bookCard !== "function" || bookCard._seasonWrapped) return;
 var _bc = bookCard;
 bookCard = function () {
-var html = "";
-try { html = _bc.apply(this, arguments) || ""; } catch (e) { html = ""; }
-try { if (html.indexOf('data-testid="season-card"') < 0) html = seasonCardHtml() + html; } catch (e2) {}
-return html;
+try { return seasonCardHtml(); } catch (e) {
+try { return _bc.apply(this, arguments) || ""; } catch (e2) { return ""; }
+}
 };
 bookCard._seasonWrapped = true;
 }
