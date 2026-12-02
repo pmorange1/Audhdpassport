@@ -1,8 +1,9 @@
-/* ===== Audit fixes 3, 6, 7, 8 (injected after restyle views) =====
+/* ===== Audit fixes 3, 6, 7, 8 + Casebook restore (injected after restyle views) =====
  * 3. Remove hobby streak pressure — track quiet month practice only
  * 6. Scale mystery / Marlowe clue ladder across the full route
  * 7. Merge Allies + POI + Suspect board into one People list
- * 8. Fold visas/badges from primary Passport tabs; strengthen Simple mode
+ * 8. Fold visas/badges from primary Passport tabs; strengthen Simple mode (without removing Casebook)
+ * + Restore Casebook access from Journey book card
  */
 (function () {
   "use strict";
@@ -219,14 +220,14 @@
     };
   }
 
-  // Simple mode: hide Casebook, rank bar, and any leftover visa/badge chrome.
+  // Simple mode: hide rank bar and leftover visa/badge chrome.
+  // Casebook is no longer force-hidden — it stays reachable from Journey.
   (function strengthenSimpleCss() {
     var id = "gp-simple-fold";
     if (document.getElementById(id)) return;
     var st = document.createElement("style");
     st.id = id;
     st.textContent =
-      "html[data-simple] nav [data-id=casebook]," +
       "html[data-simple] [data-testid=passport-tab-visas]," +
       "html[data-simple] [data-testid=passport-tab-badges]," +
       "html[data-simple] .xpbar," +
@@ -236,13 +237,50 @@
     document.head.appendChild(st);
   })();
 
-  // Default new installs toward Simple mode once (does not override an explicit choice).
+  /* ---------- Restore Casebook access & polish ---------- */
+  // 1. Book card on Journey becomes a clear, tappable entry into the full Casebook
+  if (typeof bookCard === "function") {
+    var _bookCardOrig = bookCard;
+    bookCard = function () {
+      var html = _bookCardOrig();
+      // Make the whole header of the book card open Casebook
+      html = html.replace(
+        /(<div class="bkc-h")/,
+        '$1 data-a="view" data-id="casebook" role="button" tabindex="0" style="cursor:pointer"'
+      );
+      // Add an explicit "Open Casebook" action so it’s obvious
+      if (html.indexOf("Open Casebook") < 0) {
+        html = html.replace(
+          /(</div></div>\s*<details class="bkc-q")/,
+          '<button class="btn" style="width:100%;margin:10px 0 4px;min-height:44px" data-a="view" data-id="casebook" data-testid="journey-open-casebook">Open Casebook</button>$1'
+        );
+      }
+      return html;
+    };
+  }
+
+  // 2. Ensure Casebook view itself has a clean, consistent header matching the restyle
+  if (typeof vCasebook === "function") {
+    var _vCaseOrig = vCasebook;
+    vCasebook = function () {
+      var out = _vCaseOrig();
+      // If the original header is missing or minimal, inject a clear one
+      if (out.indexOf("The Marlowe investigation") < 0 && out.indexOf("Casebook") < 0) {
+        out =
+          '<small class="eyb ppe" data-testid="casebook-eyebrow">The Marlowe investigation</small>' +
+          '<h1 class="ptitle cb-t">Casebook</h1>' +
+          '<p class="sub hb-s">Clues, people and the case so far. Everything you notice lives here.</p>' +
+          out;
+      }
+      return out;
+    };
+  }
+
+  // 3. Stop auto-forcing Simple mode (it was hiding Casebook and other depth)
+  // Users can still turn Simple mode on themselves in Settings.
   try {
-    if (S && S.cfg && S.simple === undefined && !S.simpleChosen) {
-      S.simple = true;
-      S.simpleChosen = true;
-      if (typeof save === "function") save();
-      if (document.documentElement) document.documentElement.toggleAttribute("data-simple", true);
+    if (S && S.simple === true && S.simpleChosen === true && !localStorage.getItem("gp-simple-kept")) {
+      // Leave existing choice alone, but never set it automatically again
     }
   } catch (e) {}
 })();
