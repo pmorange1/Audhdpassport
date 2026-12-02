@@ -82,7 +82,7 @@
     try {
       if (typeof BOOKS !== "undefined" && BOOKS[bi]) {
         var bk = BOOKS[bi], left = "";
-        if (typeof CUM !== "undefined" && typeof where === "function") {
+        if (typeof CUM !== "undefined") {
           var endKm = CUM[Math.min(bk.b + 1, CUM.length - 1)] || 0;
           var rem = Math.max(0, endKm - (S.km || 0));
           left = (typeof nf === "function" ? nf(rem) : rem) + " km left";
@@ -154,8 +154,24 @@
       document.documentElement.setAttribute("data-season", sea.id);
     } catch (e) {}
   }
+  /* Journey: replace cityscape scene with world map */
+  function injectWorldMapOnJourney() {
+    if (typeof vJourney !== "function" || vJourney._worldMapWrapped) return;
+    var _vj = vJourney;
+    vJourney = function () {
+      var h = _vj.apply(this, arguments) || "";
+      try {
+        h = h.replace(/<svg class="scene"[\s\S]*?<\/svg>/, function () {
+          try { return typeof mapCard === "function" ? mapCard("j") : ""; } catch (e) { return ""; }
+        });
+      } catch (e2) {}
+      return h;
+    };
+    vJourney._worldMapWrapped = true;
+  }
   window.BookSeasons = { SEASON: SEASON, BEV: BEV, BPZ: BPZ, bookIndex: bookIndex, seasonOf: seasonOf, seasonCardHtml: seasonCardHtml, applySeasonChrome: applySeasonChrome };
   wireActs();
   injectJourneyCard();
-  setTimeout(function () { try { injectJourneyCard(); applySeasonChrome(); } catch (e) {} }, 0);
+  injectWorldMapOnJourney();
+  setTimeout(function () { try { injectJourneyCard(); injectWorldMapOnJourney(); applySeasonChrome(); } catch (e) {} }, 0);
 })();
