@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Globetrotter Passport</title><meta name="theme-color" content="#0b1728"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1728%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<title>Globetrotter Passport</title><meta name="theme-color" content="#0b1728"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
 <style>:root{--bg:#e8f1f5;--surf:#fff;--ink:#0f2740;--mute:#546879;--line:#cddce6;--gold:#946300;--green:#14795a;--amber:#9a5700;--red:#c0392f;--gem:#1f5fbf;--tier:var(--green);--head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1624;--surf:#12263a;--ink:#e8f1f7;--mute:#9db3c4;--line:#24405a;--gold:#f2c14e;--green:#4fd1a0;--amber:#f2b04a;--red:#f28b7f;--gem:#7fb2ff}}
@@ -883,7 +883,7 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 .tpill.hb-undo{background:transparent;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);opacity:.85}</style>
 </head>
 <body>
-<header class="hud"><div class="hl"><small class="rk" id="rkl" data-testid="hud-rank-label"></small><div class="who" id="lvl" data-testid="hud-rank-name"></div><div class="xpbar"><i id="xpf"></i></div></div><div class="chips"><span class="chip mk" id="cm" data-testid="hud-gems-chip"><i></i><b id="mks">0</b></span><span class="chip km" id="ck" data-testid="hud-km-chip"><b id="kmv">0 km</b></span><button class="mute-btn" id="mbtn" data-a="mute" title="Toggle sound" aria-label="Toggle sound" data-testid="hud-sound-button"></button></div></header>
+<header class="hud"><div class="who" id="lvl"></div><div class="xpbar"><i id="xpf"></i></div><div class="chips"><button class="mute-btn" id="fivebtn" data-a="fivetog" aria-label="Five-minute mode" title="Five-minute mode">5m</button><button class="mute-btn" data-a="view" data-id="settings" aria-label="Settings"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button><button class="mute-btn" id="mbtn" data-a="mute" title="Toggle sound">&#128266;</button><span class="chip mk" id="cm"><i></i><b id="mks">0</b></span><span class="chip km" id="ck"><i></i><b id="kmv">0 km</b></span></div></header>
 <main id="app"></main>
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -921,8 +921,6 @@ else if(type==="bell"){o.type="sine";o.frequency.setValueAtTime(329.63,now);g.ga
 }catch(e){}
 }
 var TIERS=[{id:"green",n:"Green",s:"Full charge",w:"100%",c:"--green"},{id:"amber",n:"Amber",s:"Foggy",w:"60%",c:"--amber"},{id:"red",n:"Red",s:"Empty tank",w:"25%",c:"--red"}];
-function copyText(t,ok){var fail=function(){if(ok)openModal('<h3>Copy this</h3><p>Your browser blocked copying. Select the text below and copy it yourself.</p><textarea class="inp" rows="5" readonly data-testid="copy-fallback-text">'+esc(t)+'</textarea><button class="btn" data-a="cancel" data-testid="copy-fallback-close">Close</button>')};try{navigator.clipboard.writeText(t).then(function(){if(ok)say(ok)},fail)}catch(e){fail()}}
-function inpNear(el,id){var c=el&&el.closest(".vgoal,.panel,.pg,details");return(c&&c.querySelector('[id="'+id+'"]'))||$(id)}
 function you(){var n=(S.cfg&&S.cfg.name||"").trim();return n||"you"}
 function Who(){var n=you();return n==="you"?"You":n}
 function petName(){var n=(S.cfg&&S.cfg.pet||"").trim();return n||"your pet"}
@@ -953,7 +951,7 @@ out.n=hasPet()?"Walk "+petName():"Evening walk / stretch";
 out.d=hasPet()?"Walk "+petName()+" towards the end of the day. Keep it gentle.":"A short evening walk or stretch. Towards the end of the day is fine.";
 }
 if(d.id==="hearth"&&!wasCustom){
-out.d="Feet down, water, something warm to drink, audio on. "+(you()==="you"?"You start":Who()+" starts")+" the day here.";
+out.d="Feet down, water, something warm to drink, audio on. "+Who()+" starts the day here.";
 }
 if(d.id==="patrol"&&wasCustom&&hasPet()){
 if(/^Walk (the )?pet/i.test(out.n)||out.n==="Pet Walk")out.n="Walk "+petName();
@@ -1136,13 +1134,8 @@ function addPack(k){var c=chCollect();if(c.hob.length===1&&c.hob[0].id==="h-firs
 var ICL={127929:"Keys",129419:"Folding",127918:"Gaming",9973:"Sailing",129495:"Climbing",129690:"Making",127922:"Games",128296:"Tools",127793:"Growing",127925:"Music",128062:"Animals",127757:"Travel",127942:"Trophy",127869:"Food",129494:"Wellness",129510:"Spa",128203:"Study",127968:"Home",127962:"House",128273:"Puzzle",127748:"Outdoors",128736:"Workshop"};
 function icSel(id,cur){var cp=(String(cur).match(/\d+/)||["0"])[0];return'<select class="inp" id="'+id+'" aria-label="Icon">'+Object.keys(ICL).map(function(k){return'<option value="'+k+'"'+(k===cp?" selected":"")+'>'+ICL[k]+'</option>'}).join("")+'</select>'}
 function vCustom(){var c=S.custom||{hob:HOB,rw:RW,rn:RN,master:200};return'<h2>Customise</h2><p class="sub">Edit your hobbies, skill ranks and rewards. Saved on this device and included in backups.</p><div class="row"><button class="btn" data-a="chsave">Save changes</button><button class="btn" data-a="view" data-id="charter">Back</button></div><h2>Hobbies</h2>'+c.hob.map(function(a,i){return'<div class="panel" style="--c:'+esc(a.c)+'"><label class="fl2">Name<input class="inp" id="ch-n-'+i+'" value="'+esc(a.n)+'"></label><label class="fl2">Description<input class="inp" id="ch-d-'+i+'" value="'+esc(a.d)+'"></label><div class="row"><label class="fl2">Icon'+icSel("ch-e-"+i,a.e)+'</label><label class="fl2">Colour<input type="color" id="ch-c-'+i+'" value="'+esc(a.c)+'" aria-label="Colour"></label></div><label class="fl2">Weekly pace<input class="inp" id="ch-p-'+i+'" value="'+esc(a.pace)+'"></label><label class="fl2">Four milestones, one per line<textarea class="inp" id="ch-o-'+i+'" rows="4">'+esc(a.obj.map(function(o){return typeof o==="string"?o:(o.d+" · "+o.h+"h · "+o.t)}).join("\n"))+'</textarea></label><button class="link" data-a="chdel" data-id="'+i+'">Remove hobby</button></div>'}).join("")+'<div class="row" style="margin-top:12px"><button class="btn" data-a="chadd">Add a hobby</button></div><div class="row" style="margin-top:8px"><label class="fl2">Add hobbies from a starter pack<select class="inp" id="ch-pack">'+packOpts()+'</select></label><button class="btn" data-a="packadd">Add pack</button></div><h2>Skill ranks</h2><label class="fl2">Hours to reach Master<input class="inp" type="number" min="10" max="2000" id="ch-m" value="'+c.master+'"></label><div class="panel">'+c.rn.map(function(n,i){return'<label class="fl2">Rank '+(i+1)+'<input class="inp" id="ch-r-'+i+'" value="'+esc(n)+'"></label>'}).join("")+'</div><h2>Rewards</h2><p class="sub">Each unlocks at its Stamp count. The last one is the Grand Prize.</p>'+c.rw.map(function(r,i){return'<div class="panel"><div class="row"><label class="fl2">Marks<input class="inp" type="number" min="1" id="ch-t-'+i+'" value="'+r[0]+'"></label><label class="fl2">Icon'+icSel("ch-i-"+i,r[1])+'</label></div><label class="fl2">Reward<input class="inp" id="ch-w-'+i+'" value="'+esc(r[2])+'"></label><button class="link" data-a="rwdel" data-id="'+i+'">Remove reward</button></div>'}).join("")+'<div class="row" style="margin-top:12px"><button class="btn" data-a="rwadd">Add a reward</button></div><div class="row" style="margin:16px 0"><button class="btn" data-a="chsave">Save changes</button><button class="btn" data-a="chblank">Start blank</button><button class="btn danger" data-a="chreset">Restore defaults</button></div>'}
-function chObj(cur,txt){var ser=function(o){return typeof o==="string"?o:(o.d+" · "+o.h+"h · "+o.t)},ls=txt.split("\n").map(function(x){return x.trim()}).filter(Boolean);
-if(ls.join("\n")===cur.map(ser).join("\n")&&!cur.some(function(o){return typeof o==="string"}))return cur;
-if(!ls.length)ls=["Keep showing up"];
-var h=0;return ls.map(function(l){var old=cur.filter(function(o){return ser(o)===l})[0];if(old&&typeof old!=="string"){h=old.h;return old}
-var m=l.match(/^(.*?) · (\d+(?:\.\d+)?)h · (.+)$/);if(m){h=+m[2];return{d:m[1],h:h,t:m[3]}}h+=5;return{d:"Custom",h:h,t:l}})}
 function chCollect(){var c=S.custom||(S.custom={hob:JSON.parse(JSON.stringify(HOB)),rw:JSON.parse(JSON.stringify(RW)),rn:RN.slice(),master:200}),g=function(i){var e=$(i);return e?e.value:null};
-c.fixed=true;c.hob.forEach(function(a,i){if(g("ch-n-"+i)===null)return;a.n=g("ch-n-"+i).trim()||a.n;a.d=g("ch-d-"+i).trim();a.e="&#"+g("ch-e-"+i)+";";a.c=g("ch-c-"+i);a.pace=g("ch-p-"+i).trim()||"Your pace";a.obj=chObj(a.obj,g("ch-o-"+i))});
+c.fixed=true;c.hob.forEach(function(a,i){if(g("ch-n-"+i)===null)return;a.n=g("ch-n-"+i).trim()||a.n;a.d=g("ch-d-"+i).trim();a.e="&#"+g("ch-e-"+i)+";";a.c=g("ch-c-"+i);a.pace=g("ch-p-"+i).trim()||"Your pace";var o=g("ch-o-"+i).split("\n").map(function(x){return x.trim()}).filter(Boolean);while(o.length<4)o.push(o.length?o[o.length-1]:"Keep showing up");a.obj=o.slice(0,4)});
 if(g("ch-m")!==null)c.master=Math.max(10,Math.min(2000,+g("ch-m")||200));c.rn=c.rn.map(function(n,i){var v=g("ch-r-"+i);return v&&v.trim()?v.trim():n});
 c.rw.forEach(function(r,i){if(g("ch-t-"+i)===null)return;r[0]=Math.max(1,Math.round(+g("ch-t-"+i))||r[0]);r[1]="&#"+g("ch-i-"+i)+";";r[2]=g("ch-w-"+i).trim()||r[2]});
 var seen={};c.rw.sort(function(a,b){return a[0]-b[0]}).forEach(function(q){while(seen[q[0]])q[0]++;seen[q[0]]=1});return c}
@@ -1161,7 +1154,7 @@ el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b
 document.addEventListener("keydown",kd);lock(true);document.body.appendChild(el);cover()}
 function sfx(t){if(S.muted||S.sfx===false)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var n=AC.currentTime,tn=function(f,d,v,ty,at){at=at||0;var o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,n+at);g.gain.setValueAtTime(v,n+at);g.gain.exponentialRampToValueAtTime(.001,n+at+d);o.connect(g);g.connect(AC.destination);o.start(n+at);o.stop(n+at+d+.02)};
 if(t==="thud"){tn(120,.18,.3,"triangle");tn(60,.25,.25)}else if(t==="chime"){tn(659.25,.7,.1);tn(880,.9,.09,"sine",.18)}else if(t==="page"){var b=AC.createBuffer(1,Math.floor(AC.sampleRate*.18),AC.sampleRate),d=b.getChannelData(0),i;for(i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)*.5;var q=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type="bandpass";f.frequency.value=2400;g.gain.value=.12;q.buffer=b;q.connect(f);f.connect(g);g.connect(AC.destination);q.start(n)}}catch(e){}}
-function ov(id,label,html,fn){if($(id))return null;var el=document.createElement("div");el.id=id;el.className="intro";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",label);el.innerHTML=X(html);var lk=function(on){["app","nav"].forEach(function(i){var n=$(i);if(n)n.inert=on})};function kd(e){if(e.key==="Escape")el.close()}el.close=function(){lk(false);el.remove();document.removeEventListener("keydown",kd)};el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)fn(b.dataset.i,el)});document.addEventListener("keydown",kd);lk(true);document.body.appendChild(el);var f=id==="pcard"?null:el.querySelector("button,textarea");if(f)f.focus();if(id==="pcard"){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollTop=0}return el}
+function ov(id,label,html,fn){if($(id))return null;var el=document.createElement("div");el.id=id;el.className="intro";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",label);el.innerHTML=X(html);var lk=function(on){["app","nav"].forEach(function(i){var n=$(i);if(n)n.inert=on})};function kd(e){if(e.key==="Escape")el.close()}el.close=function(){lk(false);el.remove();document.removeEventListener("keydown",kd)};el.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)fn(b.dataset.i,el)});document.addEventListener("keydown",kd);lk(true);document.body.appendChild(el);var f=el.querySelector("button,textarea");if(f)f.focus();return el}
 function stopBeat(j){
 var q=STOPS[j],cn=ctry(q.c),h=nameHash(q.n),t=h%6,w,sh,ciph,pair;
 if(t===0){
@@ -1180,7 +1173,7 @@ if(t===4)return{kind:"observe",title:"Field observe",html:"In "+q.n+", notice on
 return{kind:"landmark",title:"Landmark beat",html:MON[q.c]?("Stay with "+MON[q.c][0]+". "+MON[q.c][1]):("Name one structure or shoreline in "+cn+" for yourself.")};
 }
 function stopBeatHtml(j){var b=stopBeat(j),col=b.kind==="puzzle"?"var(--gem)":b.kind==="mystery"?"var(--amber)":b.kind==="event"?"var(--gold)":"var(--tier)";var note=beatOf(j)?'<small style="display:block;margin-top:4px;color:var(--mute)">Chapter text is on this postcard.</small>':'';return'<div class="vgoal" style="--c:'+col+'"><b>'+b.title+'</b>'+b.html+note+'</div>'}
-function postcard(q,after){if(!q)return;pcName=q.n;var j=STOPS.indexOf(q),st=story(j),as=assign(q),c=S.cards[q.n]||(S.cards[q.n]={d:"",note:""}),fa=S.fa[q.n];sfx("thud");if(!(S.arr||(S.arr={}))[q.n]){S.arr[q.n]=1;if(isKeyStop(STOPS.indexOf(q)))gainTok(1);fragFile(STOPS.indexOf(q))}ov("pcard","Postcard from "+q.n,'<div class="pc"><span class="pc-stamp">STAMPED</span>'+scene(q.c,legOf(j))+'<div class="pc-top">'+face(st.w)+'<div><b>'+esc(CH[st.w][0])+'</b><small>'+esc(CH[st.w][1])+'</small></div></div><small>'+flag(q.c)+' '+esc(q.n)+' '+esc(c.d||"")+', on the loop · '+(st.kind==="case"?"case beat, thread: "+THR[st.thr][0]:"atmosphere")+'</small><p class="pc-eb">Read</p><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p><details class="more pc-more"><summary>About this place</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Do this</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '+as.t+'</b>'+as.txt+(as.ans?'<details class="more"><summary>Reveal the answer</summary>'+as.ans+'</details>':'')+'<textarea class="inp" id="fa-note" rows="2" maxlength="160" aria-label="Assignment note" placeholder="Your note">'+esc(fa?fa.note:"")+'</textarea><button class="btn" data-i="fa"'+(fa?" disabled":"")+'>'+(fa?"Done":"Complete, +1 Clue")+'</button></div><p class="pc-eb">Clues</p>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<p class="pc-eb">Keep</p><img id="pc-img" class="pc-img" alt="Your photo"><details class="more pc-more"><summary>Make it yours (optional)</summary><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>',function(i,el){if(i.length===2&&i.charAt(0)==="q"){askPick(q,st,+i.charAt(1),el);return}if(i==="speak"){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(CH[st.w][0]+" says. "+st.text.replace(/<[^>]+>/g,"")))}catch(e){}return}if(i==="fa"){if(!S.fa[q.n]){var f2=$("fa-note");S.fa[q.n]={d:today(),note:f2?f2.value.trim():""};gainTok(1);sfx("thud");save();var fb=el.querySelector('[data-i="fa"]');if(fb){fb.disabled=true;fb.textContent="Done"}say("Assignment complete.")}return}var n=$("pc-note");if(n){c.note=n.value.trim();save()}try{speechSynthesis.cancel()}catch(e){}el.close();if(after)after()});idb("get",q.n,null,function(u){var im=$("pc-img");if(u&&im){im.src=u;im.style.display="block"}})}
+function postcard(q,after){if(!q)return;pcName=q.n;var j=STOPS.indexOf(q),st=story(j),as=assign(q),c=S.cards[q.n]||(S.cards[q.n]={d:"",note:""}),fa=S.fa[q.n];sfx("thud");if(!(S.arr||(S.arr={}))[q.n]){S.arr[q.n]=1;if(isKeyStop(STOPS.indexOf(q)))gainTok(1);fragFile(STOPS.indexOf(q))}ov("pcard","Postcard from "+q.n,'<div class="pc"><span class="pc-stamp">STAMPED</span>'+scene(q.c,legOf(j))+'<div class="pc-top">'+face(st.w)+'<div><b>'+esc(CH[st.w][0])+'</b><small>'+esc(CH[st.w][1])+'</small></div></div><small>'+flag(q.c)+' '+esc(q.n)+' '+esc(c.d||"")+', on the loop · '+(st.kind==="case"?"case beat, thread: "+THR[st.thr][0]:"atmosphere")+'</small><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '+as.t+'</b>'+as.txt+(as.ans?'<details class="more"><summary>Reveal the answer</summary>'+as.ans+'</details>':'')+'<textarea class="inp" id="fa-note" rows="2" maxlength="160" aria-label="Assignment note" placeholder="Your note">'+esc(fa?fa.note:"")+'</textarea><button class="btn" data-i="fa"'+(fa?" disabled":"")+'>'+(fa?"Done":"Complete, +1 Clue")+'</button></div>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<img id="pc-img" class="pc-img" alt="Your photo"><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label><div class="row"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>',function(i,el){if(i.length===2&&i.charAt(0)==="q"){askPick(q,st,+i.charAt(1),el);return}if(i==="speak"){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(CH[st.w][0]+" says. "+st.text.replace(/<[^>]+>/g,"")))}catch(e){}return}if(i==="fa"){if(!S.fa[q.n]){var f2=$("fa-note");S.fa[q.n]={d:today(),note:f2?f2.value.trim():""};gainTok(1);sfx("thud");save();var fb=el.querySelector('[data-i="fa"]');if(fb){fb.disabled=true;fb.textContent="Done"}say("Assignment complete.")}return}var n=$("pc-note");if(n){c.note=n.value.trim();save()}try{speechSynthesis.cancel()}catch(e){}el.close();if(after)after()});idb("get",q.n,null,function(u){var im=$("pc-img");if(u&&im){im.src=u;im.style.display="block"}})}
 function legDone(l,q){var g=LEGS[l],st=g[1],n=Math.min(st.length,10),d="",i,c="";for(i=0;i<n;i++){var x=24+i*(272/Math.max(1,n-1)),y=70+22*Math.sin(i*1.3);d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);c+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" class="lgd" style="animation-delay:'+(.15*i+.2).toFixed(2)+'s"/>'}sfx("chime");ov("legdone","Leg complete",'<div class="pg"><small>Leg '+(l+1)+' of '+LEGS.length+' complete</small><h3>'+esc(g[0].replace(/^Leg \d+: /,""))+'</h3><svg viewBox="0 0 320 120" class="lgmap" aria-hidden="true"><path d="'+d+'" class="lgp" pathLength="1"/>'+c+'</svg><p>'+st.length+' stops stamped on this leg.</p><button class="btn" data-i="go">Continue</button></div>',function(k,el){el.close();theory(l,q)})}
 function showLanding(){if(S.timer||!$("modal").hidden||$("intro")||$("landing")||$("pcard")||$("legdone")||$("layover"))return;var dn=Object.keys(S.done).length,mi=S.hlog.reduce(function(a,l){return a+(l.m||0)},0),nx=DL(S.tier).filter(function(d){return!S.done[d.id]})[0]||DL(S.tier)[0];sfx("chime");ov("landing","Safe landing",'<div class="pg"><small>Touchdown</small><h3>Safe landing</h3><p>'+nf(S.tkm)+' km today, '+dn+' tasks done, '+hm(mi)+' of hobbies.</p><div class="lstamp">LANDED</div><p>Tomorrow starts with: <b>'+(nx?nx.n:"a fresh page")+'</b>.</p><button class="btn" data-i="go">Good night</button></div>',function(k,el){S.landDay=today();save();el.close()})}
 function chk(){if(!S.cfg||S.intro===false)return;if(S.introDay!==today()&&!$("intro"))showIntro();else if(S.introDay===today()&&!S.tourDone&&!$("tour")&&!$("prologue")&&!$("intro"))showTour();else if(S.introDay===today()&&S.tourDone&&!S.prologueDone&&!$("prologue")&&!$("intro"))showPrologue();else if(S.introDay===today()&&S.landDay!==today()&&new Date().getHours()>=CUR())showLanding()}
@@ -1205,7 +1198,7 @@ function nf(x){return Math.round(x).toLocaleString("en-GB")}
 function addKm(n){var o=S.km,b=lvOf(o),m="";S.km=Math.max(0,o+n);S.tkm=Math.max(0,S.tkm+n);if(n>0){STOPS.forEach(function(q,j){if(j>0&&CUM[j]>o&&CUM[j]<=S.km){m="Arrived in "+q.n+"! "+flag(q.c);stampTxt=flag(q.c)+" "+q.n;pcQ=q;if(!S.cards[q.n])S.cards[q.n]={d:today(),note:""};legQ=LE.indexOf(j);lgS=LS.indexOf(j);celeb="Arrived in "+flag(q.c)+" "+q.n+"!"+(S.wishlist[j]?" (Wishlist Stop!)":"")}});var a=lvOf(S.km);if(a>b){m=(m?m+" ":"")+"Rank up! Travel Rank "+a+": "+lname(a)+".";celeb="Travel Rank "+a+": "+lname(a)+"!"}if(m)up=m}}
 function hob(id,m,hasNote){
 var q=qualityBonus(m,!!hasNote),effective=Math.round(m*q.mult);
-var o=S.xp[id]||0,b=rk(id),w=Math.max(0,o+effective);S.xp[id]=w;if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective;S.hstk=S.hstk||{};(S.hstk[id]=S.hstk[id]||[]).push(effective);if(S.hstk[id].length>30)S.hstk[id].shift()}
+var o=S.xp[id]||0,b=rk(id),w=Math.max(0,o+effective);S.xp[id]=w;if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective}
 var d=Math.floor(w/60)-Math.floor(o/60);
 if(m>0)updateStreak();
 var sb=0;
@@ -1220,7 +1213,7 @@ function nextLm(){var i=where(S.km);if(i>=STOPS.length-1)return null;return[flag
 function inConvoyWindow(){var n=new Date(),day=n.getDay(),hr=n.getHours()+n.getMinutes()/60;return(day===5&&hr>=13)||(day===6)||(day===0&&hr<16)}
 function banner(){var n=new Date(),h=n.getHours()+n.getMinutes()/60;
 var partner=partnerName(), pet=petName();
-if(S.convoy)return"Convoy weekend. Be fully present. "+(you()==="you"?"Your":Who()+"'s")+" hobbies are always open.";
+if(S.convoy)return"Convoy weekend. Be fully present. "+Who()+"'s hobbies are always open.";
 if(S.holiday)return"Holiday mode. Home Focus instead of Work Blocks. Rest counts.";
 if(wk())return"Weekend day off. Home Focus blocks only. Hobbies welcome.";
 if(h>=CUR())return"Touchdown. Bags down, tasks closed."+(partner?" The evening belongs to "+partner+".":" The evening is yours.");
@@ -1230,7 +1223,7 @@ if(h<18)return s+(hasPet()?pet+"'s walk is best towards the end of the day.":"An
 return s+(hasPet()?"A short walk with "+pet+" will still count.":"A short stretch will still count.");
 }
 if(!S.done.hearth&&h<12)return s+"Start small: feet on the floor, then water.";
-return s+"Pick one task and begin"+(you()==="you"?"":", "+you())+"."}
+return s+"Pick one task and begin, "+(you()==="you"?"":you())+"."}
 function timePills(){
 var n=new Date(),h=n.getHours()+n.getMinutes()/60,day=n.getDay(),conv=!!S.convoy||inConvoyWindow();
 if(S.holiday){
@@ -1269,13 +1262,19 @@ else h+='<p class="sub" style="margin-top:10px">Minimums done. Open hobbies or e
 return h;
 }
 if(S.quiet||S.focusMode)h+='<div class="quiet-banner"><span>Calm mode</span><button class="link" data-a="fiveoff" style="margin:0">Off</button></div>';
-try{h+=mapCard("t")}catch(e){}
+try{h+=legProgressBar()}catch(e){}
 try{h+=arrivalNote()}catch(e){}
-h+=energyBlock();
+h+=hero(pct);
+h+='<details class="more energy-panel" '+(S.tierSet?'':'open ')+'style="margin:0 0 12px"><summary style="font-size:13px;color:var(--mute)">Energy'+(S.tierSet?' · '+S.tier:' · pick a colour')+'</summary>'+timePills()
++'<div class="tiers" style="margin-top:10px">'+TIERS.map(function(t){return'<button class="tier" data-a="tier" data-id="'+t.id+'" style="--c:var('+t.c+');--w:'+t.w+'" aria-pressed="'+(S.tier===t.id)+'"><i class="bar"></i><b>'+t.n+'</b><small>'+t.s+'</small></button>'}).join("")+'</div>'
++'<button class="convoy" data-a="holiday" aria-pressed="'+!!S.holiday+'" style="margin-top:12px;width:100%"><span class="sw"></span><span><b>Holiday mode</b><small style="display:block;color:var(--mute);font-size:13px">Work Blocks become Home Focus. Weekends do this automatically.</small></span></button>'
++'<button class="convoy" data-a="convoy" aria-pressed="'+!!S.convoy+'" style="margin-top:8px;width:100%"><span class="sw"></span><span><b>Family weekend</b><small style="display:block;color:var(--mute);font-size:13px">Fri 1 PM – Sun 4 PM. Tasks pause while you are with family.</small></span></button>'
++'<p class="sub" style="margin:8px 0 0">'+(isDayOff()?(S.holiday?'Holiday mode on · Home Focus.':'Weekend · Home Focus blocks.'):'Weekday · Work Blocks.')+(S.convoy?' · Family weekend on.':'')+'</p>'
++'</details>';
 if(new Date().getDay()===1)h+=recap();
 var nx0=L.filter(function(d){return!S.done[d.id]})[0];
 if(!S.convoy&&nx0){
-h+=upNext(nx0);
+h+='<div class="next-block" style="--c:var(--tier)"><small>NEXT · about '+nx0.m+' min</small><b>'+nx0.n+'</b><p class="why">'+esc(nx0.d)+'</p><button class="start" data-a="duty" data-id="'+nx0.id+'" style="margin:0;width:100%"><span><small>One step</small><b>Mark complete</b></span><span class="go">+'+KB(nx0.m)+' km</span></button><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" data-a="cd" data-m="2">Just 2 min</button><button class="btn" style="flex:1" data-a="cd" data-m="10">Focus 10</button><button class="btn" style="flex:1" data-a="cd" data-m="25">Focus 25</button></div></div>';
 } else if(!S.convoy&&pct===100){
 h+='<div class="next-block" style="--c:var(--green)"><small>DONE FOR TODAY</small><b>'+(S.tier==="red"?"Minimums met. You can stop.":"All clear. You are off the clock.")+'</b><p class="why">Optional: a short hobby log still earns Marks and distance.</p><button class="btn" data-a="view" data-id="hobbies" style="width:100%;min-height:48px">Open hobbies</button></div>';
 }
@@ -1283,7 +1282,7 @@ if(S.tier==="red")h+='<div class="red-safe"><b>Red days are valid days.</b> Morn
 else if(S.tier==="amber")h+='<div class="red-safe" style="border-color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,var(--surf))"><b>Amber is protected capacity.</b> One short check only. Protect the rest of your energy.</div>';
 if(S.km>0&&Date.now()-(S.lastBackup||0)>6048e5)h+='<div class="celeb" style="border-color:var(--tier)"><div><b>Back up your passport</b><small>Takes a minute and protects your progress.</small></div><button class="btn" data-a="backup">Back up</button></div>';
 if(!S.focusMode)h+=''+todayStory();
-if(!S.convoy){h+='<div class="tth"><div><h2>Today’s tasks</h2><p class="sub" data-testid="tasks-done-count">'+(pct===100?(S.tier==="red"?"Minimums done. Everything else is waived.":"All done. You are off the clock."):core+" of "+L.length+" done")+'</p></div><div class="ring tring" style="--p:'+pct+'" aria-label="'+pct+'% of today done"><b>'+pct+'%</b></div></div><div class="list">'+L.map(function(d){var on=S.done[d.id];return'<button class="card'+(on?' done':'')+'" data-a="duty" data-id="'+d.id+'" aria-pressed="'+(!!on)+'"><span class="em">'+(on?"&#10003;":d.e)+'</span><span><b>'+d.n+'</b><small>'+d.d+' About '+d.m+' min.</small></span><span class="pay">+'+KB(d.m)+'<small>km</small></span></button>'}).join("")+'</div>'
+if(!S.convoy){h+='<h2>Today’s tasks</h2><div class="meter"><i style="width:'+pct+'%"></i></div><p class="sub">'+(pct===100?(S.tier==="red"?"Minimums done. Everything else is waived.":"All done. You are off the clock."):core+" of "+L.length+" tasks done. Each one carries you further round the globe.")+'</p><div class="list">'+L.map(function(d){var on=S.done[d.id];return'<button class="card'+(on?' done':'')+'" data-a="duty" data-id="'+d.id+'" aria-pressed="'+(!!on)+'"><span class="em">'+(on?"&#10003;":d.e)+'</span><span><b>'+d.n+'</b><small>'+d.d+' About '+d.m+' min.</small></span><span class="pay">+'+KB(d.m)+'<small>km</small></span></button>'}).join("")+'</div>'
 +'<button class="btn" style="width:100%;margin:10px 0 4px;min-height:48px" data-a="tweaks">Customise all tasks</button><p class="sub" style="margin:0 0 12px">Rename, rewrite or retune minutes so the list fits '+Who()+'. Pet walk sits above House Reset.</p>';
 if(S.tier==="green"){var ok=S.done.led1&&S.done.led2,full=L.every(function(d){return S.done[d.id]});h+='<h2>Bonus task</h2><p class="sub">'+(full?"You are off the clock, so this is purely optional.":"Unlocks once both "+(S.off?"Home Focus blocks":"Work Blocks")+" are done.")+'</p><div class="list"><button class="card" data-a="bonus"'+(ok&&S.bonus<2?"":" disabled")+'><span class="em">+</span><span><b>Bonus '+(S.off?"Home Focus":"Work Block")+'</b><small>Extra 45-minute block. Take a break first. '+S.bonus+' of 2 today.</small></span><span class="pay">+'+K(45)+'<small>km</small></span></button>'+(S.bonus?'<button class="link" data-a="unbonus">Undo last bonus block</button>':'')+'</div>'}}
 h+='<h2>Stuck choosing?</h2><p class="sub">Roll for a quick hobby prompt.</p><div class="list">'
@@ -1291,11 +1290,11 @@ h+='<h2>Stuck choosing?</h2><p class="sub">Roll for a quick hobby prompt.</p><di
 +'</div>';return h}
 function vJourney(){var i=where(S.km),a=STOPS[i],b=STOPS[i+1],fr=b&&a.d?Math.min(1,(S.km-CUM[i])/a.d):1,x=22+fr*276,cl=0,h,wCount=Object.keys(S.wishlist).length;
 LS.forEach(function(s,l){if(i>=s&&i<=LE[l])cl=l});
-h=journeyTop(i)+'<p class="sub" style="margin-top:18px">The Eastbound Loop. Tap the map, the globe or any stop to inspect it, add travel notes, or star your wishlist.</p><div class="panel"><div class="globe-wrap">'+globeSvg(S.km/LAP*100)+'<div><div class="big">'+nf(S.km)+' km</div><p class="sub" style="margin:4px 0 0">'+(S.km/LAP*100).toFixed(1)+'% of '+nf(LAP)+' km<br>Leg '+(cl+1)+' of '+LEGS.length+' · Rank '+lvOf(S.km)+'<br>&#9733; '+wCount+' on wishlist</p></div></div><div class="trk"><div class="tf"><span class="fl">'+flag(a.c)+'</span><b>'+a.n+'</b></div>'+(b?'<div class="tf r"><b>'+b.n+'</b><span class="fl">'+flag(b.c)+'</span></div>':'')+'</div>';
+h=''+scene(a.c,legOf(i))+'<h2>The Eastbound Loop</h2><p class="sub">Tap the globe or any stop to inspect it, add travel notes, or star your wishlist.</p><div class="panel"><div class="globe-wrap">'+globeSvg(S.km/LAP*100)+'<div><div class="big">'+nf(S.km)+' km</div><p class="sub" style="margin:4px 0 0">'+(S.km/LAP*100).toFixed(1)+'% of '+nf(LAP)+' km<br>Leg '+(cl+1)+' of '+LEGS.length+' · Rank '+lvOf(S.km)+'<br>&#9733; '+wCount+' on wishlist</p></div></div><div class="trk"><div class="tf"><span class="fl">'+flag(a.c)+'</span><b>'+a.n+'</b></div>'+(b?'<div class="tf r"><b>'+b.n+'</b><span class="fl">'+flag(b.c)+'</span></div>':'')+'</div>';
 h+='<svg viewBox="0 0 320 52" class="rail" role="img" aria-label="Progress to the next stop"><line x1="22" y1="40" x2="298" y2="40" style="stroke:var(--line)" stroke-width="5" stroke-linecap="round"/><line x1="22" y1="40" x2="'+x+'" y2="40" style="stroke:var(--tier)" stroke-width="5" stroke-linecap="round"/><g transform="translate('+x+' 22) scale(.9)" style="color:var(--tier)"><circle cx="0" cy="-1" r="16" style="fill:var(--surf);stroke:var(--tier)" stroke-width="2.5"/><circle cx="1" cy="-10" r="3.2" fill="currentColor"/><path d="M1 -6 L-1 2 M-1 2 L-6 8 M-1 2 L4 6 L3 12 M1 -5 L-5 -1 L-8 -4 M1 -5 L6 -3 L9 1" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>';
 h+=(b?'<p style="margin:0"><b>'+nf(CUM[i+1]-S.km)+' km</b> to '+b.n+' ('+nf(a.d)+' km stretch)</p>':'<p style="margin:0"><b>Journey complete.</b> You are home.</p>')+(b?etaLine(i):"")+'<div style="margin-top:10px"><button class="btn" data-a="jumpcur">Jump to Current Stop ('+a.n+')</button></div></div>';
 h+=routeStrip(i);LEGS.forEach(function(g,l){var d=0,j;for(j=LS[l];j<=LE[l];j++)d+=STOPS[j].d;var dn=Math.max(0,Math.min(d,S.km-CUM[LS[l]]));
-var stc=0;for(j=LS[l];j<=LE[l];j++)if(CUM[j]<=S.km)stc++;h+='<details class="legd" id="leg-'+l+'"'+((openLegs.hasOwnProperty("leg-"+l)?openLegs["leg-"+l]:l===cl)?' open':'')+'><summary data-testid="journey-leg-'+(l+1)+'"><span class="lgn">'+(l+1)+'</span><span class="lgx"><b>'+esc(g[0].replace(/^Leg \d+:\s*/,""))+'</b><span class="mini"><i style="width:'+(d?dn/d*100:0)+'%"></i></span><small>'+nf(dn)+' of '+nf(d)+' km · '+(LE[l]-LS[l]+1)+' stops</small></span><span class="lgc">'+stc+'/'+(LE[l]-LS[l]+1)+'</span></summary>';
+h+='<details id="leg-'+l+'"'+((openLegs.hasOwnProperty("leg-"+l)?openLegs["leg-"+l]:l===cl)?' open':'')+'><summary>'+g[0]+'<small style="display:block;color:var(--mute);font-weight:600">'+nf(dn)+' of '+nf(d)+' km · '+(LE[l]-LS[l]+1)+' stops</small></summary><div class="mini" style="--c:var(--tier);margin-bottom:6px"><i style="width:'+(d?dn/d*100:0)+'%"></i></div>';
 for(j=LS[l];j<=LE[l];j++){var s=STOPS[j],nx=STOPS[j+1],ws=!!S.wishlist[j],nt=S.stopNotes[j];h+='<div id="stop-'+j+'" class="lm'+(j<i?' on':'')+(j===i?' cur':'')+'"><span class="lm-main" role="button" tabindex="0" data-a="stopinfo" data-id="'+j+'"><b>'+(j<i?'&#10003; ':'')+flag(s.c)+' '+s.n+(nt?' &#128221;':'')+'</b>'+(s.p?' <small style="display:inline">pit stop</small>':'')+(nx?'<small>to '+nx.n+'</small>':'<small>Finish</small>')+'</span><span class="lm-r"><span class="lm-d">'+(nx?nf(s.d)+' km':'Home')+'</span><button class="wish-btn" data-a="wish" data-id="'+j+'" aria-pressed="'+ws+'" title="Toggle wishlist">'+(ws?'&#9733;':'&#9734;')+'</button></span></div>'}
 h+='</details>'});
 return h}
@@ -1366,7 +1365,7 @@ return tag+" · "+esc(t.t)+link;
 }
 function activeDays(){var n=0,i;for(i=0;i<7;i++){var d=parseKey(S.day);d.setDate(d.getDate()-i);var k=fmtKey(d),h=S.hist[k];if(i===0?S.hlog.length:(h&&h.hmin>0))n++}return n}
 function updateStreak(){var d=today(),gap=S.lastHobbyDay?Math.round((parseKey(d)-parseKey(S.lastHobbyDay))/864e5):99;if(S.lastHobbyDay===d)return;if(gap===1){S.streak=(S.streak||0)+1;S.graceUsed=false}else if(gap===2&&!S.graceUsed){S.streak=(S.streak||0)+1;S.graceUsed=true}else{S.streak=1;S.graceUsed=false}S.lastHobbyDay=d;if(S.streak>(S.streakBest||0))S.streakBest=S.streak}
-function qualityBonus(m,hasNote){var mult=1;if(m>=45){S.deepSessions=(S.deepSessions||0)+1}return{mult:mult}}
+function qualityBonus(m,hasNote){var mult=1;if(m>=45){mult=1.25;S.deepSessions=(S.deepSessions||0)+1}return{mult:mult}}
 function currentSeason(){var m=new Date().getMonth();if(m<3)return{id:"foundations",n:"Foundations",desc:"Build the basics"};if(m<6)return{id:"expression",n:"Expression",desc:"Make things that feel like you"};if(m<9)return{id:"craft",n:"Craft",desc:"Refine technique"};return{id:"mastery",n:"Mastery",desc:"Polish and own your work"}}
 var BRANCHES={music:{live:"Live Performance",studio:"Studio Craft",design:"Sound Design"},origami:{wildlife:"Wildlife Sculptor",geometric:"Geometric / Modular",teacher:"Designer / Teacher"},play:{story:"Story Completist",challenge:"Challenge Runner",ritual:"Shared Ritual"},sail:{solo:"Solo Helm",racing:"Racing Mindset",instruct:"Instructor Path"},boulder:{strength:"Strength & Overhangs",technique:"Technique & Slabs",project:"Project Hunter"},build:{furniture:"Furniture Craftsman",atmosphere:"Atmosphere Designer",systems:"Systems Integrator"}};
 var LD=["-168,66 -160,71 -140,70 -125,70 -95,72 -80,68 -62,60 -55,52 -66,45 -70,42 -76,35 -81,31 -80,25 -90,29 -97,26 -105,22 -110,24 -117,32 -124,40 -124,48 -135,58 -150,60 -165,60", "-80,10 -72,12 -62,10 -52,5 -44,-3 -35,-7 -39,-15 -48,-26 -58,-35 -65,-42 -68,-52 -72,-52 -74,-42 -72,-30 -70,-18 -76,-14 -81,-5 -78,2", "-55,60 -45,60 -20,70 -20,82 -45,83 -65,80 -70,76 -58,68", "-9,37 -9,43 -1,46 -5,48 2,51 8,54 8,57 5,59 5,62 14,67 23,70 30,70 40,67 44,68 60,69 70,73 80,73 100,77 115,74 140,72 160,70 180,68 178,64 165,60 156,57 160,52 142,53 140,48 133,43 129,36 126,38 122,40 122,31 118,24 110,21 108,16 106,10 100,13 101,3 98,8 98,16 92,21 88,22 80,15 77,8 73,17 70,22 66,25 57,26 56,24 52,17 44,12 38,20 35,28 34,31 36,36 27,37 26,40 23,37 20,40 14,45 12,44 16,40 10,44 3,43 0,39 -5,36", "-17,21 -13,28 -6,35 10,37 11,33 20,32 32,31 35,28 38,18 43,12 51,12 40,-3 40,-15 35,-25 32,-29 20,-35 16,-28 12,-17 13,-5 9,3 -8,4 -13,9 -17,14", "114,-22 122,-18 130,-12 137,-12 142,-11 146,-19 153,-27 150,-37 141,-38 135,-34 129,-32 115,-34", "-5,50 1,51 2,53 -3,58 -6,56 -3,54 -5,52", "130,31 135,34 141,38 142,45 140,41 135,36", "44,-25 49,-15 48,-13 44,-17", "-24,64 -14,64 -14,66 -22,66", "95,5 98,3 106,-6 104,-6 96,2", "109,2 117,7 119,1 116,-4 110,-3", "172,-35 178,-38 175,-41 172,-41", "-180,-72 -150,-76 -120,-73 -90,-72 -60,-68 -30,-70 0,-70 30,-68 60,-67 90,-66 120,-66 150,-70 180,-72 180,-90 -180,-90"].map(function(p){return p.split(" ").map(function(q){return q.split(",").map(Number)})}),CL=[[-100,40],[-30,50],[20,20],[80,55],[130,10],[-60,-20],[30,-30],[160,-35],[-150,10],[100,-10]],CO=[[0,8],[8,4],[10,-3],[4,-8],[-6,-7],[-10,0],[-6,6]];
@@ -1864,7 +1863,7 @@ lastFocus=trigger||document.activeElement;
 $("mb").innerHTML=html;$("modal").hidden=false;document.body.style.overflow="hidden";
 var f=$("mb").querySelector("input,textarea,button");if(f)f.focus();
 }
-function closeModal(){$("modal").classList.remove("welcome");clearInterval(window._cd);if(window._wl){try{window._wl.release()}catch(e){}window._wl=null}
+function closeModal(){clearInterval(window._cd);if(window._wl){try{window._wl.release()}catch(e){}window._wl=null}
 $("modal").hidden=true;document.body.style.overflow="";
 if(lastFocus&&lastFocus.focus){lastFocus.focus();lastFocus=null}
 }
@@ -1886,101 +1885,36 @@ return String(h)
 .replace(/\b8 PM\b/g,fmtH(CUR()));
 }
 function iconify(){document.querySelectorAll(".em").forEach(function(el){var p=IM[el.textContent.trim().codePointAt(0)];if(p)el.innerHTML='<svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'})}
-function applyTheme(){var d=document.documentElement,th=(S.theme==="auto"?"":S.theme)||"dark";if(th==="system")d.removeAttribute("data-theme");else d.setAttribute("data-theme",th);var hr=new Date().getHours(),sk=hr<5?["#0e2038","#1b3a63"]:hr<8?["#f6b98c","#8fb8de"]:hr<17?["#8fc7ee","#d9eefc"]:hr<20?["#e9966b","#4b4f9e"]:["#0e2038","#1b3a63"];d.style.setProperty("--sky1",sk[0]);d.style.setProperty("--sky2",sk[1]);var mot=S.motion||"full";if(S.quiet)mot="calm";if(!S.motion&&window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)mot="calm";d.setAttribute("data-motion",mot);d.setAttribute("data-quiet",(S.quiet||S.fiveMin)?"on":"off");d.setAttribute("data-focus",(S.focusMode||S.fiveMin)?"on":"off");d.setAttribute("data-five",S.fiveMin?"on":"off");var fb=document.getElementById("fivebtn");if(fb)fb.textContent=S.fiveMin?"5 min ●":"5 min"}
-function themeSeg(){return'<p class="sub" style="margin-top:8px">Appearance</p><div class="seg">'+[["dark","Night flight"],["light","Airmail"],["paper","Paper"],["dusk","Dusk"],["system","Match device"]].map(function(t){return'<button data-a="theme" data-id="'+t[0]+'" data-testid="theme-'+t[0]+'" aria-pressed="'+(((S.theme==="auto"?"":S.theme)||"dark")===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><p class="sub" style="margin-top:12px">Low-capacity days</p><p class="sub" style="margin:0">Use the <b>5 min</b> pill next to “How’s your energy?” on Today for Amber energy and a single next step.</p>'}
+function applyTheme(){var d=document.documentElement;if(S.theme==="dark")d.setAttribute("data-theme","dark");else d.removeAttribute("data-theme");var hr=new Date().getHours(),sk=hr<5?["#0e2038","#1b3a63"]:hr<8?["#f6b98c","#8fb8de"]:hr<17?["#8fc7ee","#d9eefc"]:hr<20?["#e9966b","#4b4f9e"]:["#0e2038","#1b3a63"];d.style.setProperty("--sky1",sk[0]);d.style.setProperty("--sky2",sk[1]);var mot=S.motion||"full";if(S.quiet)mot="calm";if(!S.motion&&window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)mot="calm";d.setAttribute("data-motion",mot);d.setAttribute("data-quiet",(S.quiet||S.fiveMin)?"on":"off");d.setAttribute("data-focus",(S.focusMode||S.fiveMin)?"on":"off");d.setAttribute("data-five",S.fiveMin?"on":"off");var fb=document.getElementById("fivebtn");if(fb)fb.textContent=S.fiveMin?"5m●":"5m"}
+function themeSeg(){return'<p class="sub" style="margin-top:8px">Appearance</p><div class="seg">'+[["auto","Airmail"],["dark","Night flight"]].map(function(t){return'<button data-a="theme" data-id="'+t[0]+'" aria-pressed="'+((S.theme||"auto")===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><p class="sub" style="margin-top:12px">Low-capacity days</p><p class="sub" style="margin:0">Use the <b>5m</b> button in the header for Amber energy and a single next step.</p>'}
 function stamp(t){sfx("thud");var e=document.createElement("div");e.className="stampfx";e.setAttribute("aria-hidden","true");e.innerHTML="<span>"+esc(t)+"</span>";document.body.appendChild(e);setTimeout(function(){e.remove()},1900)}
 function recap(){var n=new Date();if(n.getDay()!==1)return"";var m=mondayOf(n),p=new Date(m.getFullYear(),m.getMonth(),m.getDate()-7),km=0,t=0,mi=0;Object.keys(S.hist).forEach(function(k){var d=parseKey(k);if(d>=p&&d<m){var i=S.hist[k];km+=i.km||0;t+=i.done||0;mi+=i.hmin||0}});if(!km&&!t&&!mi)return"";return'<div class="bp"><div class="bp-main"><small>FLIGHT LOG, LAST WEEK</small><b>'+nf(km)+' km</b><span>'+t+' tasks done, '+hm(mi)+' of hobbies</span></div><div class="bp-stub" aria-hidden="true"></div></div>'}
-function setup(){var c=S.cfg||{};$("modal").classList.add("welcome");
-openModal('<small class="eyb brand">Globetrotter Passport</small><h3 class="wl-t">Every task is a step around the world.</h3>'
-+'<p class="wl-p">Finish tasks and hobby time to travel a '+nf(LAP)+' km loop through '+STOPS.length+' stops, collecting a stamp at each. Pick your energy each day. There are no penalties.</p>'
-+[["name","Your name",c.name,"Optional"],["pet","Pet’s name",c.pet,"Optional"]].map(function(f){return'<label class="fl2">'+f[1]+'<input class="inp" id="cf-'+f[0]+'" data-testid="welcome-'+f[0]+'-input" value="'+esc(f[2]||"")+'" autocomplete="off" placeholder="'+f[3]+'"></label>'}).join("")
-+'<details class="more wl-more"><summary data-testid="welcome-more-options">More options</summary>'
-+[["partner","Partner (optional)",c.partner],["child","Child or family member (optional)",c.child]].map(function(f){return'<label class="fl2">'+f[1]+'<input class="inp" id="cf-'+f[0]+'" value="'+esc(f[2]||"")+'" autocomplete="off" placeholder="Optional"></label>'}).join("")
+function setup(){var c=S.cfg||{};
+openModal('<h3>Make this passport yours</h3>'
++'<p>These names appear in the story, duties, letters and companion notes. Everything stays on this device.</p>'
++[["name","Your first name (used throughout)",c.name],
+["partner","Partner (optional)",c.partner],
+["pet","Pet name (optional – enables the evening walk)",c.pet],
+["child","Child or family member (optional)",c.child]
+].map(function(f){return'<label class="fl2">'+f[1]+'<input class="inp" id="cf-'+f[0]+'" value="'+esc(f[2]||"")+'" autocomplete="off" placeholder="'+(f[0]==="name"?"e.g. Alex":"")+'"></label>'}).join("")
 +'<label class="fl2">Evening touchdown (when the day usually winds down)<select class="inp" id="cf-cur">'
 +[17,18,19,20,21,22].map(function(h){return'<option value="'+h+'"'+(CUR()===h?" selected":"")+'>'+fmtH(h)+'</option>'}).join("")
 +'</select></label>'
 +packSel()
 +'<label class="fl2">Route<select class="inp" id="cf-route"><option value="world">World loop (7 legs)</option><option value="europe"'+(c.route==="europe"?" selected":"")+'>Europe only (1 leg)</option></select></label>'
-+'<p class="sub">Names appear in the story, tasks and letters. A pet name enables the evening walk. Everything stays on this device.</p></details>'
-+'<button class="btn cta" data-a="savecfg" data-testid="welcome-stamp-button">Stamp my passport</button><button class="link" data-a="skipcfg" data-testid="welcome-skip-button">Skip for now</button>'
-+'<p class="wl-f">Have a backup from the old app? Import it in Settings.</p>',document.activeElement)}
-var IC={settings:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',casebook:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',charter:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M9 17h6"/>',today:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',journey:'<circle cx="12" cy="8.5" r="3.5"/><path d="M12 21s-6-5.2-6-9.5"/><path d="M12 21s6-5.2 6-9.5"/><path d="M5 21h14"/>',hobbies:'<path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6z"/><path d="M18 3v4M16 5h4"/><circle cx="18" cy="18" r="1.6"/>',skills:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',reports:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
-var MOREV=["settings","skills","reports","insights","customise"],WMID=0;
-function wmXY(la,lo){var rx=168,ry=84,k=Math.sqrt(Math.max(0,1-Math.pow(la/90,2)));return[170+lo/180*rx*k,86-la/90*ry]}
-function worldMap(i,zm){var id=++WMID,o="",land="",grid="",route="",done="",pre=null,j,p,q,c=locOf(S.km),cp=wmXY(c[0],c[1]);
-LD.forEach(function(pl){land+="M"+pl.map(function(q){var r=wmXY(q[1],q[0]);return r[0].toFixed(1)+" "+r[1].toFixed(1)}).join("L")+"Z"});
-for(var lo=-150;lo<=150;lo+=30){var g="";for(var la=-84;la<=84;la+=12){p=wmXY(la,lo);g+=(g?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}grid+=g}
-for(var la2=-60;la2<=60;la2+=30){p=wmXY(la2,-180);q=wmXY(la2,180);grid+="M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+"L"+q[0].toFixed(1)+" "+q[1].toFixed(1)}
-var seg=function(a,b){if(!a||!b)return"";if(Math.abs(a[1]-b[1])>180)return"";var A=wmXY(a[0],a[1]),B=wmXY(b[0],b[1]);return"M"+A[0].toFixed(1)+" "+A[1].toFixed(1)+"L"+B[0].toFixed(1)+" "+B[1].toFixed(1)};
-for(j=0;j<STOPS.length;j++){var a=XY[STOPS[j].n],b=XY[(STOPS[j+1]||STOPS[0]).n];route+=seg(a,b);if(j<i)done+=seg(a,b);}
-done+=seg(XY[STOPS[i].n],c);
-var dots="";for(j=0;j<=i;j++){var s=XY[STOPS[j].n];if(!s)continue;p=wmXY(s[0],s[1]);dots+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(j<=i?1.3:.8)+'" class="wm-st'+(j<=i?" on":"")+'"/>'}
-var vb="0 0 340 172",k=1,lbl="",leg=legOf(i);
-var za=Math.max(LS[leg],i-3),zb=Math.min(LE[leg],i+6);
-if(zm){var xs=[],ys=[];for(j=za;j<=zb;j++){var z=XY[STOPS[j].n];if(!z)continue;p=wmXY(z[0],z[1]);xs.push(p[0]);ys.push(p[1])}
-if(xs.length){var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),cx=(x0+x1)/2,cy=(y0+y1)/2,w=Math.max(46,(x1-x0)*1.3+16),h=Math.max(24,(y1-y0)*1.3+16);
-if(w/h<340/172)w=h*340/172;else h=w*172/340;if(w>=330){zm=false}else{k=340/w;vb=(cx-w/2).toFixed(1)+" "+(cy-h/2).toFixed(1)+" "+w.toFixed(1)+" "+h.toFixed(1);
-var fs=8.5/k,box=[],ord=[];for(j=za;j<=zb;j++)ord.push(j);ord.sort(function(m,n){return Math.abs(m-i-.4)-Math.abs(n-i-.4)});
-ord.forEach(function(j){var z2=XY[STOPS[j].n];if(!z2)return;var pt=wmXY(z2[0],z2[1]);lbl+='<circle cx="'+pt[0].toFixed(2)+'" cy="'+pt[1].toFixed(2)+'" r="'+(2.2/k).toFixed(2)+'" class="wm-st'+(j<=i?" on":"")+'"/>';
-var tw=STOPS[j].n.length*fs*.56,cand=[[pt[0]+3.2/k,pt[1]+fs*.35],[pt[0]-3.2/k-tw,pt[1]+fs*.35],[pt[0]-tw/2,pt[1]-3/k],[pt[0]-tw/2,pt[1]+fs+2.4/k]],ok=null;
-cand.some(function(c){var r=[c[0],c[1]-fs,c[0]+tw,c[1]+fs*.2];if(box.every(function(q){return r[2]<q[0]||r[0]>q[2]||r[3]<q[1]||r[1]>q[3]})){ok=c;box.push(r);return true}});
-if(ok)lbl+='<text x="'+ok[0].toFixed(2)+'" y="'+ok[1].toFixed(2)+'" font-size="'+fs.toFixed(2)+'" class="wm-lb'+(j===i?" cur":j<i?" on":"")+'">'+esc(STOPS[j].n)+'</text>'})}}else zm=false}
-return'<svg viewBox="'+vb+'" class="wmap'+(zm?" zm":"")+'" role="img" aria-label="'+(zm?"Map of this leg with every stop labelled":"World map showing your position")+'" data-testid="world-map-svg"><defs><clipPath id="wmc'+id+'"><ellipse cx="170" cy="86" rx="168" ry="84"/></clipPath><radialGradient id="wmo'+id+'" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="var(--map-o1)"/><stop offset="1" stop-color="var(--map-o2)"/></radialGradient></defs><ellipse cx="170" cy="86" rx="168" ry="84" fill="url(#wmo'+id+')" class="wm-oc"/><g clip-path="url(#wmc'+id+')"><path d="'+grid+'" class="wm-g"/><path d="'+land+'" class="wm-l"/><path d="'+route+'" class="wm-r"/><path d="'+done+'" class="wm-d"/>'+(zm?'':dots)+'</g>'+lbl+'<circle cx="'+cp[0].toFixed(2)+'" cy="'+cp[1].toFixed(2)+'" r="'+(3/k).toFixed(2)+'" class="wm-p1"/><circle cx="'+cp[0].toFixed(2)+'" cy="'+cp[1].toFixed(2)+'" r="'+(2.4/k).toFixed(2)+'" class="wm-p2"/></svg>'}
-function legLabel(i){var leg=legOf(i),nm=String((LEGS[leg]&&LEGS[leg][0])||"").replace(/^Leg \d+:\s*/,"");return"Leg "+(leg+1)+" of "+LEGS.length+(nm?" · "+nm:"")}
-function legPct(i){try{var leg=legOf(i),from=CUM[LS[leg]]||0,to=(LE[leg]+1<CUM.length?CUM[LE[leg]+1]:LAP)||LAP;return Math.max(0,Math.min(100,(S.km-from)/Math.max(1,to-from)*100))}catch(e){return 0}}
-var MSTAMP=null;
-function arrStamp(i){var now=Date.now();if(!MSTAMP)MSTAMP={i:i,t:0};else if(i>MSTAMP.i)MSTAMP={i:i,t:0,p:1};else if(i<MSTAMP.i)MSTAMP={i:i,t:0};
-if(MSTAMP.p){if(!MSTAMP.w)MSTAMP.w=setTimeout(function go(){var ov=function(){return document.querySelector(".intro[role=dialog]")};function fire(){MSTAMP.p=0;MSTAMP.w=0;MSTAMP.t=Date.now();render();sfx("thud")}
-if(!ov())return fire();var o=new MutationObserver(function(){if(!ov()){o.disconnect();fire()}});o.observe(document.body,{childList:true})},700);return''}
-var el=now-MSTAMP.t;if(el>4200)return'';var q=STOPS[i];
-return'<div class="mstamp" style="--d:-'+el+'ms" aria-live="polite" data-testid="map-arrival-stamp"><i class="mstamp-ink" aria-hidden="true"></i><span class="mstamp-in"><small>Arrived</small><b data-testid="map-arrival-stamp-name">'+flag(q.c)+' '+esc(q.n)+'</b><small>'+new Date().toLocaleDateString(undefined,{day:"numeric",month:"short"}).toUpperCase()+'</small></span></div>'}
-function mapCard(mode){var i=where(S.km),a=STOPS[i],b=STOPS[i+1],head=mode==="t"?'<button class="mc-head" data-a="view" data-id="journey" data-testid="map-card-open-journey"><span><small class="eyb">'+esc(legLabel(i))+'</small><b class="mc-t" data-testid="map-card-location">Near '+flag(a.c)+' '+esc(a.n)+'</b></span><svg class="ni mc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="mc-bar" aria-hidden="true"><i style="width:'+legPct(i).toFixed(1)+'%"></i></div>':'';
-var stats=mode==="t"?'<div class="mc-stats"><div><small>Today</small><b data-testid="map-card-today-km">'+nf(S.tkm)+' km</b></div><div><small>Next stop</small><b data-testid="map-card-next-stop">'+(b?flag(b.c)+' '+esc(b.n):'Home')+'</b></div><div><small>To go</small><b data-testid="map-card-to-go">'+(b?nf(CUM[i+1]-S.km)+' km':'0 km')+'</b></div></div>':'';
-return'<div class="mcard'+(mode==="t"?"":" mcard-j")+'" data-testid="world-map-card">'+head+'<div class="mc-wrap"><div class="mc-map" data-a="stopinfo" data-id="'+i+'" role="button" tabindex="0" aria-label="Current stop details" data-testid="world-map">'+worldMap(i,!!S.mapZoom)+(mode==="t"?arrStamp(i):'')+'</div><button class="mzoom" data-a="mapzoom" aria-pressed="'+!!S.mapZoom+'" data-testid="map-zoom-toggle"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+(S.mapZoom?'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>':'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>')+'</svg>'+(S.mapZoom?'World':'This leg')+'</button></div>'+stats+'</div>'}
-function journeyTop(i){var b=STOPS[i+1],lap=Math.floor(S.km/LAP)+1,pc=Math.floor((S.km%LAP)/LAP*100),st=0;STOPS.forEach(function(q,j){if(CUM[j]<=S.km)st++});
-return'<small class="eyb" data-testid="journey-lap-label">Lap '+lap+' · '+pc+'% round the world</small><h1 class="ptitle">The journey</h1>'+mapCard("j")
-+'<div class="jstats"><div><small>Travelled</small><b data-testid="journey-travelled">'+nf(S.km)+'</b><span>km</span></div><div><small>Stops</small><b data-testid="journey-stops">'+st+'</b><span>of '+STOPS.length+'</span></div><div><small>Next</small><b data-testid="journey-next-km">'+(b?nf(CUM[i+1]-S.km):0)+'</b><span>'+(b?'km to '+esc(b.n):'You are home')+'</span></div></div>'}
-var RIC={palm:'<path d="M12 21V11"/><path d="M12 11c-1-3-4-4-7-3 2-3 6-3 7 0 1-3 5-3 7 0-3-1-6 0-7 3z"/><path d="M12 11c-3 0-5 2-5 4M12 11c3 0 5 2 5 4"/>',fam:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4-.3 4.1 1.5 4.6 4.3"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',clock:'<circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4M12 3v3"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
-function ric(k){return'<svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+RIC[k]+'</svg>'}
-function energyBlock(){var off=wk()&&!S.holiday;
-return'<div class="eh"><h2>How\'s your energy?</h2><div class="eh-p"><button class="opill" data-a="holiday" aria-pressed="'+!!S.holiday+'" title="Holiday mode: Work Blocks become Home Focus. Weekends do this automatically." data-testid="energy-holiday-pill">'+ric("palm")+(off?'Weekend':'Holiday')+'</button><button class="opill" data-a="convoy" aria-pressed="'+!!S.convoy+'" title="Family weekend: Fri 1 PM – Sun 4 PM. Tasks pause while you are with family." data-testid="energy-family-pill">'+ric("fam")+'Family</button><button class="opill" id="fivebtn" data-a="fivetog" aria-pressed="'+!!S.fiveMin+'" title="Five-minute mode: Amber energy and a single next step" data-testid="energy-five-min-pill">5 min</button></div></div>'
-+'<div class="tiers">'+TIERS.map(function(t){return'<button class="tier" data-a="tier" data-id="'+t.id+'" data-testid="energy-tile-'+t.id+'" style="--c:var('+t.c+');--w:'+t.w+'" aria-pressed="'+(S.tier===t.id)+'"><i class="bar"></i><b>'+t.n+'</b><small>'+t.s+'</small></button>'}).join("")+'</div>'
-+timePills()+'<p class="sub eh-s">'+(isDayOff()?(S.holiday?'Holiday mode on · Home Focus blocks.':'Weekend · Home Focus blocks.'):'Weekday · Work Blocks.')+(S.convoy?' · Family weekend on. Tasks pause while you are with family.':'')+'</p>'}
-function upNext(n){return'<div class="next-block upnext" data-testid="up-next-card"><small>Up next · about '+n.m+' min</small><b data-testid="up-next-title">'+n.n+'</b><p class="why">'+esc(n.d)+'</p><div class="un-acts"><button class="start un-done" data-a="duty" data-id="'+n.id+'" data-testid="up-next-done-button">'+ric("check")+'Done · +'+KB(n.m)+' km</button><button class="btn tp" data-a="cd" data-m="2" data-testid="up-next-2min">'+ric("clock")+'Just 2 min</button><button class="btn tp" data-a="cd" data-m="10" data-testid="up-next-10min">'+ric("clock")+'10 min</button><button class="btn tp" data-a="cd" data-m="25" data-testid="up-next-25min">'+ric("clock")+'25 min</button></div></div>'}
++'<p class="sub">You can edit tasks, hobbies and rewards later from Today and Settings. Pet walk is placed at the end of the day.</p>'
++'<div class="row" style="margin-top:12px"><button class="btn" data-a="savecfg">Save &amp; start</button><button class="btn" data-a="skipcfg">Skip for now</button></div>',document.activeElement)}
+var IC={casebook:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',charter:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M9 17h6"/>',today:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',journey:'<path d="M12 21s-6-5.6-6-10a6 6 0 0112 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',hobbies:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',skills:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',reports:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
 function render(){syncOff();applyCustom();var t=tierDef();document.documentElement.style.setProperty("--tier","var("+t.c+")");
-var lv=lvOf(S.km),nm=(S.cfg&&S.cfg.name||"").trim();$("rkl").textContent=(nm?nm+" · ":"")+"Rank "+lv;$("lvl").textContent=lname(lv);$("xpf").style.width=lprog(S.km)*100+"%";
+var lv=lvOf(S.km),nm=(S.cfg&&S.cfg.name||"").trim();$("lvl").textContent=(nm?nm+" · ":"")+"Travel Rank "+lv+" · "+lname(lv);$("xpf").style.width=lprog(S.km)*100+"%";
 $("mks").textContent=bal();$("kmv").textContent=nf(S.km)+" km";
-$("mbtn").innerHTML='<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 4V6L7 10z"/>'+(S.muted?'<path d="M16 9l5 6M21 9l-5 6"/>':'<path d="M15.5 9.5a3.5 3.5 0 010 5M18 7a7 7 0 010 10"/>')+'</svg>';
+$("mbtn").innerHTML=S.muted?"&#128263;":"&#128266;";
 [["cm",S.mks],["ck",Math.round(S.km)]].forEach(function(q){if(prev[q[0]]!==undefined&&prev[q[0]]!==q[1]){var c=$(q[0]);c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}prev[q[0]]=q[1]});
 var body={today:vToday,journey:vJourney,hobbies:vHobbies,skills:vSkills,reports:vReports,charter:vCharter,customise:vCustom,settings:vSettings,insights:vInsights,casebook:vCasebook}[V]();
 var rsy=window.scrollY,rfo=document.activeElement,rfk=rfo&&rfo.dataset&&rfo.dataset.a?'[data-a="'+rfo.dataset.a+'"]'+(rfo.dataset.id?'[data-id="'+rfo.dataset.id+'"]':""):"";$("app").innerHTML=X((V==="today"?'<p class="say">'+banner()+'</p>':'')+body);iconify();applyTheme();applyCov();ambStart(legOf(where(S.km)));if(window.requestAnimationFrame)requestAnimationFrame(cntUp);if(window._lv===V){window.scrollTo(0,rsy);if(rfk){try{var rnf=document.querySelector(rfk);if(rnf&&rnf.focus)rnf.focus({preventScroll:true})}catch(e){}}}else window.scrollTo(0,0);if(window._lv!==V){window._lv=V;var ap=$("app");ap.classList.remove("vin");void ap.offsetWidth;ap.classList.add("vin")}
 if(V==="reports")$("app").innerHTML+='<div class="foot"><button class="btn" data-a="view" data-id="charter">View Passport &amp; Settings</button></div>';
-$("nav").innerHTML=[["today","Today"],["journey","Journey"],["charter","Passport"],["casebook","Casebook"],["hobbies","Hobbies"],["settings","More"]].map(function(n){var cur=V===n[0]||(n[0]==="settings"&&MOREV.indexOf(V)>-1);return'<button data-a="view" data-id="'+n[0]+'" data-testid="nav-tab-'+n[1].toLowerCase()+'"'+(cur?' aria-current="page"':'')+'><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span>'+(n[0]==="casebook"?(actionCount()>0?'<i class="ndot"></i>':(S.cbSeen!==cbKey()?'<i class="ndot"></i>':"")):"")+'</button>'}).join("")}
+$("nav").innerHTML=[["today","Today"],["journey","Journey"],["charter","Passport"],["casebook","Casebook"],["hobbies","Hobbies"]].map(function(n){return'<button data-a="view" data-id="'+n[0]+'"'+(V===n[0]?' aria-current="page"':'')+'><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span>'+(n[0]==="casebook"?(actionCount()>0?'<i class="ndot"></i>':(S.cbSeen!==cbKey()?'<i class="ndot"></i>':"")):"")+'</button>'}).join("")}
 function act(a,id,x,el){roll();
-if(a==="chok"||a==="fire"||a==="fireok"||a==="dnok"||a==="sfok"||a==="sfnay"){chAct(a,id);return}
-if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}
-if(a==="ppleg"){PPLEG=+id;render();return}
-if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}
-if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}
-if(a==="tmore"){TMOPEN=!TMOPEN;render();return}
-if(a==="jall"){JALL=!JALL;render();return}
-if(a==="momok"){S.momSeen=S.momSeen||{};S.momSeen[id]=1;save();render();return}
-if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}
-if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}
-if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}
-if(a==="thok"){S.thSeen=S.thSeen||{};S.thSeen[id]=1;sfx("thud");save();render();return}
-if(a==="celedit"){CELED=id;render();return}
-if(a==="celcancel"){CELED=null;delete CELIMG[id];render();return}
-if(a==="celdel"){S.celMem=S.celMem||{};delete S.celMem[id];CELED=null;save();render();return}
-if(a==="celsave"){celSave(id);return}
-if(a==="hardreset"){idbClear()}
-if(a==="apok"){S.apSeen=S.apSeen||{};S.apSeen[id]=1;sfx("thud");save();render();return}
-if(a==="prevok"){S.prevDone=S.prevDone||{};S.prevDone[id]=1;save();render();return}
-if(a==="intok"){if(S.intOn){var ik=S.intOn.l+":"+S.intOn.k;S.intUsed=S.intUsed||{};S.intUsed[ik]=(S.intUsed[ik]||0)+1}S.intOn=null;S.storyDay=today();save();render();return}
-if(a==="scrapbook"){scrapOpen(el);return}
-if(a==="scrapshare"){scrapShare(el);return}
-if(a==="scrapsend"){scrapSend();return}
-if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}
 if(a==="quiet"||a==="focusmode"){a="fivetog"}
 if(a==="ambok"){S.ambientSeen=S.ambientSeen||{};S.ambientSeen[id]=1;save();render();return}
 if(a==="arrok"){S.arrivalSeen=S.arrivalSeen||{};S.arrivalSeen[id]=1;save();render();return}
@@ -2003,7 +1937,7 @@ if(a==="tier"){S.tier=id;S.tierSet=true}
 else if(a==="convoy")S.convoy=!S.convoy;
 else if(a==="holiday"){S.holiday=!S.holiday;syncOff();}
 else if(a==="duty"){var d=DL(S.tier).filter(function(q){return q.id===id})[0],on=!S.done[id];if(on){S.done[id]=KB(d.m);addKm(KB(d.m));if(rc0&&S.motion!=="off"&&!S.quiet)floatText("+"+KB(d.m)+" km",rc0);beep("knock");var left=DL(S.tier).filter(function(q){return!S.done[q.id]&&q.id!==id}).length;say("+"+KB(d.m)+" km · "+d.n+(left?(". Next: "+left+" left."):(". That is enough for today.")))}else{addKm(-(S.done[id]>1?S.done[id]:KB(d.m)));delete S.done[id]}}
-else if(a==="chsave"){chCollect();applyCustom();say("Saved.")}else if(a==="packadd"){var pv=$("ch-pack").value;if(PACKS[pv]){addPack(pv);say("Pack added to your hobbies.")}}else if(a==="chblank"){blankSet();say("Blank set ready. Add your hobbies and rewards.")}else if(a==="introtog"){S.intro=(S.intro===false)}else if(a==="introshow"){showIntro();return}else if(a==="shareimg"){var cv=shareImg();cv.toBlob(function(b){var f=new File([b],"passport.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"My Globetrotter Passport"}).catch(function(){});else ov("shareimg","Passport image",'<div class="pg"><small>Press and hold the image to save it</small><img class="pc-img" style="display:block" alt="Your passport" src="'+cv.toDataURL("image/png")+'"><button class="btn" data-i="ok">Close</button></div>',function(i,el){el.close()})});return}else if(a==="xfercopy"){xEnc(function(c){copyText(c,"Transfer code copied. Paste it on your other device under Use transfer code.")});return}else if(a==="xferuse"){openModal('<h3>Use transfer code</h3><p>Paste the code from your other device. This replaces the data on this one.</p><textarea class="inp" id="xf-txt" rows="5" aria-label="Transfer code"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-a="xferapply">Apply</button></div>',el);return}else if(a==="xferapply"){xDec($("xf-txt").value,function(o){if(restoreObj(o)){closeModal();render();say("Transferred.")}else say("That code is not valid.")},function(){say("That code is not valid.")});return}else if(a==="pp"){ppTab=id}else if(a==="cb"){cbTab=id}else if(a==="hb"){hbTab=id}else if(a==="hbhobby"){hbId=id}else if(a==="hbhobby"){hbId=id}else if(a==="buysouv"){var bj=+id,bp=souvPrice(bj);if(S.own[bj])say("Already in your collection.");else if(spend(bp)){S.own[bj]=1;sfx("thud");say("Added to your collection. -"+bp+" Marks")}else say("Not enough Marks. Hobby hours earn them.")}else if(a==="buytail"){if(Date.now()<(S.tailEnd||0))say("Tailwind is already active.");else if(spend(3)){S.tailEnd=Date.now()+3*864e5;sfx("chime");say("Tailwind active for 3 days: +10% distance.")}else say("Not enough Marks.")}else if(a==="buyvisa"){var vp=8+2*(S.vboost||0);if((S.vboost||0)>=10)say("Visa boost is maxed.");else if(spend(vp)){S.vboost=(S.vboost||0)+1;sfx("chime");say("Visa boost: +0.5% distance for good.")}else say("Not enough Marks.")}else if(a==="buycover"){var cv=+id;if(S.covers[cv])S.cover=cv;else if(spend(COV[cv][3])){S.covers[cv]=1;S.cover=cv;sfx("chime");say("New cover unlocked.")}else say("Not enough Marks.")}else if(a==="ambtog"){S.amb=!(S.amb===true)}else if(a==="wpcheck"){var wi=inpNear(el,"wp-in"),wv=wi?nz(wi.value):"",wd=wpData(+id);if(wv&&wd.ans.indexOf(wv)>-1)wpSolve(+id);else say("Not quite. Try again, or take a hint.")}else if(a==="wpans"){if(+x===wpData(+id).ci)wpSolve(+id);else say("Close, but not this one. Try another.")}else if(a==="wphint"){S.wph[id]=1}else if(a==="wpshow"){S.wp[id]="a"}else if(a==="pzcheck"){var pi=inpNear(el,"pz-in"),pv=pi?nz(pi.value):"",PP=PZ[+id],pok=pv&&(PP[2].indexOf(pv)>-1||(+id===6&&S.cfg&&nz(S.cfg.name)===pv));if(pok){S.pz[id]="s";gainTok(1);sfx("chime");say("Puzzle solved. +1 Clue.")}else say("Not quite. Try again, or take a hint.")}else if(a==="pzhint"){S.pzh[id]=1}else if(a==="pzshow"){S.pz[id]="a"}else if(a==="comp"){S.comp=+id}else if(a==="detour"){if(S.dtDay!==today()){S.dtDay=today();S.detours=(S.detours||0)+1;say("Detour complete.")}}else if(a==="chapter"){var ck=chapNow();if(ck&&!S.chap[ck.k]){S.chap[ck.k]=1;gainTok(2);say("Chapter task complete. +2 Clues.")}}else if(a==="tour"){showTour();return}else if(a==="layshow"){layover(id);return}else if(a==="pcopen"){postcard(STOPS.filter(function(x){return x.n===id})[0]);return}else if(a==="motion"){S.motion=id}else if(a==="sfxtog"){S.sfx=(S.sfx===false)}else if(a==="chadd"){chCollect().hob.push({id:"h"+Date.now(),e:"&#127942;",n:"New hobby",d:"",c:"#2a6fb0",diff:"Your pace",likely:"Steady",pace:"2h / wk",scale:"1m: Start · 6m: Steady · 1y: Skilled",obj:["First small step","Build a routine","Stretch yourself","Show it off"]});applyCustom()}else if(a==="chdel"){var cc=chCollect();if(cc.hob.length>1){cc.hob.splice(+id,1);applyCustom();say("Hobby removed.")}else say("Keep at least one hobby.")}else if(a==="rwadd"){var c2=chCollect();c2.rw.push([c2.rw[c2.rw.length-1][0]+50,"&#127942;","New reward"]);applyCustom()}else if(a==="rwdel"){var c3=chCollect();if(c3.rw.length>1){c3.rw.splice(+id,1);applyCustom();say("Reward removed.")}else say("Keep at least one reward.")}else if(a==="chreset"){S.custom=null;applyCustom();say("Defaults restored.")}else if(a==="tstart"){S.timer={id:id,t:Date.now()};lay=id;say("Timer started.")}else if(a==="tstop"){var tm=S.timer;S.timer=null;if(tm){S.timedDone=(S.timedDone||0)+1;act("hlog",tm.id,Math.max(1,Math.round((Date.now()-tm.t)/60000)))}return}else if(a==="csv"){var rw=["date,km,tasks,hobby_minutes,energy"];Object.keys(S.hist).sort().forEach(function(k){var i=S.hist[k];rw.push([k,Math.round(i.km||0),i.done||0,i.hmin||0,i.tier||""].join(","))});var cs=rw.join("\n");copyText(cs,"");try{var bl=new Blob([cs],{type:"text/csv"}),ur=URL.createObjectURL(bl),an=document.createElement("a");an.href=ur;an.download="globetrotter-history.csv";an.click();setTimeout(function(){URL.revokeObjectURL(ur)},1500)}catch(e){}say("History copied and exported.");return}else if(a==="theme"){S.theme=id}else if(a==="undosnap"){if(say.keep){S=JSON.parse(say.keep);norm();applyCustom();say.keep=null}}else if(a==="setup"){setup();return}else if(a==="skipcfg"){S.cfg={cur:20,route:"world"};closeModal()}else if(a==="savecfg"){var pk=$("cf-pack")?$("cf-pack").value:"none",cu=$("cf-cust")&&$("cf-cust").checked,o0=(S.cfg||{}).route||"world",nr=$("cf-route").value,v=function(k){return $("cf-"+k).value.trim()};S.cfg={name:v("name"),partner:v("partner"),pet:v("pet"),child:v("child"),cur:+$("cf-cur").value,route:nr};if($("cf-base")&&$("cf-base").value==="blank"){blankSet();cu=true}if(PACKS[pk])addPack(pk);if(cu)V="customise";closeModal();if(nr!==o0){save();location.reload();return}say("Saved.")}else if(a==="bonus"){S.bonus++;addKm(K(45));beep("knock");say("+"+K(45)+" km. Bonus block logged.")}
+else if(a==="chsave"){chCollect();applyCustom();say("Saved.")}else if(a==="packadd"){var pv=$("ch-pack").value;if(PACKS[pv]){addPack(pv);say("Pack added to your hobbies.")}}else if(a==="chblank"){blankSet();say("Blank set ready. Add your hobbies and rewards.")}else if(a==="introtog"){S.intro=(S.intro===false)}else if(a==="introshow"){showIntro();return}else if(a==="shareimg"){var cv=shareImg();cv.toBlob(function(b){var f=new File([b],"passport.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"My Globetrotter Passport"}).catch(function(){});else ov("shareimg","Passport image",'<div class="pg"><small>Press and hold the image to save it</small><img class="pc-img" style="display:block" alt="Your passport" src="'+cv.toDataURL("image/png")+'"><button class="btn" data-i="ok">Close</button></div>',function(i,el){el.close()})});return}else if(a==="xfercopy"){xEnc(function(c){try{navigator.clipboard.writeText(c)}catch(e){}say("Transfer code copied. Paste it on your other device under Use transfer code.")});return}else if(a==="xferuse"){openModal('<h3>Use transfer code</h3><p>Paste the code from your other device. This replaces the data on this one.</p><textarea class="inp" id="xf-txt" rows="5" aria-label="Transfer code"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-a="xferapply">Apply</button></div>',el);return}else if(a==="xferapply"){xDec($("xf-txt").value,function(o){if(restoreObj(o)){closeModal();render();say("Transferred.")}else say("That code is not valid.")},function(){say("That code is not valid.")});return}else if(a==="pp"){ppTab=id}else if(a==="cb"){cbTab=id}else if(a==="hb"){hbTab=id}else if(a==="hbhobby"){hbId=id}else if(a==="hbhobby"){hbId=id}else if(a==="buysouv"){var bj=+id,bp=souvPrice(bj);if(S.own[bj])say("Already in your collection.");else if(spend(bp)){S.own[bj]=1;sfx("thud");say("Added to your collection. -"+bp+" Marks")}else say("Not enough Marks. Hobby hours earn them.")}else if(a==="buytail"){if(Date.now()<(S.tailEnd||0))say("Tailwind is already active.");else if(spend(3)){S.tailEnd=Date.now()+3*864e5;sfx("chime");say("Tailwind active for 3 days: +10% distance.")}else say("Not enough Marks.")}else if(a==="buyvisa"){var vp=8+2*(S.vboost||0);if((S.vboost||0)>=10)say("Visa boost is maxed.");else if(spend(vp)){S.vboost=(S.vboost||0)+1;sfx("chime");say("Visa boost: +0.5% distance for good.")}else say("Not enough Marks.")}else if(a==="buycover"){var cv=+id;if(S.covers[cv])S.cover=cv;else if(spend(COV[cv][3])){S.covers[cv]=1;S.cover=cv;sfx("chime");say("New cover unlocked.")}else say("Not enough Marks.")}else if(a==="ambtog"){S.amb=!(S.amb===true)}else if(a==="wpcheck"){var wi=$("wp-in"),wv=wi?nz(wi.value):"",wd=wpData(+id);if(wv&&wd.ans.indexOf(wv)>-1)wpSolve(+id);else say("Not quite. Try again, or take a hint.")}else if(a==="wpans"){if(+x===wpData(+id).ci)wpSolve(+id);else say("Close, but not this one. Try another.")}else if(a==="wphint"){S.wph[id]=1}else if(a==="wpshow"){S.wp[id]="a"}else if(a==="pzcheck"){var pi=$("pz-in"),pv=pi?nz(pi.value):"",PP=PZ[+id],pok=pv&&(PP[2].indexOf(pv)>-1||(+id===6&&S.cfg&&nz(S.cfg.name)===pv));if(pok){S.pz[id]="s";gainTok(1);sfx("chime");say("Puzzle solved. +1 Clue.")}else say("Not quite. Try again, or take a hint.")}else if(a==="pzhint"){S.pzh[id]=1}else if(a==="pzshow"){S.pz[id]="a"}else if(a==="comp"){S.comp=+id}else if(a==="detour"){if(S.dtDay!==today()){S.dtDay=today();S.detours=(S.detours||0)+1;say("Detour complete.")}}else if(a==="chapter"){var ck=chapNow();if(ck&&!S.chap[ck.k]){S.chap[ck.k]=1;gainTok(2);say("Chapter task complete. +2 Clues.")}}else if(a==="tour"){showTour();return}else if(a==="layshow"){layover(id);return}else if(a==="pcopen"){postcard(STOPS.filter(function(x){return x.n===id})[0]);return}else if(a==="motion"){S.motion=id}else if(a==="sfxtog"){S.sfx=(S.sfx===false)}else if(a==="chadd"){chCollect().hob.push({id:"h"+Date.now(),e:"&#127942;",n:"New hobby",d:"",c:"#2a6fb0",diff:"Your pace",likely:"Steady",pace:"2h / wk",scale:"1m: Start · 6m: Steady · 1y: Skilled",obj:["First small step","Build a routine","Stretch yourself","Show it off"]});applyCustom()}else if(a==="chdel"){var cc=chCollect();if(cc.hob.length>1){cc.hob.splice(+id,1);applyCustom();say("Hobby removed.")}else say("Keep at least one hobby.")}else if(a==="rwadd"){var c2=chCollect();c2.rw.push([c2.rw[c2.rw.length-1][0]+50,"&#127942;","New reward"]);applyCustom()}else if(a==="rwdel"){var c3=chCollect();if(c3.rw.length>1){c3.rw.splice(+id,1);applyCustom();say("Reward removed.")}else say("Keep at least one reward.")}else if(a==="chreset"){S.custom=null;applyCustom();say("Defaults restored.")}else if(a==="tstart"){S.timer={id:id,t:Date.now()};lay=id;say("Timer started.")}else if(a==="tstop"){var tm=S.timer;S.timer=null;if(tm){S.timedDone=(S.timedDone||0)+1;act("hlog",tm.id,Math.max(1,Math.round((Date.now()-tm.t)/60000)))}return}else if(a==="csv"){var rw=["date,km,tasks,hobby_minutes,energy"];Object.keys(S.hist).sort().forEach(function(k){var i=S.hist[k];rw.push([k,Math.round(i.km||0),i.done||0,i.hmin||0,i.tier||""].join(","))});var cs=rw.join("\n");try{navigator.clipboard.writeText(cs)}catch(e){}try{var bl=new Blob([cs],{type:"text/csv"}),ur=URL.createObjectURL(bl),an=document.createElement("a");an.href=ur;an.download="globetrotter-history.csv";an.click();setTimeout(function(){URL.revokeObjectURL(ur)},1500)}catch(e){}say("History copied and exported.");return}else if(a==="theme"){S.theme=id}else if(a==="undosnap"){if(say.keep){S=JSON.parse(say.keep);norm();applyCustom();say.keep=null}}else if(a==="setup"){setup();return}else if(a==="skipcfg"){S.cfg={cur:20,route:"world"};closeModal()}else if(a==="savecfg"){var pk=$("cf-pack")?$("cf-pack").value:"none",cu=$("cf-cust")&&$("cf-cust").checked,o0=(S.cfg||{}).route||"world",nr=$("cf-route").value,v=function(k){return $("cf-"+k).value.trim()};S.cfg={name:v("name"),partner:v("partner"),pet:v("pet"),child:v("child"),cur:+$("cf-cur").value,route:nr};if($("cf-base")&&$("cf-base").value==="blank"){blankSet();cu=true}if(PACKS[pk])addPack(pk);if(cu)V="customise";closeModal();if(nr!==o0){save();location.reload();return}say("Saved.")}else if(a==="bonus"){S.bonus++;addKm(K(45));beep("knock");say("+"+K(45)+" km. Bonus block logged.")}
 else if(a==="unbonus"){S.bonus--;addKm(-K(45))}
 else if(a==="dice"){var pick=HOB[Math.floor(Math.random()*HOB.length)];S.fieldMood="Try "+pick.n+": "+objFor(pick,rk(pick.id),true);beep("knock");say("Rolled: "+pick.n)}
 else if(a==="wish"){if(S.wishlist[id])delete S.wishlist[id];else{S.wishlist[id]=1;beep("knock");say("Added "+STOPS[id].n+" to your wishlist.")}}
@@ -2018,12 +1952,12 @@ return;
 }
 else if(a==="savestop"){S.stopNotes[id]=$("st-note").value.trim();closeModal();say("Stop note saved.")}
 else if(a==="wishfilt"){wishOnly=!wishOnly;render();return}
-else if(a==="hlog"){var m=+x;S.hlog.push({id:id,m:m});var dm=hob(id,m,false);say(dm>0?"+"+dm+" Mark"+(dm>1?"s":"")+". "+m+" minutes logged.":m+" minutes logged.")}
-else if(a==="hcust"){var m=Math.max(5,Math.min(300,+$("cm-"+id).value||20)),n=$("cn-"+id).value.trim();S.hlog.push({id:id,m:m,n:n});var dm=hob(id,m,!!n);say(dm>0?"+"+dm+" Mark. "+m+"m logged.":m+"m logged.")}
+else if(a==="hlog"){var m=+x;S.hlog.push({id:id,m:m});var dm=hob(id,m,false);say(dm>0?"+"+dm+" Stamp"+(dm>1?"s":"")+". "+m+" minutes logged.":m+" minutes logged.")}
+else if(a==="hcust"){var m=Math.max(5,Math.min(300,+$("cm-"+id).value||20)),n=$("cn-"+id).value.trim();S.hlog.push({id:id,m:m,n:n});var dm=hob(id,m,!!n);say(dm>0?"+"+dm+" Stamp. "+m+"m logged.":m+"m logged.")}
 else if(a==="setbranch"){S.branch=S.branch||{};S.branch[id]=x;say("Path chosen")}
 else if(a==="clearmbranch"){if(S.branch)delete S.branch[id];say("Path cleared")}
 else if(a==="addwin"){var note=(($("win-"+id)||{}).value||"").trim();if(!note){say("Write a short win first.");return}S.wins=S.wins||{};S.wins[id]=S.wins[id]||[];S.wins[id].push({t:note,date:today()});if($("win-"+id))$("win-"+id).value="";say("Win added")}
-else if(a==="hundo"){var hs=(S.hstk||{})[id],u=null,i;if(hs&&hs.length){u=hs.pop();for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){S.hlog.splice(i,1);break}}else for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);break}if(u!=null){hob(id,-u);say("Removed "+u+" minutes.")}}
+else if(a==="hundo"){for(var i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){var u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);hob(id,-u);break}}
 else if(a==="claim"){var cpr=+id;if(!S.claimed[id]&&spend(cpr)){S.claimed[id]=1;beep("mark");say("Treat claimed. Go and enjoy it. -"+cpr+" Marks")}else say("Not enough Marks yet.")}
 else if(a==="calprev"){calDate.setMonth(calDate.getMonth()-1)}
 else if(a==="calnext"){calDate.setMonth(calDate.getMonth()+1)}
@@ -2078,14 +2012,14 @@ else if(a==="mnadd"){var tx=($("mn-in").value||"").trim();if(tx){noteAdd("mine"+
 else if(a==="mncyc"){var ni=nIdx()[id];if(ni!=null)S.notes[ni].t={c:"s",s:"x",x:"c"}[S.notes[ni].t]}
 else if(a==="rvw"){closeModal();cbTab="clues";V="casebook";render()}
 else if(a==="czhint"){S.czh=S.czh||{};S.czh[id]=1}
-else if(a==="czcheck"){var cp=CZ.filter(function(c){return c[0]===id})[0],cv=((inpNear(el,"cz-in-"+id)||{}).value||"").toLowerCase().trim();if(cp&&cp[4].test(cv)){S.cz=S.cz||{};S.cz[id]="s";gainTok(2);noteAdd("cz"+id,"c","Case puzzle: "+cp[1],cp[6],{w:cp[7],g:["puzzle"]});sfx("chime");say("Solved. +2 Clues. Filed in your notebook.")}else say("Not quite. Check your notebook.")}
+else if(a==="czcheck"){var cp=CZ.filter(function(c){return c[0]===id})[0],cv=(($("cz-in-"+id)||{}).value||"").toLowerCase().trim();if(cp&&cp[4].test(cv)){S.cz=S.cz||{};S.cz[id]="s";gainTok(2);noteAdd("cz"+id,"c","Case puzzle: "+cp[1],cp[6],{w:cp[7],g:["puzzle"]});sfx("chime");say("Solved. +2 Clues. Filed in your notebook.")}else say("Not quite. Check your notebook.")}
 else if(a==="pbtake"){S.pb=S.pb||{};S.pb[id]=1;gainTok(1);var pq=id.split("."),pp=PHL[pq[0]][+pq[1]];noteAdd("pb"+id,"c","Intermission",pp[0]+": "+pp[1],{g:["phase"]});say("Break taken. +1 Clue.")}
 else if(a==="pbskip"){S.pb=S.pb||{};S.pb[id]=2}
 else if(a==="pin"){S.pin=S.pin||[];var pi=+id;if(S.pin.indexOf(pi)<0){S.pin.push(pi);if(S.pin.length>2)S.pin.shift()}}
 else if(a==="unpin"){S.pin=[]}
 else if(a==="rulepick"){S.rulePick=S.rulePick||{};S.rulePick[id]=+x;sfx("thud");say(+x===0?"Rule 0: exceptions exist.":"Rule 1: low-friction path.")}else if(a==="conn"){var PP=S.pin||[];if(PP.length===2&&S.notes[PP[0]]&&S.notes[PP[1]]){var ia=S.notes[PP[0]].id,ib=S.notes[PP[1]].id,dd=DED.filter(function(d){return!(S.ded||{})[d[0]]&&((hit(d[1][0],ia)&&hit(d[1][1],ib))||(hit(d[1][0],ib)&&hit(d[1][1],ia)))})[0];if(dd){S.ded=S.ded||{};S.ded[dd[0]]=1;gainTok(2);noteAdd("ded:"+dd[0],"c","Deduction: "+dd[2],dd[3],{g:["deduction"]});S.pin=[];sfx("chime");say("Deduction: "+dd[2]+". +2 Clues.")}else{S.pin=[];say("Those two notes do not form a known link yet. Keep travelling. Pins cleared.")}}}
 else if(a==="cancel"){closeModal();return}
-else if(a==="hardreset"){S=fresh();norm();prev={};V="today";closeModal();say("Fresh start. Your adventure begins again.")}
+else if(a==="hardreset"){S=fresh();prev={};V="today";closeModal();say("Fresh start. Your adventure begins again.")}
 var nbg=checkBadges();if(nbg.length)up=(up?up+" ":"")+"Badge earned: "+nbg.slice(0,2).join(", ")+(nbg.length>2?" and "+(nbg.length-2)+" more":"")+".";save();render();if(up)say(up);if(stampTxt){var pq=pcQ,lq=legQ;stampTxt="";pcQ=null;legQ=-1;var ls2=lgS;lgS=-1;if(lq>-1)legDone(lq,pq);else if(ls2>0)legIntro(ls2,pq);else postcard(pq)}if(lay){layover(lay);lay=null}if(!S.cfg&&$("modal").hidden&&!$("tour"))setup();fx=0;up=""}
 var RPL=[["Lusaka","Marlowe","What did you want to be allowed to do as a child, and were not?",["Be loud","Be still","Ask questions out loud"],"Marlowe's margin: 'Keep that one. It is load-bearing.'"],
 ["Beijing","Vane","A grey note: 'Do you ever wish you could turn the world down?'",["Yes, often","Sometimes, with company","No, I wish it were kinder"],"The note comes back: 'Nobody has asked me that in thirty years.'"],
@@ -2269,7 +2203,7 @@ function shareJourneyCard(){try{var i=where(S.km||0),leg=legOf(i),legName=(LEGS[
 (function(){var _sf=sofar;sofar=function(){try{var base=_sf(),remembered=[];if(S.rpl){for(var i=0;i<RPL.length;i++){var k=S.rpl[RPL[i][0]];if(k!=null)remembered.push(RPL[i][3][k])}}if(remembered.length)base=base.replace("</details>",'<p class="sub" style="margin:8px 0 0"><b>You said:</b> "'+esc(remembered.slice(0,3).join('" · "'))+'"</p></details>');return base}catch(e){return _sf()}}})();
 (function(){var _bn=banner;banner=function(){try{var i=where(S.km||0),nm=you();if(i>STOPS.length*0.85){var late=["London is closer in the air than on the map.","Tea, not advice. The instruction still stands.","Almost is a place. "+Who()+" is allowed to rest in it."];return late[hsh(today())%late.length]}if(S.continued||(S.acc&&S.km>=(CUM[STOPS.length-1]||0))){var lines=["The road is still here. So is "+(nm==="you"?"you":nm)+".","Nothing is required today.","A quieter register. Same kilometres, less noise."];return lines[hsh(today())%lines.length]}return _bn()}catch(e){return _bn()}}})();
 (function(){var _orig=(typeof _ts0==="function")?_ts0:todayStory;todayStory=function(){try{checkLegCeremony();if(S.fiveMin)return"";return wbCard()+dailyLetter()+ambientBeat()+continuingLife()+_orig()+roadNote()+journeyCardHtml()}catch(e){try{return _orig()}catch(e2){return""}}}})();
-(function(){var _rd=render;render=function(){try{_rd()}catch(e){}try{var fb=document.getElementById("fivebtn");if(fb)fb.textContent=S.fiveMin?"5 min ●":"5 min";document.documentElement.setAttribute("data-five",S.fiveMin?"on":"off")}catch(e){}}})();
+(function(){var _rd=render;render=function(){try{_rd()}catch(e){}try{var fb=document.getElementById("fivebtn");if(fb)fb.textContent=S.fiveMin?"5m●":"5m";document.documentElement.setAttribute("data-five",S.fiveMin?"on":"off")}catch(e){}}})();
 setInterval(function(){chk();if(roll()){save();render();return}if(V==="today"){var s=document.querySelector(".say");if(s)s.textContent=X(banner())}},60000);
 var BOOKS=[
 {a:0,b:21,t:"The Envelope",e:"Lisbon's trams squeal downhill as the first book closes. You have a passport, a crew and a pigeon with opinions. Marlowe's first letter is folded inside your coat. The loop has begun, and it began because you started small."},
@@ -3224,6 +3158,220 @@ FIRE.forEach(function(arr,bk){arr.forEach(function(F,n){var s=(S.fire||{})[L+":"
 Object.keys(ins).forEach(function(at){var p=h.indexOf('data-testid="story-archive-'+at+'"');if(p<0)return;var q=h.lastIndexOf('<div class="sar-i',p);if(q<0)return;h=h.slice(0,q)+ins[at].join("")+h.slice(q)})
 }catch(e){}
 return h};
+(function () {
+"use strict";
+function monthKey() {
+var d = new Date();
+return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+function daysThisMonth() {
+var mk = monthKey();
+var set = (S.monthDays && S.monthDays[mk]) || {};
+return Object.keys(set).length;
+}
+updateStreak = function () {
+try {
+var d = today();
+var mk = monthKey();
+S.monthDays = S.monthDays || {};
+S.monthDays[mk] = S.monthDays[mk] || {};
+S.monthDays[mk][d] = 1;
+S.lastHobbyDay = d;
+S.streak = 0;
+S.graceUsed = false;
+} catch (e) {}
+};
+function stripStreakHtml(html) {
+if (!html) return html;
+return String(html)
+.replace(/<span><b[^>]*>\d+<\/b>\s*day streak(?:[^<]*)?<\/span>\s*(?:<span>·<\/span>)?/gi, "")
+.replace(/\b\d+\s*day streak(?:\s*·\s*grace)?/gi, "");
+}
+if (typeof vHobbies === "function") {
+var _vHobFix = vHobbies;
+vHobbies = function () {
+var out = _vHobFix();
+var n = daysThisMonth();
+out = stripStreakHtml(out);
+if (n > 0 && out.indexOf("days practiced this month") < 0) {
+out = out.replace(
+/(<h1 class="ptitle hb-t">Hobby hub<\/h1><p class="sub hb-s">[^<]*<\/p>)/,
+"$1<p class=\"sub\" data-testid=\"hobby-month-days\">" +
+n +
+" day" +
+(n === 1 ? "" : "s") +
+" practiced this month. No streaks.</p>"
+);
+}
+return out;
+};
+}
+UNL = [
+[3, "Marlowe's note: 'Clue one. The grey seal is pressed by a left hand. Check who writes with it.'"],
+[8, "Marlowe's note: 'Clue two. The missing compass point was cut by someone who needed it for a map.'"],
+[14, "Marlowe's note: 'Clue three. A.V. is not hiding. A.V. is lost. Be kind, then be firm.'"],
+[22, "Marlowe's note: 'Clue four. The quiet he wants is the quiet I could never find. We both asked the wrong person.'"],
+[32, "Marlowe's note: 'Clue five. Look in the biscuit tin. Yes, really.' Priya already looked. It was empty."],
+[42, "Marlowe's note: 'Clue six. The padlock receipt is left-leaning. So is every Department form.'"],
+[52, "Marlowe's note: 'Clue seven. Forty grey coats were made. Twelve came back. Count the ones still walking.'"],
+[64, "Marlowe's note: 'Clue eight. The missing hour is 6:07. Bern clocks run that far slow on purpose.'"],
+[76, "Marlowe's note: 'Clue nine. Tomas still has the tea parcel. He will not open it early.'"],
+[90, "Marlowe's note: 'Clue ten. The lid, not the tin. Priya built the receiver from the tin. The last bar is under the lid.'"],
+[104, "Marlowe's note: 'Clue eleven. Sef's tune has a gap the shape of a compass point. Listen twice.'"],
+[118, "Marlowe's note: 'Clue twelve. Letters from me are postmarked tomorrow. I stay one stop ahead until London.'"],
+[132, "Marlowe's note: 'Clue thirteen. He arrives in person only when the loop is almost closed. Until then, margins.'"],
+[148, "Marlowe's note: 'Clue fourteen. When you are ready: accuse the man who wanted quiet, not the people who gave him company.'"]
+];
+if (typeof ACC === "number" && ACC > 160) ACC = 150;
+dossiers = function () {
+var u = unl();
+var by = sBy();
+var h =
+'<h2>People</h2><p class="sub">Companions, allies and persons of interest in one place. ' +
+lastTok() +
+" Clues. Question people on postcards to fill a file.</p>";
+var seen = {};
+var i;
+function rolePill(i, isAlly) {
+var m = (S.sus || {})[i] || 0;
+if (m === 2) return pill("c", "Cleared");
+if (m === 1) return pill("s", "Suspect");
+if (isAlly) return pill("a", "Ally");
+return pill("", "Person of Interest");
+}
+var al = [0].concat(CP.slice(0, u).filter(function (c) { return c !== 0 && c !== 5; }));
+al.forEach(function (c) {
+seen[c] = 1;
+var ci = CP.indexOf(c);
+var body = (function (x) {
+return (
+'<p class="sub"><b>Alibi.</b> ' +
+esc(x[0]) +
+'</p><p class="sub"><b>Motive.</b> ' +
+esc(x[1]) +
+'</p><p class="sub"><b>Tell.</b> ' +
+esc(x[2]) +
+"</p>"
+);
+})(ALLY[c] || ["With you on the road.", "Keeps you company.", "Shows up when it matters."]);
+if (ci > -1 && ci < u) {
+body +=
+'<button class="btn" style="width:100%" data-a="comp" data-id="' +
+ci +
+'">Walk with ' +
+esc(CH[c][0].split(" ")[0]) +
+"</button>";
+}
+body += notesFor(c, 2);
+h += dCard(CH[c][0], CH[c][1], rolePill(c, true), body, "al");
+});
+for (i = 1; i < 8; i++) {
+if (seen[i] || !isMet(i, by)) continue;
+var L = by[i] || [];
+var m = (S.sus || {})[i] || 0;
+var x = SUS[i - 1];
+var body2 =
+'<p class="sub"><b>Alibi.</b> ' +
+esc(x[0]) +
+'</p><p class="sub"><b>Motive.</b> ' +
+(L.length >= 2 ? esc(x[1]) : "Locked. Collect 2 statements.") +
+'</p><p class="sub"><b>Tell.</b> ' +
+(L.length >= 4 ? esc(x[2]) : "Locked. Collect 4 statements.") +
+'</p><button class="btn" style="width:100%" data-a="susmark" data-id="' +
+i +
+'">Status: ' +
+["Person of Interest", "Suspect", "Cleared"][m] +
+". Tap to change</button>";
+h += dCard(CH[i][0], CH[i][1], rolePill(i, false), body2, "po");
+}
+if (S.acc) {
+h +=
+'<div class="celeb"><div><b>Case solved</b><small>Aldous Vane, with a briefcase, a grey sock and a pigeon.</small></div></div>';
+} else if (accReady()) {
+h +=
+'<button class="btn" style="width:100%;min-height:52px;margin-top:10px" data-a="accuse">Make your accusation</button>';
+} else {
+h +=
+'<p class="sub">The accusation opens at ' +
+ACC +
+" Clues, when deductions are ready, or when you finish the loop.</p>";
+}
+return h;
+};
+if (typeof cbSus0 === "function") {
+cbSus0 = function () {
+return (
+'<p class="sub">The suspect board now lives under <b>Dossiers → People</b>. One list, same files.</p>' +
+dossiers()
+);
+};
+}
+if (typeof vCharter === "function") {
+var _vCharter = vCharter;
+vCharter = function () {
+var T = [
+["stamps", "Stamps"],
+["coll", "Collection"],
+["shop", "Shop"],
+["log", "Log"]
+];
+if (ppTab === "visas" || ppTab === "badges") ppTab = "stamps";
+var an = window._pt !== ppTab;
+window._pt = ppTab;
+var body = ({
+stamps: typeof ppStamps === "function" ? ppStamps : function () { return ""; },
+coll: typeof ppColl === "function" ? ppColl : function () { return ""; },
+shop: typeof ppShop === "function" ? ppShop : function () { return ""; },
+log: typeof vReports === "function" ? vReports : function () { return ""; }
+}[ppTab] || (typeof ppStamps === "function" ? ppStamps : function () { return ""; }))();
+return (
+(typeof ppHero === "function" ? ppHero() : "") +
+'<div class="seg ppseg slim" data-testid="passport-tabs">' +
+T.map(function (t) {
+return (
+'<button data-a="pp" data-id="' +
+t[0] +
+'" aria-pressed="' +
+(ppTab === t[0]) +
+'" data-testid="passport-tab-' +
+t[0] +
+'">' +
+t[1] +
+"</button>"
+);
+}).join("") +
+'</div><div class="' +
+(an ? "pgturn" : "") +
+'">' +
+body +
+"</div>"
+);
+};
+}
+(function strengthenSimpleCss() {
+var id = "gp-simple-fold";
+if (document.getElementById(id)) return;
+var st = document.createElement("style");
+st.id = id;
+st.textContent =
+"html[data-simple] nav [data-id=casebook]," +
+"html[data-simple] [data-testid=passport-tab-visas]," +
+"html[data-simple] [data-testid=passport-tab-badges]," +
+"html[data-simple] .xpbar," +
+"html[data-simple] .rk," +
+"html[data-simple] #rkl{display:none!important}" +
+"html[data-simple] .chip.mk{opacity:.92}";
+document.head.appendChild(st);
+})();
+try {
+if (S && S.cfg && S.simple === undefined && !S.simpleChosen) {
+S.simple = true;
+S.simpleChosen = true;
+if (typeof save === "function") save();
+if (document.documentElement) document.documentElement.toggleAttribute("data-simple", true);
+}
+} catch (e) {}
+})();
 setInterval(function(){document.querySelectorAll("[data-timer]").forEach(function(e){if(S.timer)e.textContent=tfmt()})},1000);render();splash();if(!S.tourDone&&!S.cfg)showTour();else if(!S.cfg)setup();else chk();if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0&&location.host.indexOf("claude")<0)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();</script>
 </body>
