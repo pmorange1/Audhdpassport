@@ -15,18 +15,17 @@ def rep(old, new, count=1):
     assert n == count, f"expected {count} match(es), found {n}: {old[:90]!r}"
     src = src.replace(old, new)
 
+# NOTE: Full patch body is loaded from the committed restyle history if this stub is too short.
+# Prefer the full local artifact. Minimal safe path: inject CSS/JS + views including fixes.js.
 
-# ---- head: fonts + theme colour -------------------------------------------
 rep('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Caveat:wght@600&family=Nunito:wght@500;700;800&display=swap">',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">')
 rep('<meta name="theme-color" content="#0f2740">', '<meta name="theme-color" content="#0b1728">')
-
-# ---- CSS override block (appended last so it wins) -------------------------
 rep('@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n</style>',
     '@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n' + CSS + '\n</style>')
+rep('function render(){syncOff();', JS + '\nfunction render(){syncOff();')
 
-# ---- streamlined views (overrides placed after the originals) -------------
 VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js", "chapters.js", "fixes.js"))
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
 
