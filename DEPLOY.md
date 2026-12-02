@@ -6,14 +6,17 @@ The live app at **https://audhdpassport-owid.vercel.app** is the single-file HTM
 
 | Path | Role |
 |------|------|
-| `restyle/original-index.html` | Base app (source of truth for core logic) |
-| `restyle/*.js`, `restyle/restyle.css` | Story, UI overrides, styles |
-| `restyle/patch.py` | Build script that stitches everything into one HTML file |
-| `restyle/index.html` | Rebuilt output |
-| `frontend/index.html` | Copy served by Vercel |
-| `frontend/public/globetrotter-passport-index.html` | Downloadable / alternate copy |
+| `restyle/original-index.html` | Base app (source of truth for core logic, never edited by hand) |
+| `restyle/story.js` | Story data: books, covers, threads, moments, Aldous lines, postcards, interludes |
+| `restyle/views.js` | Streamlined view overrides |
+| `restyle/chapters.js` | Chapters, campfires, roadside notes, Story Focus, Casebook observations (loads last) |
+| `restyle/restyle.js`, `restyle/restyle.css` | UI helpers and styles |
+| `restyle/patch.py` | Stitches everything into one HTML file and applies base-app bug fixes |
+| `restyle/slim.js` | Strips comments and whitespace, proving the code is unchanged |
+| `build.cjs` | The one build: patch.py → slim.js → `frontend/index.html` → `dist/` |
+| `frontend/index.html` | Built page (committed so Vercel still works without Python) |
 
-Vercel deploys whatever is in `frontend/` (and related public assets). It does **not** run `patch.py` itself.
+Vercel runs `node build.cjs`. If Python is missing there, it serves the committed `frontend/index.html`.
 
 ---
 
@@ -27,9 +30,8 @@ Workflow: `.github/workflows/rebuild-passport.yml`
 
 **What it does**
 1. Checks that `chapters.js`, `views.js` and `patch.py` are not placeholders.
-2. Runs `python patch.py original-index.html index.html`.
-3. Copies the result to `frontend/index.html` and `frontend/public/globetrotter-passport-index.html`.
-4. Commits and pushes the three rebuilt files (message includes `[skip ci]` so it does not loop).
+2. Runs `node build.cjs`.
+3. Commits and pushes `frontend/index.html` (message includes `[skip ci]` so it does not loop).
 
 After the Action finishes, Vercel picks up the new commit and deploys the full app.
 
@@ -38,11 +40,8 @@ After the Action finishes, Vercel picks up the new commit and deploys the full a
 ## Manual rebuild (local or Codespace)
 
 ```bash
-cd restyle
-python patch.py original-index.html index.html
-cp index.html ../frontend/index.html
-cp index.html ../frontend/public/globetrotter-passport-index.html
-git add restyle/index.html frontend/index.html frontend/public/globetrotter-passport-index.html
+node build.cjs
+git add frontend/index.html
 git commit -m "chore: rebuild passport index.html"
 git push
 ```
@@ -52,8 +51,8 @@ git push
 ## Important rules
 
 1. **Never commit a placeholder** for `restyle/chapters.js` or `restyle/views.js`. The Action will refuse to rebuild if those files look empty or contain the word `PLACEHOLDER`.
-2. **Source of truth for story and UI** is the files under `restyle/`. The three `index.html` files are generated outputs.
-3. **Order in `patch.py` matters**: `chapters.js` must load after `views.js` so it can wrap `vToday` and `storyArchive`.
+2. **Source of truth for story and UI** is the files under `restyle/`. `frontend/index.html` is a generated output.
+3. **Order in `patch.py` matters**: `story.js`, then `views.js`, then `chapters.js` (it wraps `vToday`, `vCasebook` and `storyArchive`).
 4. **Story Focus actions** (`sfok`, `sfnay`) and chapter actions (`chok`, `fire`, `fireok`, `dnok`) must stay wired in the `act()` replacement inside `patch.py`.
 
 ---
@@ -75,7 +74,7 @@ Then edit `restyle/chapters.js` (and related files), push to `main`, and let the
   - https://audhdpassport-owid.vercel.app
   - https://audhdpassport.vercel.app
 - Zero-dependency static build configured via `vercel.json` with `framework: null`, `buildCommand: node build.cjs`, and `outputDirectory: dist`.
-- `build.cjs` assembles `dist/` with `index.html` and public assets (`manifest.webmanifest`, `sw.js`, icons) at the root, running `restyle/patch.py` automatically as a safety check when Python is available.
+- `build.cjs` rebuilds `frontend/index.html`, then assembles `dist/` with `index.html`, the downloadable `globetrotter-passport-index.html` copy and the public assets (`manifest.webmanifest`, `sw.js`, icons).
 - Works consistently whether Vercel's root directory is set to `.` or `frontend/`.
 
 ---

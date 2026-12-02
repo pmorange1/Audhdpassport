@@ -599,3 +599,5 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 /* postcard taller than the screen: start at the top and scroll, never clip it */
 #pcard{place-items:start center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #pcard .pc{margin:auto}
+
+#splash.out{pointer-events:none}

@@ -45,20 +45,19 @@ jobs:
           fi
           echo "Source files look valid."
 
-      - name: Rebuild index.html
-        run: |
-          cd restyle
-          python patch.py original-index.html index.html
-          cp index.html ../frontend/index.html
-          cp index.html ../frontend/public/globetrotter-passport-index.html
-          cp index.html ../index.html
-          echo "Rebuilt size: $(wc -c < index.html) bytes"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-      - name: Commit and push rebuilt files
+      - name: Rebuild frontend/index.html
+        run: node build.cjs
+
+      - name: Commit and push rebuilt file
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add restyle/index.html frontend/index.html frontend/public/globetrotter-passport-index.html index.html
+          git add frontend/index.html
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

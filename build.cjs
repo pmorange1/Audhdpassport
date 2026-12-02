@@ -1,52 +1,39 @@
+// One build for Vercel, the GitHub Action and the preview.
+// restyle/patch.py stitches the sources, restyle/slim.js strips comments/whitespace (AST-verified),
+// the result is written to frontend/index.html, then dist/ is assembled from it plus frontend/public.
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const cwd = process.cwd();
 const isFrontendDir = fs.existsSync(path.join(cwd, 'index.html')) && fs.existsSync(path.join(cwd, 'public'));
 const repoRoot = isFrontendDir ? path.resolve(cwd, '..') : cwd;
-const frontendDir = isFrontendDir ? cwd : path.join(cwd, 'frontend');
-
-// Safety rebuild: stitch restyle sources if python3 is present
+const frontendDir = path.join(repoRoot, 'frontend');
 const restyleDir = path.join(repoRoot, 'restyle');
-if (fs.existsSync(path.join(restyleDir, 'patch.py'))) {
+const page = path.join(frontendDir, 'index.html');
+
+try {
+  const tmp = path.join(os.tmpdir(), 'gp-build.html');
+  execFileSync('python3', ['patch.py', 'original-index.html', tmp], { cwd: restyleDir, stdio: 'inherit' });
   try {
-    console.log('Running restyle/patch.py build safety net...');
-    execSync('python3 patch.py original-index.html index.html', { cwd: restyleDir, stdio: 'inherit' });
-    const rebuilt = path.join(restyleDir, 'index.html');
-    if (fs.existsSync(rebuilt)) {
-      fs.copyFileSync(rebuilt, path.join(frontendDir, 'index.html'));
-      const rootHtml = path.join(repoRoot, 'index.html');
-      if (fs.existsSync(rootHtml)) {
-        fs.copyFileSync(rebuilt, rootHtml);
-      }
-    }
+    execFileSync(process.execPath, ['--expose-internals', 'slim.js', tmp, page], { cwd: restyleDir, stdio: 'inherit' });
   } catch (err) {
-    console.log('restyle/patch.py skipped or not needed, using existing index.html');
+    console.log('slim.js unavailable, using the unslimmed build');
+    fs.copyFileSync(tmp, page);
   }
+} catch (err) {
+  console.log('python3 not available, serving the committed frontend/index.html');
 }
 
-const distDirs = [
-  path.join(cwd, 'dist'),
-  path.join(frontendDir, 'dist')
-];
-
-for (const dist of distDirs) {
-  fs.mkdirSync(dist, { recursive: true });
-
-  const srcHtml = path.join(frontendDir, 'index.html');
-  if (fs.existsSync(srcHtml)) {
-    fs.copyFileSync(srcHtml, path.join(dist, 'index.html'));
-  }
-
-  const publicDir = path.join(frontendDir, 'public');
-  if (fs.existsSync(publicDir)) {
-    for (const file of fs.readdirSync(publicDir)) {
-      const srcFile = path.join(publicDir, file);
-      if (fs.statSync(srcFile).isFile()) {
-        fs.copyFileSync(srcFile, path.join(dist, file));
-      }
-    }
-  }
-  console.log(`Prepared production build in ${dist} (${fs.readdirSync(dist).length} files)`);
+const dist = path.join(cwd, 'dist');
+fs.rmSync(dist, { recursive: true, force: true });
+fs.mkdirSync(dist, { recursive: true });
+fs.copyFileSync(page, path.join(dist, 'index.html'));
+fs.copyFileSync(page, path.join(dist, 'globetrotter-passport-index.html'));
+const publicDir = path.join(frontendDir, 'public');
+for (const file of fs.readdirSync(publicDir)) {
+  const src = path.join(publicDir, file);
+  if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(dist, file));
 }
+console.log(`Prepared production build in ${dist} (${fs.readdirSync(dist).length} files)`);

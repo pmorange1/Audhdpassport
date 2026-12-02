@@ -19,7 +19,7 @@ vCharter=function(){var T=[["stamps","Stamps"],["coll","Collection"],["visas","V
 var _vHob=vHobbies;
 vHobbies=function(){if(hbTab==="treats")return _vHob();
  var tot=0;HOB.forEach(function(h){tot+=S.xp[h.id]||0});var nx=RW.filter(function(r){return!S.claimed[r[0]]&&!isPeople(r)})[0],b=bal();
- var h='<h1 class="ptitle hb-t">Hobby hub</h1><p class="sub hb-s">Every 60 minutes earns a Stamp. Time also moves you round the world.</p>';
+ var h='<h1 class="ptitle hb-t">Hobby hub</h1><p class="sub hb-s">Every 60 minutes earns a Mark. Time also moves you round the world.</p>';
  h+='<div class="hbbal" data-testid="hobby-balance-card"><span class="hb-gem" data-n="'+b+'" data-testid="hobby-balance">'+b+'</span><div><b>'+b+' Mark'+(b===1?"":"s")+' to spend</b><small>'+hm(tot)+' logged in total'+(nx?' · '+(b>=nx[0]?'a treat is ready':(nx[0]-b)+' to the next treat'):'')+'</small><div class="hb-bar"><i style="width:'+(nx?Math.min(100,b/nx[0]*100):100)+'%"></i></div></div><button class="hb-shop" data-a="hb" data-id="treats" data-testid="hobby-treat-shop">Treats</button></div>';
  h+='<div class="hbl">'+HOB.map(function(a){var x=S.xp[a.id]||0,hrs=x/60,dn=a.obj?a.obj.filter(function(o){return hrs>=o.h}).length:0,tt=a.obj?a.obj.length:0,cur=objCurrent(a),op=HBX===a.id,run=S.timer&&S.timer.id===a.id;
   var st=(x?hm(x).replace(/^0h /,""):"Not started")+(cur&&!cur.done?' · '+Math.max(0,Math.ceil((cur.task.h-hrs)*60))+'m to step '+cur.step:'');
@@ -275,44 +275,3 @@ function tourShot(k){var S2={
  book:'<div class="tmk-book">'+coverSvg(0,false)+'<span><small>BOOK 1 OF 14</small><b>The Envelope</b><i><i style="width:35%"></i></i></span></div>',
  calm:'<div class="tmk-calm"><em>5 min</em><em>Calm options</em><em>Simple mode</em><em>Family weekend</em></div>'};return'<div class="tmk" aria-hidden="true">'+(S2[k]||"")+'</div>'}
 tourHtml=function(st){var n=TX.length;return'<div class="pg tour2" data-testid="tour-step-'+(st+1)+'"><small>Step '+(st+1)+' of '+n+'</small><div class="mini" style="--c:var(--orange);margin:6px 0 12px"><i style="width:'+Math.round((st+1)/n*100)+'%"></i></div>'+tourShot(TX[st][2])+'<h3>'+esc(TX[st][0])+'</h3><p>'+esc(TX[st][1])+'</p><button class="btn" style="min-height:46px" data-i="next" data-testid="tour-next">'+(st<n-1?"Next":"Start walking")+'</button>'+(st?'<button class="link" data-i="back" data-testid="tour-back">Back</button>':'')+'<button class="link" data-i="skip" data-testid="tour-skip">Skip</button></div>'};
-
-/* ---- Chapters, Campfires, Roadside notes: cards on Today, entries in Story so far ---- */
-function chDay(){return new Date().toISOString().slice(0,10)}
-function chDoy(){var d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)}
-function chBtn(a,id,label,tid){return '<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="'+a+'" data-id="'+id+'" data-testid="'+tid+'">'+label+'</button>'}
-
-function chCards(){
- var i=where(S.km),k=bookOf(i),L=lapN(),o="",j,n,key,f;
- S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
- if(CHAP[k]){for(j=0;j<CHAP[k].length;j++){key=L+":"+k+":"+j;
-  if(i>=CHAP[k][j][0]&&!S.chSeen[key]){
-   o+='<div class="vgoal th-n" style="--c:#e8b86b" data-testid="today-chapter"><b>Book '+(k+1)+' · '+esc(BOOKS[k].t)+' · '+(j+1)+' of '+CHAP[k].length+'</b>'+esc(CHAP[k][j][1])+chBtn("chok",key,"Keep reading","today-chapter-keep")+'</div>';
-   break}}}
- if(FIRE[k]){for(n=0;n<FIRE[k].length&&!o;n++){var F=FIRE[k][n];key=L+":"+k+":"+n;f=S.fire[key];
-  if(i>=F.at&&!(f&&f.d)){
-   if(!f)o+='<div class="vgoal th-n" style="--c:#ff9d5c" data-testid="today-campfire"><b>Campfire · Book '+(k+1)+'</b>'+esc(F.q)+chBtn("fire",key+"|0",esc(F.a[0]),"today-campfire-a")+chBtn("fire",key+"|1",esc(F.b[0]),"today-campfire-b")+'</div>';
-   else{var R=F[f.c?"b":"a"];o+='<div class="vgoal th-n" style="--c:#ff9d5c" data-testid="today-campfire-result"><b>Campfire · '+esc(R[0])+'</b>'+esc(R[1])+chBtn("fireok",key,"Keep it","today-campfire-keep")+'</div>'}}}}
- if(!o&&!S.dnSeen[chDay()])o+='<div class="vgoal th-n" style="--c:#9aa6b8" data-testid="today-roadside">'+esc(DAILY[chDoy()%DAILY.length])+chBtn("dnok",chDay(),"Got it","today-roadside-keep")+'</div>';
- return o}
-
-function chAct(a,id){
- S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
- if(a==="chok")S.chSeen[id]=1;
- else if(a==="dnok")S.dnSeen[id]=1;
- else if(a==="fire"){var p=id.split("|");S.fire[p[0]]={c:+p[1]}}
- else if(a==="fireok"){S.fire[id]=S.fire[id]||{c:0};S.fire[id].d=1}
- save();render()}
-
-var _vTC=vToday;
-vToday=function(){var o=_vTC(),c="";if(S.fiveMin)return o;try{c=chCards()}catch(e){}
- if(!c)return o;var ix=o.indexOf('<div class="eh">');return ix<0?c+o:o.slice(0,ix)+c+o.slice(ix)};
-
-/* ---- Story so far: chapters and answered Campfires slot in beside the stop they belong to ---- */
-var _saC=storyArchive;
-storyArchive=function(){var h=_saC();
- try{var i=where(S.km),L=lapN(),ins={};
-  CHAP.forEach(function(arr,bk){arr.forEach(function(c){if(c[0]<=i)(ins[c[0]]=ins[c[0]]||[]).unshift('<div class="sar-t"><small>Chapter · '+esc(BOOKS[bk].t)+'</small>'+esc(c[1])+'</div>')})});
-  FIRE.forEach(function(arr,bk){arr.forEach(function(F,n){var s=(S.fire||{})[L+":"+bk+":"+n];if(F.at<=i&&s){var R=F[s.c?"b":"a"];(ins[F.at]=ins[F.at]||[]).unshift('<div class="sar-t"><small>Campfire · '+esc(R[0])+'</small>'+esc(R[1])+'</div>')}})});
-  Object.keys(ins).forEach(function(at){var p=h.indexOf('data-testid="story-archive-'+at+'"');if(p<0)return;var q=h.lastIndexOf('<div class="sar-i',p);if(q<0)return;h=h.slice(0,q)+ins[at].join("")+h.slice(q)})
- }catch(e){}
- return h};

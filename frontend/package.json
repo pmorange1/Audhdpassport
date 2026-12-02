@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Globetrotter Passport frontend production build",
   "scripts": {
-    "build": "node build.cjs"
+    "build": "node build.cjs",
+    "start": "node build.cjs && node serve.cjs"
   }
 }
