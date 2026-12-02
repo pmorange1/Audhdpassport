@@ -5,11 +5,12 @@
  * 8. Fold visas/badges from primary Passport tabs; strengthen Simple mode (without removing Casebook)
  * + Restore Casebook access from Journey book card + never-blank fallback
  * + Protect main render so any view error shows a recovery panel instead of a blank screen
+ * + CRITICAL: no regex containing </div (was causing SyntaxError and blank app)
  */
 (function () {
   "use strict";
 
-  /* ---------- 3. Streak → quiet “days this month” ---------- */
+  /* ---------- 3. Streak → quiet days this month ---------- */
   function monthKey() {
     var d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
@@ -45,14 +46,21 @@
       var n = daysThisMonth();
       out = stripStreakHtml(out);
       if (n > 0 && out.indexOf("days practiced this month") < 0) {
-        out = out.replace(
-          /(<h1 class="ptitle hb-t">Hobby hub<\/h1><p class="sub hb-s">[^<]*<\/p>)/,
-          "$1<p class=\"sub\" data-testid=\"hobby-month-days\">" +
-            n +
-            " day" +
-            (n === 1 ? "" : "s") +
-            " practiced this month. No streaks.</p>"
-        );
+        var needle = '<h1 class="ptitle hb-t">Hobby hub</h1>';
+        var pos = out.indexOf(needle);
+        if (pos >= 0) {
+          var insertAt = out.indexOf("</p>", pos);
+          if (insertAt > 0) {
+            out =
+              out.slice(0, insertAt + 4) +
+              '<p class="sub" data-testid="hobby-month-days">' +
+              n +
+              " day" +
+              (n === 1 ? "" : "s") +
+              " practiced this month. No streaks.</p>" +
+              out.slice(insertAt + 4);
+          }
+        }
       }
       return out;
     };
@@ -232,15 +240,19 @@
     bookCard = function () {
       try {
         var html = _bookCardOrig();
-        html = html.replace(
-          /(<div class="bkc-h")/,
-          '$1 data-a="view" data-id="casebook" role="button" tabindex="0" style="cursor:pointer"'
+        // String ops only — avoid regex with </div which breaks when injected
+        html = html.split('<div class="bkc-h"').join(
+          '<div class="bkc-h" data-a="view" data-id="casebook" role="button" tabindex="0" style="cursor:pointer"'
         );
         if (html.indexOf("Open Casebook") < 0 && html.indexOf("journey-open-casebook") < 0) {
-          html = html.replace(
-            /(</div></div>\s*<details class="bkc-q")/,
-            '<button class="btn" style="width:100%;margin:10px 0 4px;min-height:44px" data-a="view" data-id="casebook" data-testid="journey-open-casebook">Open Casebook</button>$1'
-          );
+          var marker = '<details class="bkc-q"';
+          var ix = html.indexOf(marker);
+          if (ix > 0) {
+            html =
+              html.slice(0, ix) +
+              '<button class="btn" style="width:100%;margin:10px 0 4px;min-height:44px" data-a="view" data-id="casebook" data-testid="journey-open-casebook">Open Casebook</button>' +
+              html.slice(ix);
+          }
         }
         return html;
       } catch (e) {
@@ -322,12 +334,11 @@
     };
   }
 
-  // 3. Stop auto-forcing Simple mode
   try {
     // no longer force S.simple = true
   } catch (e) {}
 
-  // 4. Protect the main view router so a broken view never blanks the whole app
+  // Protect main render so a broken view never blanks the whole app
   if (typeof render === "function") {
     var _renderOrig = render;
     render = function () {
