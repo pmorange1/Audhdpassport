@@ -42,6 +42,21 @@ src = src[:i0] + (
 # ---- helper functions (map card etc.) injected before render() --------------
 rep('function render(){syncOff();', JS + '\nfunction render(){syncOff();')
 
+# ---- render(): header text, sound icon, nav with More -----------------------
+rep('$("lvl").textContent=(nm?nm+" · ":"")+"Travel Rank "+lv+" · "+lname(lv);',
+    '$("rkl").textContent=(nm?nm+" · ":"")+"Rank "+lv;$("lvl").textContent=lname(lv);')
+rep('$("mbtn").innerHTML=S.muted?"&#128263;":"&#128266;";',
+    '$("mbtn").innerHTML=\'<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 4V6L7 10z"/>\'+(S.muted?\'<path d="M16 9l5 6M21 9l-5 6"/>\':\'<path d="M15.5 9.5a3.5 3.5 0 010 5M18 7a7 7 0 010 10"/>\')+\'</svg>\';')
+rep('$("nav").innerHTML=[["today","Today"],["journey","Journey"],["charter","Passport"],["casebook","Casebook"],["hobbies","Hobbies"]].map(function(n){return\'<button data-a="view" data-id="\'+n[0]+\'"\'+(V===n[0]?\' aria-current="page"\':\'\')+\'>',
+    '$("nav").innerHTML=[["today","Today"],["journey","Journey"],["charter","Passport"],["casebook","Casebook"],["hobbies","Hobbies"],["settings","More"]].map(function(n){var cur=V===n[0]||(n[0]==="settings"&&MOREV.indexOf(V)>-1);return\'<button data-a="view" data-id="\'+n[0]+\'" data-testid="nav-tab-\'+n[1].toLowerCase()+\'"\'+(cur?\' aria-current="page"\':\'\')+\'>')
+rep("var IC={casebook:", "var IC={settings:'<rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.6\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.6\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.6\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.6\"/>',casebook:")
+rep("today:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>',journey:'<path d=\"M12 21s-6-5.6-6-10a6 6 0 0112 0c0 4.4-6 10-6 10z\"/><circle cx=\"12\" cy=\"11\" r=\"2\"/>',hobbies:'<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>'",
+    "today:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>',journey:'<circle cx=\"12\" cy=\"8.5\" r=\"3.5\"/><path d=\"M12 21s-6-5.2-6-9.5\"/><path d=\"M12 21s6-5.2 6-9.5\"/><path d=\"M5 21h14\"/>',hobbies:'<path d=\"M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6z\"/><path d=\"M18 3v4M16 5h4\"/><circle cx=\"18\" cy=\"18\" r=\"1.6\"/>'")
+
+# ---- Today: map card replaces leg bar + hero --------------------------------
+rep(" try{h+=legProgressBar()}catch(e){}\n try{h+=arrivalNote()}catch(e){}\n h+=hero(pct);\n",
+    " try{h+=mapCard(\"t\")}catch(e){}\n try{h+=arrivalNote()}catch(e){}\n")
+
 # ---- streamlined views (overrides placed after the originals) -------------
 # Includes audit fixes.js + bookSeasons (events, puzzles, season card)
 VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js", "chapters.js", "bookSeasons.js", "fixes.js"))
