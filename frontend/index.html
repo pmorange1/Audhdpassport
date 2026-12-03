@@ -1363,7 +1363,7 @@ if(t===4)return{kind:"observe",title:"Field observe",html:"In "+q.n+", notice on
 return{kind:"landmark",title:"Landmark beat",html:MON[q.c]?("Stay with "+MON[q.c][0]+". "+MON[q.c][1]):("Name one structure or shoreline in "+cn+" for yourself.")};
 }
 function stopBeatHtml(j){var b=stopBeat(j),col=b.kind==="puzzle"?"var(--gem)":b.kind==="mystery"?"var(--amber)":b.kind==="event"?"var(--gold)":"var(--tier)";var note=beatOf(j)?'<small style="display:block;margin-top:4px;color:var(--mute)">Chapter text is on this postcard.</small>':'';return'<div class="vgoal" style="--c:'+col+'"><b>'+b.title+'</b>'+b.html+note+'</div>'}
-function postcard(q,after){if(!q)return;pcName=q.n;var j=STOPS.indexOf(q),st=story(j),as=assign(q),c=S.cards[q.n]||(S.cards[q.n]={d:"",note:""}),fa=S.fa[q.n];sfx("thud");if(!(S.arr||(S.arr={}))[q.n]){S.arr[q.n]=1;if(isKeyStop(STOPS.indexOf(q)))gainTok(1);fragFile(STOPS.indexOf(q))}ov("pcard","Postcard from "+q.n,'<div class="pc"><button class="pc-close" data-i="ok" aria-label="Close postcard" type="button">&times;</button><span class="pc-stamp">STAMPED</span>'+scene(q.c,legOf(j))+'<div class="pc-top">'+face(st.w)+'<div><b>'+esc(CH[st.w][0])+'</b><small>'+esc(CH[st.w][1])+'</small></div></div><div class="pc-meta">'+flag(q.c)+' <b>'+esc(q.n)+'</b> <small>'+esc(c.d||"")+' · '+(st.kind==="case"?"Thread: "+THR[st.thr][0]:"The Loop")+'</small></div><p class="pc-eb">Dispatch</p><div class="pc-story"><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p></div><details class="more pc-more"><summary>About this location</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Field Assignment</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '+as.t+'</b>'+as.txt+(as.ans?'<details class="more"><summary>Reveal the answer</summary>'+as.ans+'</details>':'')+'<textarea class="inp" id="fa-note" rows="2" maxlength="160" aria-label="Assignment note" placeholder="Your note">'+esc(fa?fa.note:"")+'</textarea><button class="btn" data-i="fa"'+(fa?" disabled":"")+'>'+(fa?"Done":"Complete, +1 Clue")+'</button></div>'+((fragHtml(q)||echoHtml(q)||ask(q,st))?'<p class="pc-eb">Clues &amp; Inquiries</p>'+fragHtml(q)+echoHtml(q)+ask(q,st):"")+'<details class="more pc-more" style="margin-top:4px"><summary>Personal note &amp; photo (optional)</summary><img id="pc-img" class="pc-img" alt="Your photo"><label class="fl2" style="margin-top:8px">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2" style="margin-top:8px">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>',function(i,el){if(i.length===2&&i.charAt(0)==="q"){askPick(q,st,+i.charAt(1),el);return}if(i==="speak"){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(CH[st.w][0]+" says. "+st.text.replace(/<[^>]+>/g,"")))}catch(e){}return}if(i==="fa"){if(!S.fa[q.n]){var f2=$("fa-note");S.fa[q.n]={d:today(),note:f2?f2.value.trim():""};gainTok(1);sfx("thud");save();var fb=el.querySelector('[data-i="fa"]');if(fb){fb.disabled=true;fb.textContent="Done"}say("Assignment complete.")}return}var n=$("pc-note");if(n){c.note=n.value.trim();save()}try{speechSynthesis.cancel()}catch(e){}el.close();if(after)after()});idb("get",q.n,null,function(u){var im=$("pc-img");if(u&&im){im.src=u;im.style.display="block"}})}
+function postcard(q,after){if(!q)return;pcName=q.n;var j=STOPS.indexOf(q),st=story(j),as=assign(q),c=S.cards[q.n]||(S.cards[q.n]={d:"",note:""}),fa=S.fa[q.n];sfx("thud");if(!(S.arr||(S.arr={}))[q.n]){S.arr[q.n]=1;if(isKeyStop(STOPS.indexOf(q)))gainTok(1);fragFile(STOPS.indexOf(q))}ov("pcard","Postcard from "+q.n,'<div class="pc"><span class="pc-stamp">STAMPED</span>'+scene(q.c,legOf(j))+'<div class="pc-top">'+face(st.w)+'<div><b>'+esc(CH[st.w][0])+'</b><small>'+esc(CH[st.w][1])+'</small></div></div><small>'+flag(q.c)+' '+esc(q.n)+' '+esc(c.d||"")+', on the loop · '+(st.kind==="case"?"case beat, thread: "+THR[st.thr][0]:"atmosphere")+'</small><p class="pc-eb">Read</p><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p><details class="more pc-more"><summary>About this place</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Do this</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '+as.t+'</b>'+as.txt+(as.ans?'<details class="more"><summary>Reveal the answer</summary>'+as.ans+'</details>':'')+'<textarea class="inp" id="fa-note" rows="2" maxlength="160" aria-label="Assignment note" placeholder="Your note">'+esc(fa?fa.note:"")+'</textarea><button class="btn" data-i="fa"'+(fa?" disabled":"")+'>'+(fa?"Done":"Complete, +1 Clue")+'</button></div><p class="pc-eb">Clues</p>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<p class="pc-eb">Keep</p><img id="pc-img" class="pc-img" alt="Your photo"><details class="more pc-more"><summary>Make it yours (optional)</summary><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>',function(i,el){if(i.length===2&&i.charAt(0)==="q"){askPick(q,st,+i.charAt(1),el);return}if(i==="speak"){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(CH[st.w][0]+" says. "+st.text.replace(/<[^>]+>/g,"")))}catch(e){}return}if(i==="fa"){if(!S.fa[q.n]){var f2=$("fa-note");S.fa[q.n]={d:today(),note:f2?f2.value.trim():""};gainTok(1);sfx("thud");save();var fb=el.querySelector('[data-i="fa"]');if(fb){fb.disabled=true;fb.textContent="Done"}say("Assignment complete.")}return}var n=$("pc-note");if(n){c.note=n.value.trim();save()}try{speechSynthesis.cancel()}catch(e){}el.close();if(after)after()});idb("get",q.n,null,function(u){var im=$("pc-img");if(u&&im){im.src=u;im.style.display="block"}})}
 function legDone(l,q){var g=LEGS[l],st=g[1],n=Math.min(st.length,10),d="",i,c="";for(i=0;i<n;i++){var x=24+i*(272/Math.max(1,n-1)),y=70+22*Math.sin(i*1.3);d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);c+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" class="lgd" style="animation-delay:'+(.15*i+.2).toFixed(2)+'s"/>'}sfx("chime");ov("legdone","Leg complete",'<div class="pg"><small>Leg '+(l+1)+' of '+LEGS.length+' complete</small><h3>'+esc(g[0].replace(/^Leg \d+: /,""))+'</h3><svg viewBox="0 0 320 120" class="lgmap" aria-hidden="true"><path d="'+d+'" class="lgp" pathLength="1"/>'+c+'</svg><p>'+st.length+' stops stamped on this leg.</p><button class="btn" data-i="go">Continue</button></div>',function(k,el){el.close();theory(l,q)})}
 function showLanding(){if(S.timer||!$("modal").hidden||$("intro")||$("landing")||$("pcard")||$("legdone")||$("layover"))return;var dn=Object.keys(S.done).length,mi=S.hlog.reduce(function(a,l){return a+(l.m||0)},0),nx=DL(S.tier).filter(function(d){return!S.done[d.id]})[0]||DL(S.tier)[0];sfx("chime");ov("landing","Safe landing",'<div class="pg"><small>Touchdown</small><h3>Safe landing</h3><p>'+nf(S.tkm)+' km today, '+dn+' tasks done, '+hm(mi)+' of hobbies.</p><div class="lstamp">LANDED</div><p>Tomorrow starts with: <b>'+(nx?nx.n:"a fresh page")+'</b>.</p><button class="btn" data-i="go">Good night</button></div>',function(k,el){S.landDay=today();save();el.close()})}
 function chk(){if(!S.cfg||S.intro===false)return;if(S.introDay!==today()&&!$("intro"))showIntro();else if(S.introDay===today()&&!S.tourDone&&!$("tour")&&!$("prologue")&&!$("intro"))showTour();else if(S.introDay===today()&&S.tourDone&&!S.prologueDone&&!$("prologue")&&!$("intro"))showPrologue();else if(S.introDay===today()&&S.landDay!==today()&&new Date().getHours()>=CUR())showLanding()}
@@ -2140,7 +2140,6 @@ var rsy=window.scrollY,rfo=document.activeElement,rfk=rfo&&rfo.dataset&&rfo.data
 if(V==="reports")$("app").innerHTML+='<div class="foot"><button class="btn" data-a="view" data-id="charter">View Passport &amp; Settings</button></div>';
 $("nav").innerHTML=[["today","Today"],["journey","Journey"],["charter","Passport"],["casebook","Casebook"],["hobbies","Hobbies"],["settings","More"]].map(function(n){var cur=V===n[0]||(n[0]==="settings"&&MOREV.indexOf(V)>-1);return'<button data-a="view" data-id="'+n[0]+'" data-testid="nav-tab-'+n[1].toLowerCase()+'"'+(cur?' aria-current="page"':'')+'><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span>'+(n[0]==="casebook"?(actionCount()>0?'<i class="ndot"></i>':(S.cbSeen!==cbKey()?'<i class="ndot"></i>':"")):"")+'</button>'}).join("")}
 function act(a,id,x,el){roll();
-if(a==="caseletter"){openCaseLetter();return}
 if(a==="chok"||a==="fire"||a==="fireok"||a==="dnok"||a==="sfok"||a==="sfnay"){chAct(a,id);return}
 if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}
 if(a==="ppleg"){PPLEG=+id;render();return}
@@ -3176,7 +3175,7 @@ var CHAP=[
 [176,"Lucía puts the kettle on at once. The light out at sea has answered Yuki again, spelled in a scarf. The pigeon is smug. Kofi writes down the time of the message in his notebook: 6:07."],
 [178,"Sef writes a lullaby with every note in it, at last, and plays it very softly to the sea. A wave arrives on the beat. Nobody says a word, because words would be the wrong size."],
 [179,"The stone faces look out to sea. Tomas asks if they are watching. 'No,' says Lucía. 'They are waiting. It is different.' When the hour ends, nobody wants to be first to speak."]],
-[[176,"Priya's receiver catches the same four notes that Sef has been carrying for months. She does not tell him at once. She lets the sound sit in the room until he looks up and says, very quietly, 'I know.'"],
+[[180,"Priya's receiver catches the same four notes that Sef has been carrying for months. She does not tell him at once. She lets the sound sit in the room until he looks up and says, very quietly, 'I know.'"],
 [180,"The route turns, and the air changes with it. In Santiago Tomas looks at the map and says, 'The Americas are the long way home,' and smiles. Nobody has the heart to tell him he is holding it upside down."],
 [181,"Kofi dances. Very carefully, but he dances. Lucía times the steps for him; Yuki counts them out like a lighthouse. At the edge of the floor a grey coat nods along, a beat late. When the music stops it is gone, and a single biscuit is left on the table."],
 [182,"Rain, then sun, then rain. Lucía hangs damp socks along the bus window like bunting. The driver pretends not to notice. He is smiling."],
@@ -3331,8 +3330,9 @@ var DAILY=[
 "Roadside note: a single gold star appeared on a grey notice overnight. Nobody claims it. Everyone smiles.",
 "Roadside note: if this is the last note you read today, the crew would like you to know the kettle is on."
 ];
-function chDay(){return new Date().toISOString().slice(0,10)}
-function chDoy(){var d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)}
+function chDay(){return today()}
+function chDoy(){return Math.floor(dayN(today()))}
+var CH_FOCUS_MAX=2,CH_FOCUS_MID=false;
 function chBtn(a,id,label,tid){return '<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="'+a+'" data-id="'+id+'" data-testid="'+tid+'">'+label+'</button>'}
 function chHasUnreadStory(i,k,L){
 S.chSeen=S.chSeen||{};S.fire=S.fire||{};
@@ -3349,7 +3349,7 @@ var tier=(S.tier||"").toLowerCase();
 var quiet=!S.storyDay||((new Date(chDay())-new Date(S.storyDay))/864e5)>=3;
 var mid=false;
 try{var B=BOOKS[k];if(B){var span=B.b-B.a+1;mid=i>=B.a+Math.floor(span*0.35)&&i<=B.a+Math.floor(span*0.8)}}catch(e){}
-if(tier==="red"||quiet||mid){
+if(tier==="red"||quiet||(CH_FOCUS_MID&&mid)){
 return '<div class="vgoal th-n" style="--c:#9ad08a" data-testid="today-story-focus"><b>Story focus</b>Stay with the story today. No walking required. The crew will meet you where you are.'+chBtn("sfok",chDay(),"Yes — stay with the story","today-story-focus-yes")+chBtn("sfnay",chDay(),"Not today","today-story-focus-no")+'</div>';
 }
 return "";
@@ -3363,7 +3363,7 @@ function chCards(){
 chMigrate();
 var i=where(S.km),k=bookOf(i),L=lapN(),o="",j,n,key,f;
 S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
-var focus=S.storyFocus===chDay();
+var focus=S.storyFocus===chDay()&&(S.focusUsed||0)<CH_FOCUS_MAX;
 if(CHAP[k]){for(j=0;j<CHAP[k].length;j++){key=L+":"+k+":"+j;
 if((i>=CHAP[k][j][0]||focus)&&!S.chSeen[key]){
 o+='<div class="vgoal th-n" style="--c:#e8b86b" data-testid="today-chapter"><b>Book '+(k+1)+' · '+esc(BOOKS[k].t)+' · '+(j+1)+' of '+CHAP[k].length+(focus?' · Story focus':'')+'</b>'+esc(CHAP[k][j][1])+chBtn("chok",key,"Keep reading","today-chapter-keep")+'</div>';
@@ -3376,13 +3376,14 @@ if(!o&&!S.dnSeen[chDay()])o+='<div class="vgoal th-n" style="--c:#9aa6b8" data-t
 if(!o)o=chFocusOffer();
 else if(!S.storyFocus){var fo=chFocusOffer();if(fo)o=fo+o;}
 return o}
+function chFocusCount(key,kind){try{if(S.storyFocus!==chDay())return;var p=key.split(":"),k=+p[1],n=+p[2],at=kind==="c"?CHAP[k][n][0]:FIRE[k][n].at;if(at>where(S.km))S.focusUsed=(S.focusUsed||0)+1}catch(e){}}
 function chAct(a,id){
 S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
-if(a==="chok"){S.chSeen[id]=1;S.storyDay=chDay();chNoticeFromChapter(id)}
+if(a==="chok"){chFocusCount(id,"c");S.chSeen[id]=1;S.storyDay=chDay();chNoticeFromChapter(id)}
 else if(a==="dnok")S.dnSeen[id]=1;
 else if(a==="fire"){var p=id.split("|");S.fire[p[0]]={c:+p[1]}}
-else if(a==="fireok"){S.fire[id]=S.fire[id]||{c:0};S.fire[id].d=1;S.storyDay=chDay()}
-else if(a==="sfok"){S.storyFocus=id;S.lastFocus=id;S.storyDay=chDay()}
+else if(a==="fireok"){chFocusCount(id,"f");S.fire[id]=S.fire[id]||{c:0};S.fire[id].d=1;S.storyDay=chDay()}
+else if(a==="sfok"){S.storyFocus=id;S.lastFocus=id;S.focusUsed=0;S.storyDay=chDay()}
 else if(a==="sfnay"){S.lastFocus=id}
 save();render()}
 function chNoticeFromChapter(key){
