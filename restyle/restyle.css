@@ -602,3 +602,8 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 /* postcard text on cream: muted text must stay readable (was 2.0:1, now 5.7:1) */
 .pc{--mute:#46586a}
 .pc-eb{color:var(--mute)}
+
+#splash.out{pointer-events:none}
+.bkc-nx{margin:0;padding:0 16px 12px;font-size:13px;color:var(--gold,#e8b86b);display:flex;gap:6px;align-items:center}
+.bkc-nx::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.tpill.hb-undo{background:transparent;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);opacity:.85}

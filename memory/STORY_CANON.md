@@ -1,5 +1,5 @@
 # Story canon (read before adding story)
-Source files: restyle/story.js (books, threads, moments, postcards, chapters, campfires, roadside notes).
+Source files: restyle/story.js (books, threads, moments, postcards, interludes) and restyle/chapters.js (chapters, campfires, roadside notes).
 Check any addition with the same rules the chapters were checked against.
 
 ## Rules
