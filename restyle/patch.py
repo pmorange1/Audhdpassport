@@ -129,7 +129,8 @@ rep(r"""CLF[l].split(" ")""", r"""CLFR[l].split(" ")""")
 rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
 
 # ---- streamlined views (overrides placed after the originals) -------------
-VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js"))
+# chapters + bookSeasons + fixes: story/events only; UI chrome stays in views/restyle
+VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js", "chapters.js", "bookSeasons.js", "fixes.js"))
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
 
 Path(sys.argv[2]).write_text(src, encoding="utf-8")
