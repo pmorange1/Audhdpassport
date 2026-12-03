@@ -16,25 +16,27 @@ All progress lives in `localStorage` on the device. There is no account and no s
 ## Repo layout
 
 ```
-restyle/
-  original-index.html   # base app (do not edit casually)
-  restyle.css           # visual system
-  restyle.js            # map / energy / up-next helpers
-  story.js              # books, moments, threads, postcards
-  views.js              # streamlined Today / Journey / Passport / Hobbies / Casebook
-  chapters.js           # chapters, campfires, roadside notes
-  fixes.js              # audit fixes (streak, clue ladder, people merge, simple mode)
-  patch.py              # stitches sources → build
-  slim.js               # optional minify
+restyle/                    # the app is built from these; frontend/index.html is generated
+  original-index.html       # base app (never edited by hand)
+  patch.py                  # stitches the modules into the base and applies base-app fixes (MODULES list at top)
+  slim.js                   # strips comments/whitespace and proves the code is unchanged
+  restyle.css  restyle.js   # visual system and UI helpers
+  story.js                  # story DATA: books, moments, threads, postcards, interludes
+  views.js                  # screen overrides (Today, Journey, Passport, Hobbies, Casebook, postcard)
+  chapters.js               # chapters, campfires, roadside notes, Story Focus, Casebook observations
+  bookSeasons.js            # per-book events and puzzles
+  fixes.js                  # audit fixes (clue ladder, streak, people merge, simple mode)
 frontend/
-  index.html            # built app (committed for deploy)
-  public/               # icons, manifest, service worker
-build.cjs               # production build → frontend/index.html + dist/
+  index.html                # built app (committed so Vercel works without Python)
+  public/                   # icons, manifest, service worker
+build.cjs                   # the one build: patch.py -> slim.js -> frontend/index.html -> dist/
 scripts/
-  check_continuity.py   # story place-name / canon guard
+  check_continuity.py       # story canon over all 222 stops
+  syntax.cjs                # syntax of every script
+  audit.js                  # collisions, undefined names, story routes in the built page
+  smoke.js                  # runs the built page in a stub browser: every screen, story flow, live fixes
 memory/
-  SPEC.md               # product behaviour
-  STORY_CANON.md        # continuity rules
+  SPEC.md  STORY_CANON.md   # product behaviour; continuity rules (read before adding story)
 ```
 
 ## Build
@@ -44,10 +46,11 @@ node build.cjs
 # runs restyle/patch.py, optional slim.js, writes frontend/index.html and dist/
 ```
 
-Continuity check (also run in CI):
+Checks (also run in CI before anything is committed):
 
 ```bash
-python3 scripts/check_continuity.py
+npm run check   # story continuity + syntax of every script
+npm test        # check + build + audit + smoke test of the built page
 ```
 
 ## Deploy

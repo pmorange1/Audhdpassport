@@ -13,17 +13,32 @@ const frontendDir = path.join(repoRoot, 'frontend');
 const restyleDir = path.join(repoRoot, 'restyle');
 const page = path.join(frontendDir, 'index.html');
 
+// Only a missing python3 may fall back to the committed page. Any other failure stops the build, so a
+// broken patch can never deploy a stale page while still reporting success.
+const tmp = path.join(os.tmpdir(), 'gp-build.html');
+let built = false;
 try {
-  const tmp = path.join(os.tmpdir(), 'gp-build.html');
   execFileSync('python3', ['patch.py', 'original-index.html', tmp], { cwd: restyleDir, stdio: 'inherit' });
+  built = true;
+} catch (err) {
+  if (err && err.code === 'ENOENT') {
+    console.log('python3 not available, serving the committed frontend/index.html');
+  } else {
+    console.error('BUILD FAILED: restyle/patch.py reported an error (see above). Nothing was deployed.');
+    process.exit(1);
+  }
+}
+if (built) {
   try {
     execFileSync(process.execPath, ['--expose-internals', 'slim.js', tmp, page], { cwd: restyleDir, stdio: 'inherit' });
   } catch (err) {
     console.log('slim.js unavailable, using the unslimmed build');
     fs.copyFileSync(tmp, page);
   }
-} catch (err) {
-  console.log('python3 not available, serving the committed frontend/index.html');
+}
+if (!fs.existsSync(page) || fs.statSync(page).size < 400000) {
+  console.error('BUILD FAILED: frontend/index.html is missing or too small to be the app.');
+  process.exit(1);
 }
 
 const dist = path.join(cwd, 'dist');

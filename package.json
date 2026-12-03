@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node build.cjs",
     "start": "node build.cjs && node frontend/serve.cjs",
-    "test": "python3 scripts/check_continuity.py && node --check restyle/*.js frontend/*.cjs build.cjs"
+    "check": "python3 scripts/check_continuity.py && node scripts/syntax.cjs",
+    "test": "npm run check && node build.cjs && node --expose-internals scripts/audit.js frontend/index.html && node scripts/smoke.js frontend/index.html"
   }
 }
