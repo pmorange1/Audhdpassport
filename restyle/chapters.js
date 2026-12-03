@@ -142,7 +142,7 @@ var CHAP=[
   [178,"Sef writes a lullaby with every note in it, at last, and plays it very softly to the sea. A wave arrives on the beat. Nobody says a word, because words would be the wrong size."],
   [179,"The stone faces look out to sea. Tomas asks if they are watching. 'No,' says Lucía. 'They are waiting. It is different.' When the hour ends, nobody wants to be first to speak."]],
  /* 12 · The Long Way Home (180-186) */
- [[176,"Priya's receiver catches the same four notes that Sef has been carrying for months. She does not tell him at once. She lets the sound sit in the room until he looks up and says, very quietly, 'I know.'"],
+ [[180,"Priya's receiver catches the same four notes that Sef has been carrying for months. She does not tell him at once. She lets the sound sit in the room until he looks up and says, very quietly, 'I know.'"],
   [180,"The route turns, and the air changes with it. In Santiago Tomas looks at the map and says, 'The Americas are the long way home,' and smiles. Nobody has the heart to tell him he is holding it upside down."],
   [181,"Kofi dances. Very carefully, but he dances. Lucía times the steps for him; Yuki counts them out like a lighthouse. At the edge of the floor a grey coat nods along, a beat late. When the music stops it is gone, and a single biscuit is left on the table."],
   [182,"Rain, then sun, then rain. Lucía hangs damp socks along the bus window like bunting. The driver pretends not to notice. He is smiling."],
@@ -304,8 +304,10 @@ var DAILY=[
 ];
 
 /* ---- helpers, state, cards, Story Focus, Casebook observations ---- */
-function chDay(){return new Date().toISOString().slice(0,10)}
-function chDoy(){var d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)}
+function chDay(){return today()}
+function chDoy(){return Math.floor(dayN(today()))}
+/* Story Focus limits (set CH_FOCUS_MID=true to offer it mid-book again) */
+var CH_FOCUS_MAX=2,CH_FOCUS_MID=false;
 function chBtn(a,id,label,tid){return '<button class="btn" style="width:100%;min-height:40px;margin-top:8px" data-a="'+a+'" data-id="'+id+'" data-testid="'+tid+'">'+label+'</button>'}
 
 /* Story Focus: optional extra narrative day with no km cost. S.storyFocus = "YYYY-MM-DD" while active. */
@@ -324,7 +326,7 @@ function chFocusOffer(){
   var quiet=!S.storyDay||((new Date(chDay())-new Date(S.storyDay))/864e5)>=3;
   var mid=false;
   try{var B=BOOKS[k];if(B){var span=B.b-B.a+1;mid=i>=B.a+Math.floor(span*0.35)&&i<=B.a+Math.floor(span*0.8)}}catch(e){}
-  if(tier==="red"||quiet||mid){
+  if(tier==="red"||quiet||(CH_FOCUS_MID&&mid)){
     return '<div class="vgoal th-n" style="--c:#9ad08a" data-testid="today-story-focus"><b>Story focus</b>Stay with the story today. No walking required. The crew will meet you where you are.'+chBtn("sfok",chDay(),"Yes — stay with the story","today-story-focus-yes")+chBtn("sfnay",chDay(),"Not today","today-story-focus-no")+'</div>';
   }
   return "";
@@ -342,7 +344,7 @@ function chCards(){
  var i=where(S.km),k=bookOf(i),L=lapN(),o="",j,n,key,f;
  S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
  // Story Focus can surface the next unseen chapter even if stop has not advanced
- var focus=S.storyFocus===chDay();
+ var focus=S.storyFocus===chDay()&&(S.focusUsed||0)<CH_FOCUS_MAX;
  if(CHAP[k]){for(j=0;j<CHAP[k].length;j++){key=L+":"+k+":"+j;
   if((i>=CHAP[k][j][0]||focus)&&!S.chSeen[key]){
    o+='<div class="vgoal th-n" style="--c:#e8b86b" data-testid="today-chapter"><b>Book '+(k+1)+' · '+esc(BOOKS[k].t)+' · '+(j+1)+' of '+CHAP[k].length+(focus?' · Story focus':'')+'</b>'+esc(CHAP[k][j][1])+chBtn("chok",key,"Keep reading","today-chapter-keep")+'</div>';
@@ -356,13 +358,15 @@ function chCards(){
  else if(!S.storyFocus){var fo=chFocusOffer();if(fo)o=fo+o;}
  return o}
 
+/* a chapter or campfire read ahead of the walker uses up one of the Story Focus allowance */
+function chFocusCount(key,kind){try{if(S.storyFocus!==chDay())return;var p=key.split(":"),k=+p[1],n=+p[2],at=kind==="c"?CHAP[k][n][0]:FIRE[k][n].at;if(at>where(S.km))S.focusUsed=(S.focusUsed||0)+1}catch(e){}}
 function chAct(a,id){
  S.chSeen=S.chSeen||{};S.fire=S.fire||{};S.dnSeen=S.dnSeen||{};
- if(a==="chok"){S.chSeen[id]=1;S.storyDay=chDay();chNoticeFromChapter(id)}
+ if(a==="chok"){chFocusCount(id,"c");S.chSeen[id]=1;S.storyDay=chDay();chNoticeFromChapter(id)}
  else if(a==="dnok")S.dnSeen[id]=1;
  else if(a==="fire"){var p=id.split("|");S.fire[p[0]]={c:+p[1]}}
- else if(a==="fireok"){S.fire[id]=S.fire[id]||{c:0};S.fire[id].d=1;S.storyDay=chDay()}
- else if(a==="sfok"){S.storyFocus=id;S.lastFocus=id;S.storyDay=chDay()}
+ else if(a==="fireok"){chFocusCount(id,"f");S.fire[id]=S.fire[id]||{c:0};S.fire[id].d=1;S.storyDay=chDay()}
+ else if(a==="sfok"){S.storyFocus=id;S.lastFocus=id;S.focusUsed=0;S.storyDay=chDay()}
  else if(a==="sfnay"){S.lastFocus=id}
  save();render()}
 
