@@ -599,8 +599,6 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 /* postcard taller than the screen: start at the top and scroll, never clip it */
 #pcard{place-items:start center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #pcard .pc{margin:auto}
-
-#splash.out{pointer-events:none}
-.bkc-nx{margin:0;padding:0 16px 12px;font-size:13px;color:var(--gold,#e8b86b);display:flex;gap:6px;align-items:center}
-.bkc-nx::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
-.tpill.hb-undo{background:transparent;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);opacity:.85}
+/* postcard text on cream: muted text must stay readable (was 2.0:1, now 5.7:1) */
+.pc{--mute:#46586a}
+.pc-eb{color:var(--mute)}

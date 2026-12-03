@@ -36,6 +36,8 @@ src = src[:i0] + (
     '<div class="chips"><span class="chip mk" id="cm" data-testid="hud-gems-chip"><i></i><b id="mks">0</b></span>'
     '<span class="chip km" id="ck" data-testid="hud-km-chip"><b id="kmv">0 km</b></span>'
     '<button class="mute-btn" id="mbtn" data-a="mute" title="Toggle sound" aria-label="Toggle sound" data-testid="hud-sound-button"></button>'
+    '<button class="mute-btn" data-a="view" data-id="settings" aria-label="Settings" data-testid="hud-settings-button">'
+    '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>'
     '</div></header>'
 ) + src[i1:]
 
@@ -106,7 +108,7 @@ openModal('<small class="eyb brand">Globetrotter Passport</small><h3 class="wl-t
 rep('function closeModal(){clearInterval(window._cd);', 'function closeModal(){$("modal").classList.remove("welcome");clearInterval(window._cd);')
 
 # ---- map zoom action (restyle) ---------------------------------------------
-rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="chok"||a==="fire"||a==="fireok"||a==="dnok"||a==="sfok"||a==="sfnay"){chAct(a,id);return}\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n if(a==="ppleg"){PPLEG=+id;render();return}\n if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}\n if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}\n if(a==="tmore"){TMOPEN=!TMOPEN;render();return}\n if(a==="jall"){JALL=!JALL;render();return}\n if(a==="momok"){S.momSeen=S.momSeen||{};S.momSeen[id]=1;save();render();return}\n if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}\n if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}\n if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}\n if(a==="thok"){S.thSeen=S.thSeen||{};S.thSeen[id]=1;sfx("thud");save();render();return}\n if(a==="celedit"){CELED=id;render();return}\n if(a==="celcancel"){CELED=null;delete CELIMG[id];render();return}\n if(a==="celdel"){S.celMem=S.celMem||{};delete S.celMem[id];CELED=null;save();render();return}\n if(a==="celsave"){celSave(id);return}\n if(a==="hardreset"){idbClear()}\n if(a==="apok"){S.apSeen=S.apSeen||{};S.apSeen[id]=1;sfx("thud");save();render();return}\n if(a==="prevok"){S.prevDone=S.prevDone||{};S.prevDone[id]=1;save();render();return}\n if(a==="intok"){if(S.intOn){var ik=S.intOn.l+":"+S.intOn.k;S.intUsed=S.intUsed||{};S.intUsed[ik]=(S.intUsed[ik]||0)+1}S.intOn=null;S.storyDay=today();save();render();return}\n if(a==="scrapbook"){scrapOpen(el);return}\n if(a==="scrapshare"){scrapShare(el);return}\n if(a==="scrapsend"){scrapSend();return}\n if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}\n')
+rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="chok"||a==="fire"||a==="fireok"||a==="dnok"){chAct(a,id);return}\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n if(a==="ppleg"){PPLEG=+id;render();return}\n if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}\n if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}\n if(a==="tmore"){TMOPEN=!TMOPEN;render();return}\n if(a==="jall"){JALL=!JALL;render();return}\n if(a==="momok"){S.momSeen=S.momSeen||{};S.momSeen[id]=1;save();render();return}\n if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}\n if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}\n if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}\n if(a==="thok"){S.thSeen=S.thSeen||{};S.thSeen[id]=1;sfx("thud");save();render();return}\n if(a==="celedit"){CELED=id;render();return}\n if(a==="celcancel"){CELED=null;delete CELIMG[id];render();return}\n if(a==="celdel"){S.celMem=S.celMem||{};delete S.celMem[id];CELED=null;save();render();return}\n if(a==="celsave"){celSave(id);return}\n if(a==="hardreset"){idbClear()}\n if(a==="apok"){S.apSeen=S.apSeen||{};S.apSeen[id]=1;sfx("thud");save();render();return}\n if(a==="prevok"){S.prevDone=S.prevDone||{};S.prevDone[id]=1;save();render();return}\n if(a==="intok"){if(S.intOn){var ik=S.intOn.l+":"+S.intOn.k;S.intUsed=S.intUsed||{};S.intUsed[ik]=(S.intUsed[ik]||0)+1}S.intOn=null;S.storyDay=today();save();render();return}\n if(a==="scrapbook"){scrapOpen(el);return}\n if(a==="scrapshare"){scrapShare(el);return}\n if(a==="scrapsend"){scrapSend();return}\n if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}\n')
 # ---- navy + orange icon ------------------------------------------------------
 rep('fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23fff%27',
     'fill=%27%230b1728%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23f2703f%27')
@@ -121,41 +123,14 @@ rep(r"""</div>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<img id="pc-img" class="pc-im
 rep(r"""var f=el.querySelector("button,textarea");if(f)f.focus();return el}""",
     r"""var f=id==="pcard"?null:el.querySelector("button,textarea");if(f)f.focus();if(id==="pcard"){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollTop=0}return el}""")
 
+# ---- name collision: the Casebook filter (var CLF="unl") overwrote the reveal closing lines (CLF[l]) ----
+rep(r""",CLF=["But one line""", r""",CLFR=["But one line""")
+rep(r"""CLF[l].split(" ")""", r"""CLFR[l].split(" ")""")
+rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
+
 # ---- streamlined views (overrides placed after the originals) -------------
-# Includes audit fixes.js (streak, clue ladder, people merge, simple mode)
-VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js", "chapters.js", "bookSeasons.js", "fixes.js"))
+VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js"))
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
-
-# ---- bug fixes in the base app -------------------------------------------------
-# clipboard can be refused (permission / insecure context): never throw, fall back to showing the text
-rep('try{navigator.clipboard.writeText(c)}catch(e){}say("Transfer code copied. Paste it on your other device under Use transfer code.")',
-    'copyText(c,"Transfer code copied. Paste it on your other device under Use transfer code.")')
-rep('try{navigator.clipboard.writeText(cs)}catch(e){}', 'copyText(cs,"");')
-rep('function you(){', 'function copyText(t,ok){var fail=function(){if(ok)openModal(\'<h3>Copy this</h3><p>Your browser blocked copying. Select the text below and copy it yourself.</p><textarea class="inp" rows="5" readonly data-testid="copy-fallback-text">\'+esc(t)+\'</textarea><button class="btn" data-a="cancel" data-testid="copy-fallback-close">Close</button>\')};try{navigator.clipboard.writeText(t).then(function(){if(ok)say(ok)},fail)}catch(e){fail()}}\nfunction you(){')
-
-# Erase everything: normalise the fresh state so checkBadges/save do not throw and the reset sticks
-rep('else if(a==="hardreset"){S=fresh();prev={};', 'else if(a==="hardreset"){S=fresh();norm();prev={};')
-
-# Customise save: keep each hobby's full milestone path
-rep('var o=g("ch-o-"+i).split("\\n").map(function(x){return x.trim()}).filter(Boolean);while(o.length<4)o.push(o.length?o[o.length-1]:"Keep showing up");a.obj=o.slice(0,4)',
-    'a.obj=chObj(a.obj,g("ch-o-"+i))')
-rep('function chCollect(){', r"""function chObj(cur,txt){var ser=function(o){return typeof o==="string"?o:(o.d+" · "+o.h+"h · "+o.t)},ls=txt.split("\n").map(function(x){return x.trim()}).filter(Boolean);
- if(ls.join("\n")===cur.map(ser).join("\n")&&!cur.some(function(o){return typeof o==="string"}))return cur;
- if(!ls.length)ls=["Keep showing up"];
- var h=0;return ls.map(function(l){var old=cur.filter(function(o){return ser(o)===l})[0];if(old&&typeof old!=="string"){h=old.h;return old}
-  var m=l.match(/^(.*?) · (\d+(?:\.\d+)?)h · (.+)$/);if(m){h=+m[2];return{d:m[1],h:h,t:m[3]}}h+=5;return{d:"Custom",h:h,t:l}})}
-function chCollect(){""")
-
-# hobbies: exactly one Mark per logged hour (no long-session multiplier), Mark wording, undo feedback
-rep('if(m>=45){mult=1.25;S.deepSessions', 'if(m>=45){S.deepSessions')
-rep('"+dm+" Stamp"+(dm>1?"s":"")', '"+dm+" Mark"+(dm>1?"s":"")')
-rep('"+dm+" Stamp. "+m+"m logged."', '"+dm+" Mark. "+m+"m logged."')
-
-# undo history per hobby survives day rollover / Reset today
-rep('if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective}',
-    'if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective;S.hstk=S.hstk||{};(S.hstk[id]=S.hstk[id]||[]).push(effective);if(S.hstk[id].length>30)S.hstk[id].shift()}')
-rep('else if(a==="hundo"){for(var i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){var u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);hob(id,-u);break}}',
-    'else if(a==="hundo"){var hs=(S.hstk||{})[id],u=null,i;if(hs&&hs.length){u=hs.pop();for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){S.hlog.splice(i,1);break}}else for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);break}if(u!=null){hob(id,-u);say("Removed "+u+" minutes.")}}')
 
 Path(sys.argv[2]).write_text(src, encoding="utf-8")
 print("ok", len(src))
