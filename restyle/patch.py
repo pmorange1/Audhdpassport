@@ -57,10 +57,105 @@ rep("today:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-
 rep(" try{h+=legProgressBar()}catch(e){}\n try{h+=arrivalNote()}catch(e){}\n h+=hero(pct);\n",
     " try{h+=mapCard(\"t\")}catch(e){}\n try{h+=arrivalNote()}catch(e){}\n")
 
+# ---- Today: energy section --------------------------------------------------
+e0 = src.index(" h+='<details class=\"more energy-panel\" ")
+e1 = src.index("+'</details>';", e0) + len("+'</details>';")
+src = src[:e0] + " h+=energyBlock();" + src[e1:]
+
+# ---- Today: cream "Up next" card -------------------------------------------
+rep("""h+='<div class="next-block" style="--c:var(--tier)"><small>NEXT · about '+nx0.m+' min</small><b>'+nx0.n+'</b><p class="why">'+esc(nx0.d)+'</p><button class="start" data-a="duty" data-id="'+nx0.id+'" style="margin:0;width:100%"><span><small>One step</small><b>Mark complete</b></span><span class="go">+'+KB(nx0.m)+' km</span></button><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" data-a="cd" data-m="2">Just 2 min</button><button class="btn" style="flex:1" data-a="cd" data-m="10">Focus 10</button><button class="btn" style="flex:1" data-a="cd" data-m="25">Focus 25</button></div></div>';""",
+    "h+=upNext(nx0);")
+
+# ---- Today: task heading with ring -------------------------------------------
+rep("""h+='<h2>Today’s tasks</h2><div class="meter"><i style="width:'+pct+'%"></i></div><p class="sub">'+(pct===100?(S.tier==="red"?"Minimums done. Everything else is waived.":"All done. You are off the clock."):core+" of "+L.length+" tasks done. Each one carries you further round the globe.")+'</p><div class="list">'""",
+    """h+='<div class="tth"><div><h2>Today’s tasks</h2><p class="sub" data-testid="tasks-done-count">'+(pct===100?(S.tier==="red"?"Minimums done. Everything else is waived.":"All done. You are off the clock."):core+" of "+L.length+" done")+'</p></div><div class="ring tring" style="--p:'+pct+'" aria-label="'+pct+'% of today done"><b>'+pct+'%</b></div></div><div class="list">'""")
+
+# ---- Journey: title, map card, stat tiles ------------------------------------
+rep("""h=''+scene(a.c,legOf(i))+'<h2>The Eastbound Loop</h2><p class="sub">Tap the globe or any stop to inspect it, add travel notes, or star your wishlist.</p><div class="panel">""",
+    """h=journeyTop(i)+'<p class="sub" style="margin-top:18px">The Eastbound Loop. Tap the map, the globe or any stop to inspect it, add travel notes, or star your wishlist.</p><div class="panel">""")
+rep("""h+='<details id="leg-'+l+'"'+((openLegs.hasOwnProperty("leg-"+l)?openLegs["leg-"+l]:l===cl)?' open':'')+'><summary>'+g[0]+'<small style="display:block;color:var(--mute);font-weight:600">'+nf(dn)+' of '+nf(d)+' km · '+(LE[l]-LS[l]+1)+' stops</small></summary><div class="mini" style="--c:var(--tier);margin-bottom:6px"><i style="width:'+(d?dn/d*100:0)+'%"></i></div>';""",
+    """var stc=0;for(j=LS[l];j<=LE[l];j++)if(CUM[j]<=S.km)stc++;h+='<details class="legd" id="leg-'+l+'"'+((openLegs.hasOwnProperty("leg-"+l)?openLegs["leg-"+l]:l===cl)?' open':'')+'><summary data-testid="journey-leg-'+(l+1)+'"><span class="lgn">'+(l+1)+'</span><span class="lgx"><b>'+esc(g[0].replace(/^Leg \\d+:\\s*/,""))+'</b><span class="mini"><i style="width:'+(d?dn/d*100:0)+'%"></i></span><small>'+nf(dn)+' of '+nf(d)+' km · '+(LE[l]-LS[l]+1)+' stops</small></span><span class="lgc">'+stc+'/'+(LE[l]-LS[l]+1)+'</span></summary>';""")
+
+# ---- Settings: theme choices (dark navy default) -------------------------------
+rep("""[["auto","Airmail"],["dark","Night flight"]].map(function(t){return'<button data-a="theme" data-id="'+t[0]+'" aria-pressed="'+((S.theme||"auto")===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>""",
+    """[["dark","Night flight"],["light","Airmail"],["paper","Paper"],["dusk","Dusk"],["system","Match device"]].map(function(t){return'<button data-a="theme" data-id="'+t[0]+'" data-testid="theme-'+t[0]+'" aria-pressed="'+(((S.theme==="auto"?"":S.theme)||"dark")===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>""")
+rep('Use the <b>5m</b> button in the header for Amber energy and a single next step',
+    'Use the <b>5 min</b> pill next to “How’s your energy?” on Today for Amber energy and a single next step')
+rep('function applyTheme(){var d=document.documentElement;if(S.theme==="dark")d.setAttribute("data-theme","dark");else d.removeAttribute("data-theme");',
+    'function applyTheme(){var d=document.documentElement,th=(S.theme==="auto"?"":S.theme)||"dark";if(th==="system")d.removeAttribute("data-theme");else d.setAttribute("data-theme",th);')
+
+rep('S.fiveMin?"5m●":"5m"', 'S.fiveMin?"5 min ●":"5 min"', 2)
+
+# ---- Welcome / setup sheet ---------------------------------------------------
+s0 = src.index("function setup(){var c=S.cfg||{};")
+s1 = src.index("document.activeElement)}", s0) + len("document.activeElement)}")
+src = src[:s0] + r"""function setup(){var c=S.cfg||{};$("modal").classList.add("welcome");
+openModal('<small class="eyb brand">Globetrotter Passport</small><h3 class="wl-t">Every task is a step around the world.</h3>'
+  +'<p class="wl-p">Finish tasks and hobby time to travel a '+nf(LAP)+' km loop through '+STOPS.length+' stops, collecting a stamp at each. Pick your energy each day. There are no penalties.</p>'
+  +[["name","Your name",c.name,"Optional"],["pet","Pet’s name",c.pet,"Optional"]].map(function(f){return'<label class="fl2">'+f[1]+'<input class="inp" id="cf-'+f[0]+'" data-testid="welcome-'+f[0]+'-input" value="'+esc(f[2]||"")+'" autocomplete="off" placeholder="'+f[3]+'"></label>'}).join("")
+  +'<details class="more wl-more"><summary data-testid="welcome-more-options">More options</summary>'
+  +[["partner","Partner (optional)",c.partner],["child","Child or family member (optional)",c.child]].map(function(f){return'<label class="fl2">'+f[1]+'<input class="inp" id="cf-'+f[0]+'" value="'+esc(f[2]||"")+'" autocomplete="off" placeholder="Optional"></label>'}).join("")
+  +'<label class="fl2">Evening touchdown (when the day usually winds down)<select class="inp" id="cf-cur">'
+  +[17,18,19,20,21,22].map(function(h){return'<option value="'+h+'"'+(CUR()===h?" selected":"")+'>'+fmtH(h)+'</option>'}).join("")
+  +'</select></label>'
+  +packSel()
+  +'<label class="fl2">Route<select class="inp" id="cf-route"><option value="world">World loop (7 legs)</option><option value="europe"'+(c.route==="europe"?" selected":"")+'>Europe only (1 leg)</option></select></label>'
+  +'<p class="sub">Names appear in the story, tasks and letters. A pet name enables the evening walk. Everything stays on this device.</p></details>'
+  +'<button class="btn cta" data-a="savecfg" data-testid="welcome-stamp-button">Stamp my passport</button><button class="link" data-a="skipcfg" data-testid="welcome-skip-button">Skip for now</button>'
+  +'<p class="wl-f">Have a backup from the old app? Import it in Settings.</p>',document.activeElement)}""" + src[s1:]
+rep('function closeModal(){clearInterval(window._cd);', 'function closeModal(){$("modal").classList.remove("welcome");clearInterval(window._cd);')
+
+# ---- map zoom action (restyle) ---------------------------------------------
+rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="chok"||a==="fire"||a==="fireok"||a==="dnok"||a==="sfok"||a==="sfnay"){chAct(a,id);return}\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n if(a==="ppleg"){PPLEG=+id;render();return}\n if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}\n if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}\n if(a==="tmore"){TMOPEN=!TMOPEN;render();return}\n if(a==="jall"){JALL=!JALL;render();return}\n if(a==="momok"){S.momSeen=S.momSeen||{};S.momSeen[id]=1;save();render();return}\n if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}\n if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}\n if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}\n if(a==="thok"){S.thSeen=S.thSeen||{};S.thSeen[id]=1;sfx("thud");save();render();return}\n if(a==="celedit"){CELED=id;render();return}\n if(a==="celcancel"){CELED=null;delete CELIMG[id];render();return}\n if(a==="celdel"){S.celMem=S.celMem||{};delete S.celMem[id];CELED=null;save();render();return}\n if(a==="celsave"){celSave(id);return}\n if(a==="hardreset"){idbClear()}\n if(a==="apok"){S.apSeen=S.apSeen||{};S.apSeen[id]=1;sfx("thud");save();render();return}\n if(a==="prevok"){S.prevDone=S.prevDone||{};S.prevDone[id]=1;save();render();return}\n if(a==="intok"){if(S.intOn){var ik=S.intOn.l+":"+S.intOn.k;S.intUsed=S.intUsed||{};S.intUsed[ik]=(S.intUsed[ik]||0)+1}S.intOn=null;S.storyDay=today();save();render();return}\n if(a==="scrapbook"){scrapOpen(el);return}\n if(a==="scrapshare"){scrapShare(el);return}\n if(a==="scrapsend"){scrapSend();return}\n if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}\n')
+# ---- navy + orange icon ------------------------------------------------------
+rep('fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23fff%27',
+    'fill=%27%230b1728%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23f2703f%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23f2703f%27')
+
+# ---- postcard: clear sections (Read / Do this / Clues / Keep) ---------------
+rep(r"""</small><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '""",
+    r"""</small><p class="pc-eb">Read</p><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p><details class="more pc-more"><summary>About this place</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Do this</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '""")
+rep(r"""</div>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<img id="pc-img" class="pc-img" alt="Your photo"><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label><div class="row"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>'""",
+    r"""</div><p class="pc-eb">Clues</p>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<p class="pc-eb">Keep</p><img id="pc-img" class="pc-img" alt="Your photo"><details class="more pc-more"><summary>Make it yours (optional)</summary><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>'""")
+
+# ---- postcard opens at the top: do not focus the first text box (keyboard + scroll jump) ----
+rep(r"""var f=el.querySelector("button,textarea");if(f)f.focus();return el}""",
+    r"""var f=id==="pcard"?null:el.querySelector("button,textarea");if(f)f.focus();if(id==="pcard"){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollTop=0}return el}""")
+
 # ---- streamlined views (overrides placed after the originals) -------------
-# Includes audit fixes.js + bookSeasons (events, puzzles, season card)
+# Includes audit fixes.js (streak, clue ladder, people merge, simple mode)
 VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js", "chapters.js", "bookSeasons.js", "fixes.js"))
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
+
+# ---- bug fixes in the base app -------------------------------------------------
+# clipboard can be refused (permission / insecure context): never throw, fall back to showing the text
+rep('try{navigator.clipboard.writeText(c)}catch(e){}say("Transfer code copied. Paste it on your other device under Use transfer code.")',
+    'copyText(c,"Transfer code copied. Paste it on your other device under Use transfer code.")')
+rep('try{navigator.clipboard.writeText(cs)}catch(e){}', 'copyText(cs,"");')
+rep('function you(){', 'function copyText(t,ok){var fail=function(){if(ok)openModal(\'<h3>Copy this</h3><p>Your browser blocked copying. Select the text below and copy it yourself.</p><textarea class="inp" rows="5" readonly data-testid="copy-fallback-text">\'+esc(t)+\'</textarea><button class="btn" data-a="cancel" data-testid="copy-fallback-close">Close</button>\')};try{navigator.clipboard.writeText(t).then(function(){if(ok)say(ok)},fail)}catch(e){fail()}}\nfunction you(){')
+
+# Erase everything: normalise the fresh state so checkBadges/save do not throw and the reset sticks
+rep('else if(a==="hardreset"){S=fresh();prev={};', 'else if(a==="hardreset"){S=fresh();norm();prev={};')
+
+# Customise save: keep each hobby's full milestone path
+rep('var o=g("ch-o-"+i).split("\\n").map(function(x){return x.trim()}).filter(Boolean);while(o.length<4)o.push(o.length?o[o.length-1]:"Keep showing up");a.obj=o.slice(0,4)',
+    'a.obj=chObj(a.obj,g("ch-o-"+i))')
+rep('function chCollect(){', r"""function chObj(cur,txt){var ser=function(o){return typeof o==="string"?o:(o.d+" · "+o.h+"h · "+o.t)},ls=txt.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+ if(ls.join("\n")===cur.map(ser).join("\n")&&!cur.some(function(o){return typeof o==="string"}))return cur;
+ if(!ls.length)ls=["Keep showing up"];
+ var h=0;return ls.map(function(l){var old=cur.filter(function(o){return ser(o)===l})[0];if(old&&typeof old!=="string"){h=old.h;return old}
+  var m=l.match(/^(.*?) · (\d+(?:\.\d+)?)h · (.+)$/);if(m){h=+m[2];return{d:m[1],h:h,t:m[3]}}h+=5;return{d:"Custom",h:h,t:l}})}
+function chCollect(){""")
+
+# hobbies: exactly one Mark per logged hour (no long-session multiplier), Mark wording, undo feedback
+rep('if(m>=45){mult=1.25;S.deepSessions', 'if(m>=45){S.deepSessions')
+rep('"+dm+" Stamp"+(dm>1?"s":"")', '"+dm+" Mark"+(dm>1?"s":"")')
+rep('"+dm+" Stamp. "+m+"m logged."', '"+dm+" Mark. "+m+"m logged."')
+
+# undo history per hobby survives day rollover / Reset today
+rep('if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective}',
+    'if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective;S.hstk=S.hstk||{};(S.hstk[id]=S.hstk[id]||[]).push(effective);if(S.hstk[id].length>30)S.hstk[id].shift()}')
+rep('else if(a==="hundo"){for(var i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){var u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);hob(id,-u);break}}',
+    'else if(a==="hundo"){var hs=(S.hstk||{})[id],u=null,i;if(hs&&hs.length){u=hs.pop();for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){S.hlog.splice(i,1);break}}else for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);break}if(u!=null){hob(id,-u);say("Removed "+u+" minutes.")}}')
 
 Path(sys.argv[2]).write_text(src, encoding="utf-8")
 print("ok", len(src))

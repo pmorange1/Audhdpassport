@@ -68,34 +68,6 @@
   function eventFor(bi) { return BEV[bi] || null; }
   function puzzlesFor(bi) { return BPZ.filter(function (p) { return p.book === bi; }); }
   function E(s) { return typeof esc === "function" ? esc(s) : String(s); }
-  function seasonCardHtml(bi) {
-    bi = typeof bi === "number" ? bi : bookIndex();
-    var b = typeof BOOKS !== "undefined" ? BOOKS[bi] : null;
-    var ev = eventFor(bi);
-    var st = evState(bi);
-    var sea = seasonOf(bi);
-    var title = b ? b.t : "Book " + (bi + 1);
-    var q = typeof BTH !== "undefined" && BTH[bi] && BTH[bi].q ? BTH[bi].q : "Keep walking. Notice what the road leaves for you.";
-    var h = '<div class="season-card" data-testid="season-card" style="--season:' + sea.accent + ";background:linear-gradient(135deg," + sea.wash + "cc,var(--surf,#0f1a28));border:1px solid " + sea.accent + '33;border-radius:16px;padding:14px 16px;margin:12px 0">';
-    h += '<small class="eyb" style="color:' + sea.accent + '">Book ' + (bi + 1) + " · " + sea.label + "</small>";
-    h += '<b style="display:block;font-size:1.15rem;margin:4px 0 8px">' + E(title) + "</b>";
-    try {
-      if (typeof BOOKS !== "undefined" && BOOKS[bi]) {
-        var bk = BOOKS[bi], left = "";
-        if (typeof CUM !== "undefined") {
-          var endKm = CUM[Math.min(bk.b + 1, CUM.length - 1)] || 0;
-          var rem = Math.max(0, endKm - (S.km || 0));
-          left = (typeof nf === "function" ? nf(rem) : rem) + " km left";
-        }
-        h += '<p class="sub" style="margin:0 0 6px">Book ' + (bi + 1) + " of " + BOOKS.length + (left ? " · " + left : "") + "</p>";
-      }
-    } catch (eProg) {}
-    h += '<p class="sub" style="margin:0 0 10px">' + E(q) + "</p>";
-    if (ev && !st.seen) h += '<button class="btn" style="width:100%;min-height:44px;margin-bottom:8px" data-a="bkev" data-id="' + bi + '" data-testid="season-event-cta">' + E(ev.cta) + "</button>";
-    else if (ev && st.seen && !st.solved) h += '<button class="btn" style="width:100%;min-height:44px;margin-bottom:8px" data-a="bkpz" data-id="' + bi + '" data-testid="season-puzzle-cta">This book\'s puzzle</button>';
-    h += '<button class="btn" style="width:100%;min-height:44px" data-a="view" data-id="casebook">Open Casebook</button></div>';
-    return h;
-  }
   function eventModalHtml(bi) {
     var ev = eventFor(bi); if (!ev) return "";
     return "<h3>" + E(ev.title) + "</h3><p class=\"sub\">" + E(ev.body) + "</p>" +
@@ -141,9 +113,38 @@
     if (typeof bookCard !== "function" || bookCard._seasonWrapped) return;
     var _bc = bookCard;
     bookCard = function () {
-      try { return seasonCardHtml(); } catch (e) {
-        try { return _bc.apply(this, arguments) || ""; } catch (e2) { return ""; }
-      }
+      var html = "";
+      try { html = _bc.apply(this, arguments) || ""; } catch (e) { html = ""; }
+      try {
+        var bi = bookIndex();
+        var sea = seasonOf(bi);
+        var ev = eventFor(bi);
+        var st = evState(bi);
+        // Add data-testid="season-card" and season styling to .bkc if present
+        if (html.indexOf('data-testid="season-card"') < 0) {
+          html = html.replace('class="bkc"', 'class="bkc season-card" data-testid="season-card" style="--season:' + sea.accent + '"');
+        }
+        // Enhance header with season badge
+        var eybMarker = '<small class="eyb">';
+        if (html.indexOf(eybMarker) > -1 && html.indexOf(sea.label) < 0) {
+          html = html.replace(eybMarker, '<small class="eyb" style="color:' + sea.accent + '">');
+          html = html.replace(/(Book \d+ of \d+)/, '$1 · ' + E(sea.label));
+        }
+        // Inject season event / puzzle button before clues toggle
+        var cta = "";
+        if (ev && !st.seen) {
+          cta = '<button class="btn" style="width:100%;min-height:44px;margin:8px 0" data-a="bkev" data-id="' + bi + '" data-testid="season-event-cta">' + E(ev.cta) + '</button>';
+        } else if (ev && st.seen && !st.solved) {
+          cta = '<button class="btn" style="width:100%;min-height:44px;margin:8px 0" data-a="bkpz" data-id="' + bi + '" data-testid="season-puzzle-cta">This book\'s puzzle</button>';
+        }
+        if (cta && html.indexOf('data-testid="season-event-cta"') < 0 && html.indexOf('data-testid="season-puzzle-cta"') < 0) {
+          var marker = '<details class="bkc-q"';
+          var ix = html.indexOf(marker);
+          if (ix > 0) html = html.slice(0, ix) + cta + html.slice(ix);
+          else html += cta;
+        }
+      } catch (e2) {}
+      return html;
     };
     bookCard._seasonWrapped = true;
   }
@@ -154,24 +155,8 @@
       document.documentElement.setAttribute("data-season", sea.id);
     } catch (e) {}
   }
-  /* Journey: replace cityscape scene with world map */
-  function injectWorldMapOnJourney() {
-    if (typeof vJourney !== "function" || vJourney._worldMapWrapped) return;
-    var _vj = vJourney;
-    vJourney = function () {
-      var h = _vj.apply(this, arguments) || "";
-      try {
-        h = h.replace(/<svg class="scene"[\s\S]*?<\/svg>/, function () {
-          try { return typeof mapCard === "function" ? mapCard("j") : ""; } catch (e) { return ""; }
-        });
-      } catch (e2) {}
-      return h;
-    };
-    vJourney._worldMapWrapped = true;
-  }
-  window.BookSeasons = { SEASON: SEASON, BEV: BEV, BPZ: BPZ, bookIndex: bookIndex, seasonOf: seasonOf, seasonCardHtml: seasonCardHtml, applySeasonChrome: applySeasonChrome };
+  window.BookSeasons = { SEASON: SEASON, BEV: BEV, BPZ: BPZ, bookIndex: bookIndex, seasonOf: seasonOf, applySeasonChrome: applySeasonChrome };
   wireActs();
   injectJourneyCard();
-  injectWorldMapOnJourney();
-  setTimeout(function () { try { injectJourneyCard(); injectWorldMapOnJourney(); applySeasonChrome(); } catch (e) {} }, 0);
+  setTimeout(function () { try { injectJourneyCard(); applySeasonChrome(); } catch (e) {} }, 0);
 })();
