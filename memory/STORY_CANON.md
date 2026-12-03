@@ -1,6 +1,6 @@
 # Story canon (read before adding story)
-Source files: restyle/story.js (books, threads, moments, postcards, interludes) and restyle/chapters.js (chapters, campfires, roadside notes).
-Check any addition with the same rules the chapters were checked against.
+Source files: restyle/story.js (data) and restyle/chapters.js (chapters, campfires, roadside notes).
+`python3 scripts/check_continuity.py` enforces the Rules below automatically; the Facts section is for people.
 
 ## Rules
 - Every chapter is [stopIndex, text] and may only name places at or before that stop. Campfires use {at}.
@@ -18,3 +18,9 @@ Check any addition with the same rules the chapters were checked against.
 - The grey coats are forty made, twelve returned (label no. 17 of 40 seeded in Book 2).
 - Tomas's tea parcel (Hong Kong) hides the padlock key. He opens it only after Book 9 ends.
 - Final line, London: "You are not late. You are here." (first said by the Sana'a letter, stop 68).
+
+## Story Focus
+- An optional extra reading day (Red days or after 3 quiet days). It may read at most 2 chapters or campfires ahead of the walker (CH_FOCUS_MAX in chapters.js). Never the ending: do not raise the limit near Book 14.
+
+## Adding a chapter
+1. Pick the stop the scene happens at. 2. Name only places at or before it. 3. Run `npm run check`.
