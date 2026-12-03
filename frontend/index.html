@@ -467,9 +467,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 .welcome .link{display:block;margin:4px auto 0}
 .dlg .wl-f{margin:6px 0 0;text-align:center;font-size:14px;color:var(--mute)}
 .intro{background:radial-gradient(120% 80% at 50% 0%,#14304d,#07111e)}
-.pg,.pc{background:var(--cream);color:var(--cream-ink);border-radius:var(--r3)}
+.pg{background:var(--cream);color:var(--cream-ink);border-radius:var(--r3)}
 .pg h3,.pc h3{font-family:var(--head);font-weight:600}
-.pg .btn,.pc .btn,.intro .btn{background:#15202e;color:var(--cream);border:0}
+.pg .btn,.intro:not(#pcard) .btn{background:#15202e;color:var(--cream);border:0}
 .pg .link{color:#4d4a40}
 .nav{grid-template-columns:repeat(6,1fr);padding:8px 4px max(env(safe-area-inset-bottom),8px);border-radius:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)!important;box-shadow:none}
 .nav button,.nav button[data-id=charter],.nav button[aria-current=page]{background:none!important;box-shadow:none!important;border-radius:12px;font:600 12px var(--body);color:var(--mute);gap:4px;min-height:56px;transition:color .2s ease}
@@ -860,29 +860,211 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 .sar-t.apc{background:color-mix(in srgb,#9aa6b8 10%,transparent);font-style:italic}
 .sar-t.apc small{color:#9aa6b8}
 .intro{grid-template-columns:minmax(0,1fr)}
-.pc{width:100%;max-width:560px;min-width:0;margin:0 auto;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 20px 24px;overflow:hidden}
+.pc{
+background:var(--surf);
+color:var(--ink);
+border:1px solid var(--line);
+border-radius:var(--r3, 28px);
+width:100%;
+max-width:560px;
+min-width:0;
+margin:0 auto;
+display:grid;
+grid-template-columns:minmax(0,1fr);
+gap:16px;
+padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));
+box-shadow:0 24px 60px rgba(0,0,0,.55);
+position:relative;
+overflow:hidden;
+}
 .pc>*{min-width:0;max-width:100%}
-.pc svg,.pc img{max-width:100%;height:auto}
-.pc .inp,.pc textarea,.pc input[type=file]{width:100%;max-width:100%;min-width:0}
-.pc p,.pc small,.pc b,.pc summary,.pc label,.pc .vgoal,.pc .goal{overflow-wrap:anywhere}
-.pc-eb{margin:8px 0 -2px;font:800 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#5d6e80}
-.pc-eb::after{content:"";display:block;height:1px;margin-top:8px;background:#d8cfbb}
-.pc .clue{font-size:18px;line-height:1.55}
-.pc .sig{font-size:14px;line-height:1.5}
-.pc details.pc-more{border:1px solid #d8cfbb;border-radius:14px;padding:10px 14px;background:#f6f1e3}
-.pc details.pc-more summary{font:700 14px var(--body);color:#33465a;cursor:pointer;min-height:24px}
+.pc svg,.pc img{max-width:100%;height:auto;border-radius:18px}
+.pc .pc-stamp{
+position:absolute;
+top:30px;
+right:26px;
+border:2px dashed var(--gold,#f2c14e);
+color:var(--gold,#f2c14e);
+font:800 12px/1 var(--body);
+letter-spacing:.16em;
+padding:5px 12px;
+border-radius:8px;
+transform:rotate(8deg);
+background:rgba(11,23,40,.7);
+backdrop-filter:blur(6px);
+pointer-events:none;
+z-index:2;
+}
+.pc .pc-close{
+position:absolute;
+top:16px;
+left:16px;
+width:34px;
+height:34px;
+border-radius:50%;
+background:rgba(11,23,40,.75);
+border:1px solid var(--line);
+color:var(--mute);
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+z-index:4;
+backdrop-filter:blur(6px);
+font-size:18px;
+line-height:1;
+transition:all .15s ease;
+}
+.pc .pc-close:hover{color:var(--ink);border-color:var(--gold)}
+.pc-top{
+display:flex;
+align-items:center;
+gap:12px;
+background:rgba(255,255,255,.03);
+border:1px solid var(--line);
+border-radius:18px;
+padding:12px 14px;
+}
+.pc-top .face{width:44px;height:44px;flex:none;border-radius:50%}
+.pc-top b{font-size:16px;font-weight:700;color:var(--ink);display:block}
+.pc-top small{font-size:13px;color:var(--mute)}
+.pc-meta{
+font-size:13px;
+color:var(--gold,#f2c14e);
+display:flex;
+align-items:center;
+gap:6px;
+margin-top:-6px;
+padding:0 4px;
+}
+.pc-meta b{color:var(--ink)}
+.pc-meta small{color:var(--mute)}
+.pc-eb{
+margin:10px 0 0;
+font:700 11px/1 var(--body);
+letter-spacing:.12em;
+text-transform:uppercase;
+color:var(--gold,#f2c14e);
+display:flex;
+align-items:center;
+gap:8px;
+}
+.pc-eb::after{content:"";flex:1;height:1px;background:var(--line)}
+.pc .clue{
+font-size:16px;
+line-height:1.6;
+color:var(--ink);
+margin:0;
+background:rgba(255,255,255,.03);
+border:1px solid var(--line);
+border-radius:18px;
+padding:16px 18px;
+}
+.pc .clue b{color:var(--gold,#f2c14e)}
+.pc details.pc-more{
+border:1px solid var(--line);
+border-radius:14px;
+padding:12px 14px;
+background:rgba(255,255,255,.02);
+color:var(--mute);
+}
+.pc details.pc-more summary{
+font:600 13px var(--body);
+color:var(--ink);
+cursor:pointer;
+min-height:20px;
+}
 .pc details.pc-more[open] summary{margin-bottom:8px}
-.pc-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pc .pc-act .btn{width:100%}
-.pc .pc-act .btn:last-child{background:transparent;color:#15202e;border:1.5px solid #15202e}
-#pcard{place-items:start center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pc .vgoal,.pc .goal{
+background:rgba(255,255,255,.03);
+border:1px solid var(--line);
+border-left:3px solid var(--gold,#f2c14e);
+border-radius:16px;
+padding:14px 16px;
+color:var(--ink);
+margin-top:0;
+}
+.pc .vgoal b,.pc .goal b{
+color:var(--gold,#f2c14e);
+font-size:14px;
+display:block;
+margin-bottom:6px;
+}
+.pc .vgoal small{display:none!important}
+.pc .inp,.pc textarea,.pc input[type=file]{
+width:100%;
+max-width:100%;
+min-width:0;
+background:rgba(0,0,0,.25);
+border:1px solid var(--line);
+border-radius:12px;
+color:var(--ink);
+font-family:var(--body);
+font-size:14px;
+line-height:1.5;
+padding:10px 12px;
+box-sizing:border-box;
+}
+.pc .inp:focus,.pc textarea:focus{border-color:var(--gold);outline:none}
+.pc .btn{
+background:var(--surf);
+color:var(--ink);
+border:1px solid var(--line);
+border-radius:999px;
+padding:10px 18px;
+font-weight:600;
+cursor:pointer;
+}
+.pc .btn[data-i="fa"]{
+background:var(--gold,#f2c14e);
+color:#0b1728;
+border:0;
+font-weight:700;
+margin-top:10px;
+width:100%;
+}
+.pc .btn[data-i="fa"]:disabled{
+background:rgba(255,255,255,.08);
+color:var(--mute);
+cursor:default;
+}
+.pc-act{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:6px;
+padding-top:14px;
+border-top:1px solid var(--line);
+}
+.pc .pc-act .btn[data-i="ok"]{
+background:var(--gold,#f2c14e);
+color:#0b1728;
+border:0;
+font-weight:700;
+padding:12px 18px;
+}
+.pc .pc-act .btn[data-i="speak"]{
+background:transparent;
+color:var(--ink);
+border:1.5px solid var(--line);
+font-weight:600;
+padding:12px 18px;
+}
+.pc .pc-act .btn[data-i="speak"]:hover{border-color:var(--gold)}
+#pcard{
+place-items:start center;
+padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));
+overscroll-behavior:contain;
+-webkit-overflow-scrolling:touch;
+}
 #pcard .pc{margin:auto}
-.pc{--mute:#46586a}
-.pc-eb{color:var(--mute)}
 #splash.out{pointer-events:none}
 .bkc-nx{margin:0;padding:0 16px 12px;font-size:13px;color:var(--gold,#e8b86b);display:flex;gap:6px;align-items:center}
 .bkc-nx::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
-.tpill.hb-undo{background:transparent;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);opacity:.85}</style>
+.tpill.hb-undo{background:transparent;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);opacity:.85}
+.cbh{transition:transform .15s ease,border-color .15s ease}
+.cbh:hover{border-color:var(--gold,#f2c14e)}
+.cbh:active{transform:scale(.99)}</style>
 </head>
 <body>
 <header class="hud"><div class="hl"><small class="rk" id="rkl" data-testid="hud-rank-label"></small><div class="who" id="lvl" data-testid="hud-rank-name"></div><div class="xpbar"><i id="xpf"></i></div></div><div class="chips"><span class="chip mk" id="cm" data-testid="hud-gems-chip"><i></i><b id="mks">0</b></span><span class="chip km" id="ck" data-testid="hud-km-chip"><b id="kmv">0 km</b></span><button class="mute-btn" id="mbtn" data-a="mute" title="Toggle sound" aria-label="Toggle sound" data-testid="hud-sound-button"></button><button class="mute-btn" data-a="view" data-id="settings" aria-label="Settings" data-testid="hud-settings-button"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div></header>
@@ -1181,7 +1363,7 @@ if(t===4)return{kind:"observe",title:"Field observe",html:"In "+q.n+", notice on
 return{kind:"landmark",title:"Landmark beat",html:MON[q.c]?("Stay with "+MON[q.c][0]+". "+MON[q.c][1]):("Name one structure or shoreline in "+cn+" for yourself.")};
 }
 function stopBeatHtml(j){var b=stopBeat(j),col=b.kind==="puzzle"?"var(--gem)":b.kind==="mystery"?"var(--amber)":b.kind==="event"?"var(--gold)":"var(--tier)";var note=beatOf(j)?'<small style="display:block;margin-top:4px;color:var(--mute)">Chapter text is on this postcard.</small>':'';return'<div class="vgoal" style="--c:'+col+'"><b>'+b.title+'</b>'+b.html+note+'</div>'}
-function postcard(q,after){if(!q)return;pcName=q.n;var j=STOPS.indexOf(q),st=story(j),as=assign(q),c=S.cards[q.n]||(S.cards[q.n]={d:"",note:""}),fa=S.fa[q.n];sfx("thud");if(!(S.arr||(S.arr={}))[q.n]){S.arr[q.n]=1;if(isKeyStop(STOPS.indexOf(q)))gainTok(1);fragFile(STOPS.indexOf(q))}ov("pcard","Postcard from "+q.n,'<div class="pc"><span class="pc-stamp">STAMPED</span>'+scene(q.c,legOf(j))+'<div class="pc-top">'+face(st.w)+'<div><b>'+esc(CH[st.w][0])+'</b><small>'+esc(CH[st.w][1])+'</small></div></div><small>'+flag(q.c)+' '+esc(q.n)+' '+esc(c.d||"")+', on the loop · '+(st.kind==="case"?"case beat, thread: "+THR[st.thr][0]:"atmosphere")+'</small><p class="pc-eb">Read</p><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p><details class="more pc-more"><summary>About this place</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Do this</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '+as.t+'</b>'+as.txt+(as.ans?'<details class="more"><summary>Reveal the answer</summary>'+as.ans+'</details>':'')+'<textarea class="inp" id="fa-note" rows="2" maxlength="160" aria-label="Assignment note" placeholder="Your note">'+esc(fa?fa.note:"")+'</textarea><button class="btn" data-i="fa"'+(fa?" disabled":"")+'>'+(fa?"Done":"Complete, +1 Clue")+'</button></div><p class="pc-eb">Clues</p>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<p class="pc-eb">Keep</p><img id="pc-img" class="pc-img" alt="Your photo"><details class="more pc-more"><summary>Make it yours (optional)</summary><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>',function(i,el){if(i.length===2&&i.charAt(0)==="q"){askPick(q,st,+i.charAt(1),el);return}if(i==="speak"){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(CH[st.w][0]+" says. "+st.text.replace(/<[^>]+>/g,"")))}catch(e){}return}if(i==="fa"){if(!S.fa[q.n]){var f2=$("fa-note");S.fa[q.n]={d:today(),note:f2?f2.value.trim():""};gainTok(1);sfx("thud");save();var fb=el.querySelector('[data-i="fa"]');if(fb){fb.disabled=true;fb.textContent="Done"}say("Assignment complete.")}return}var n=$("pc-note");if(n){c.note=n.value.trim();save()}try{speechSynthesis.cancel()}catch(e){}el.close();if(after)after()});idb("get",q.n,null,function(u){var im=$("pc-img");if(u&&im){im.src=u;im.style.display="block"}})}
+function postcard(q,after){if(!q)return;pcName=q.n;var j=STOPS.indexOf(q),st=story(j),as=assign(q),c=S.cards[q.n]||(S.cards[q.n]={d:"",note:""}),fa=S.fa[q.n];sfx("thud");if(!(S.arr||(S.arr={}))[q.n]){S.arr[q.n]=1;if(isKeyStop(STOPS.indexOf(q)))gainTok(1);fragFile(STOPS.indexOf(q))}ov("pcard","Postcard from "+q.n,'<div class="pc"><button class="pc-close" data-i="ok" aria-label="Close postcard" type="button">&times;</button><span class="pc-stamp">STAMPED</span>'+scene(q.c,legOf(j))+'<div class="pc-top">'+face(st.w)+'<div><b>'+esc(CH[st.w][0])+'</b><small>'+esc(CH[st.w][1])+'</small></div></div><div class="pc-meta">'+flag(q.c)+' <b>'+esc(q.n)+'</b> <small>'+esc(c.d||"")+' · '+(st.kind==="case"?"Thread: "+THR[st.thr][0]:"The Loop")+'</small></div><p class="pc-eb">Dispatch</p><div class="pc-story"><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p></div><details class="more pc-more"><summary>About this location</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Field Assignment</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '+as.t+'</b>'+as.txt+(as.ans?'<details class="more"><summary>Reveal the answer</summary>'+as.ans+'</details>':'')+'<textarea class="inp" id="fa-note" rows="2" maxlength="160" aria-label="Assignment note" placeholder="Your note">'+esc(fa?fa.note:"")+'</textarea><button class="btn" data-i="fa"'+(fa?" disabled":"")+'>'+(fa?"Done":"Complete, +1 Clue")+'</button></div>'+((fragHtml(q)||echoHtml(q)||ask(q,st))?'<p class="pc-eb">Clues &amp; Inquiries</p>'+fragHtml(q)+echoHtml(q)+ask(q,st):"")+'<details class="more pc-more" style="margin-top:4px"><summary>Personal note &amp; photo (optional)</summary><img id="pc-img" class="pc-img" alt="Your photo"><label class="fl2" style="margin-top:8px">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2" style="margin-top:8px">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>',function(i,el){if(i.length===2&&i.charAt(0)==="q"){askPick(q,st,+i.charAt(1),el);return}if(i==="speak"){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(CH[st.w][0]+" says. "+st.text.replace(/<[^>]+>/g,"")))}catch(e){}return}if(i==="fa"){if(!S.fa[q.n]){var f2=$("fa-note");S.fa[q.n]={d:today(),note:f2?f2.value.trim():""};gainTok(1);sfx("thud");save();var fb=el.querySelector('[data-i="fa"]');if(fb){fb.disabled=true;fb.textContent="Done"}say("Assignment complete.")}return}var n=$("pc-note");if(n){c.note=n.value.trim();save()}try{speechSynthesis.cancel()}catch(e){}el.close();if(after)after()});idb("get",q.n,null,function(u){var im=$("pc-img");if(u&&im){im.src=u;im.style.display="block"}})}
 function legDone(l,q){var g=LEGS[l],st=g[1],n=Math.min(st.length,10),d="",i,c="";for(i=0;i<n;i++){var x=24+i*(272/Math.max(1,n-1)),y=70+22*Math.sin(i*1.3);d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);c+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" class="lgd" style="animation-delay:'+(.15*i+.2).toFixed(2)+'s"/>'}sfx("chime");ov("legdone","Leg complete",'<div class="pg"><small>Leg '+(l+1)+' of '+LEGS.length+' complete</small><h3>'+esc(g[0].replace(/^Leg \d+: /,""))+'</h3><svg viewBox="0 0 320 120" class="lgmap" aria-hidden="true"><path d="'+d+'" class="lgp" pathLength="1"/>'+c+'</svg><p>'+st.length+' stops stamped on this leg.</p><button class="btn" data-i="go">Continue</button></div>',function(k,el){el.close();theory(l,q)})}
 function showLanding(){if(S.timer||!$("modal").hidden||$("intro")||$("landing")||$("pcard")||$("legdone")||$("layover"))return;var dn=Object.keys(S.done).length,mi=S.hlog.reduce(function(a,l){return a+(l.m||0)},0),nx=DL(S.tier).filter(function(d){return!S.done[d.id]})[0]||DL(S.tier)[0];sfx("chime");ov("landing","Safe landing",'<div class="pg"><small>Touchdown</small><h3>Safe landing</h3><p>'+nf(S.tkm)+' km today, '+dn+' tasks done, '+hm(mi)+' of hobbies.</p><div class="lstamp">LANDED</div><p>Tomorrow starts with: <b>'+(nx?nx.n:"a fresh page")+'</b>.</p><button class="btn" data-i="go">Good night</button></div>',function(k,el){S.landDay=today();save();el.close()})}
 function chk(){if(!S.cfg||S.intro===false)return;if(S.introDay!==today()&&!$("intro"))showIntro();else if(S.introDay===today()&&!S.tourDone&&!$("tour")&&!$("prologue")&&!$("intro"))showTour();else if(S.introDay===today()&&S.tourDone&&!S.prologueDone&&!$("prologue")&&!$("intro"))showPrologue();else if(S.introDay===today()&&S.landDay!==today()&&new Date().getHours()>=CUR())showLanding()}
@@ -1958,6 +2140,7 @@ var rsy=window.scrollY,rfo=document.activeElement,rfk=rfo&&rfo.dataset&&rfo.data
 if(V==="reports")$("app").innerHTML+='<div class="foot"><button class="btn" data-a="view" data-id="charter">View Passport &amp; Settings</button></div>';
 $("nav").innerHTML=[["today","Today"],["journey","Journey"],["charter","Passport"],["casebook","Casebook"],["hobbies","Hobbies"],["settings","More"]].map(function(n){var cur=V===n[0]||(n[0]==="settings"&&MOREV.indexOf(V)>-1);return'<button data-a="view" data-id="'+n[0]+'" data-testid="nav-tab-'+n[1].toLowerCase()+'"'+(cur?' aria-current="page"':'')+'><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span>'+(n[0]==="casebook"?(actionCount()>0?'<i class="ndot"></i>':(S.cbSeen!==cbKey()?'<i class="ndot"></i>':"")):"")+'</button>'}).join("")}
 function act(a,id,x,el){roll();
+if(a==="caseletter"){openCaseLetter();return}
 if(a==="chok"||a==="fire"||a==="fireok"||a==="dnok"||a==="sfok"||a==="sfnay"){chAct(a,id);return}
 if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}
 if(a==="ppleg"){PPLEG=+id;render();return}
@@ -2636,7 +2819,7 @@ function magIc(){return'<svg class="cbh-mag" viewBox="0 0 64 64" aria-hidden="tr
 vCasebook=function(){var i0=where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0],sv=Object.keys(S.pz||{}).length+Object.keys(S.wp||{}).filter(function(k){return S.wp[k]==="s"}).length,ac=actionCount(),bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
 if(bt.length>130)bt=bt.slice(0,bt.lastIndexOf(" ",126))+"…";
 var hd='<small class="eyb ppe" data-testid="casebook-eyebrow">The Marlowe investigation</small><h1 class="ptitle cb-t">Casebook</h1><p class="sub hb-s">Every stamp adds evidence. Every puzzle opens another margin.</p>'
-+'<div class="cbh" data-testid="casebook-chapter-card">'+magIc()+'<small class="eyb">Current chapter · '+(l+1)+'</small><b class="cbh-c" data-testid="casebook-chapter-city">'+flag(q.c)+' '+esc(q.n)+'</b>'+(bt?'<p>'+esc(bt)+'</p>':'')+'<div class="cbh-r"><span class="hb-gem" data-n="'+sv+'">'+sv+'</span><span><b data-testid="casebook-solved">'+sv+' puzzle'+(sv===1?"":"s")+' solved</b><small data-testid="casebook-waiting">'+(ac?ac+' waiting for you':'Nothing waiting right now')+'</small></span></div></div>';
++'<div class="cbh" data-a="caseletter" role="button" tabindex="0" data-testid="casebook-chapter-card" style="cursor:pointer">'+magIc()+'<small class="eyb">Current chapter · '+(l+1)+'</small><b class="cbh-c" data-testid="casebook-chapter-city">'+flag(q.c)+' '+esc(q.n)+'</b>'+(bt?'<p>'+esc(bt)+'</p>':'')+'<div class="cbh-r"><span class="hb-gem" data-n="'+sv+'">'+sv+'</span><span><b data-testid="casebook-solved">'+sv+' puzzle'+(sv===1?"":"s")+' solved</b><small data-testid="casebook-waiting">'+(ac?ac+' waiting for you':'Nothing waiting right now')+'</small></span></div><div class="cbh-open" style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--gold,#f2c14e)"><span>Read full letter</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>';
 return hd+_vCase()};
 var TNOPEN=false,TMOPEN=false;
 function tierLine(){return S.tier==="red"?"Red days are valid days. Morning departure and the pet walk count fully.":S.tier==="amber"?"Amber is protected capacity. One short check only.":(isDayOff()?(S.holiday?"Holiday mode · Home Focus blocks.":"Weekend · Home Focus blocks."):"Weekday · Work Blocks.")}
@@ -2844,6 +3027,33 @@ hobby:'<div class="tmk-hob"><div><i>&#127929;</i><b>Music</b><small>Not started<
 book:'<div class="tmk-book">'+coverSvg(0,false)+'<span><small>BOOK 1 OF 14</small><b>The Envelope</b><i><i style="width:35%"></i></i></span></div>',
 calm:'<div class="tmk-calm"><em>5 min</em><em>Calm options</em><em>Simple mode</em><em>Family weekend</em></div>'};return'<div class="tmk" aria-hidden="true">'+(S2[k]||"")+'</div>'}
 tourHtml=function(st){var n=TX.length;return'<div class="pg tour2" data-testid="tour-step-'+(st+1)+'"><small>Step '+(st+1)+' of '+n+'</small><div class="mini" style="--c:var(--orange);margin:6px 0 12px"><i style="width:'+Math.round((st+1)/n*100)+'%"></i></div>'+tourShot(TX[st][2])+'<h3>'+esc(TX[st][0])+'</h3><p>'+esc(TX[st][1])+'</p><button class="btn" style="min-height:46px" data-i="next" data-testid="tour-next">'+(st<n-1?"Next":"Start walking")+'</button>'+(st?'<button class="link" data-i="back" data-testid="tour-back">Back</button>':'')+'<button class="link" data-i="skip" data-testid="tour-skip">Skip</button></div>'};
+function openCaseLetter(idx){
+var i0=idx!=null?+idx:where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0];
+if(!q)return;
+var fullText=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
+var w=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][0]:0;
+if(!fullText){try{var st=story(i0);if(st){fullText=st.text;if(st.w!=null)w=st.w}}catch(e){}}
+var who=(typeof CH!=="undefined"&&CH[w])||["Tomas Hale","Courier"];
+var thrName="";
+try{var st2=story(i0);if(st2&&typeof THR!=="undefined"&&THR[st2.thr])thrName=THR[st2.thr][0]}catch(e){}
+var html='<div class="case-letter-dlg" style="display:grid;gap:14px;text-align:left">'
++'<div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px">'
++face(w)
++'<div><b style="font-size:16px;color:var(--ink);display:block">'+esc(who[0])+'</b>'
++'<small style="color:var(--mute);font-size:13px">'+esc(who[1])+' · '+flag(q.c)+' '+esc(q.n)+'</small></div>'
++'</div>'
++'<div style="background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:16px;padding:16px 18px">'
++'<small class="eyb ppe" style="margin-bottom:8px;display:block">Current Chapter · '+(l+1)+(thrName?' · Thread: '+esc(thrName):'')+'</small>'
++'<div style="font-size:16px;line-height:1.65;color:var(--ink);margin:8px 0">'
++'<p style="margin:0;white-space:pre-wrap">'+esc(fullText)+'</p>'
++'</div>'
++(typeof MON!=="undefined"&&MON[q.c]?'<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)"><b style="color:var(--ink)">Landmark: '+esc(MON[q.c][0])+'.</b> '+esc(MON[q.c][1])+'</div>':'')
++(typeof SIG!=="undefined"&&SIG[i0%SIG.length]?'<div style="margin-top:8px;font-size:13px;color:var(--mute)"><b style="color:var(--ink)">Signal note.</b> '+esc(SIG[i0%SIG.length])+'</div>':'')
++'</div>'
++'<button class="btn cta" data-a="cancel" style="width:100%;min-height:44px;font-weight:600">Close letter</button>'
++'</div>';
+openModal(html);
+}
 var CHAP=[
 [[0,"Day one. The envelope is heavier than it looks. Inside is a map with no route drawn on it, only a small x in London, and a postmark dated tomorrow. Tomas shakes it twice. 'She is always a day ahead,' he says. Kofi files the x under Promising."],
 [1,"Rain on the first pavement. Lucía produces an umbrella that is clearly not hers. 'Found property,' she says. Kofi starts a new column: Borrowed Kindnesses."],

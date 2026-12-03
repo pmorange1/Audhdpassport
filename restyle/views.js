@@ -35,7 +35,7 @@ function magIc(){return'<svg class="cbh-mag" viewBox="0 0 64 64" aria-hidden="tr
 vCasebook=function(){var i0=where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0],sv=Object.keys(S.pz||{}).length+Object.keys(S.wp||{}).filter(function(k){return S.wp[k]==="s"}).length,ac=actionCount(),bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
  if(bt.length>130)bt=bt.slice(0,bt.lastIndexOf(" ",126))+"…";
  var hd='<small class="eyb ppe" data-testid="casebook-eyebrow">The Marlowe investigation</small><h1 class="ptitle cb-t">Casebook</h1><p class="sub hb-s">Every stamp adds evidence. Every puzzle opens another margin.</p>'
-  +'<div class="cbh" data-testid="casebook-chapter-card">'+magIc()+'<small class="eyb">Current chapter · '+(l+1)+'</small><b class="cbh-c" data-testid="casebook-chapter-city">'+flag(q.c)+' '+esc(q.n)+'</b>'+(bt?'<p>'+esc(bt)+'</p>':'')+'<div class="cbh-r"><span class="hb-gem" data-n="'+sv+'">'+sv+'</span><span><b data-testid="casebook-solved">'+sv+' puzzle'+(sv===1?"":"s")+' solved</b><small data-testid="casebook-waiting">'+(ac?ac+' waiting for you':'Nothing waiting right now')+'</small></span></div></div>';
+  +'<div class="cbh" data-a="caseletter" role="button" tabindex="0" data-testid="casebook-chapter-card" style="cursor:pointer">'+magIc()+'<small class="eyb">Current chapter · '+(l+1)+'</small><b class="cbh-c" data-testid="casebook-chapter-city">'+flag(q.c)+' '+esc(q.n)+'</b>'+(bt?'<p>'+esc(bt)+'</p>':'')+'<div class="cbh-r"><span class="hb-gem" data-n="'+sv+'">'+sv+'</span><span><b data-testid="casebook-solved">'+sv+' puzzle'+(sv===1?"":"s")+' solved</b><small data-testid="casebook-waiting">'+(ac?ac+' waiting for you':'Nothing waiting right now')+'</small></span></div><div class="cbh-open" style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--gold,#f2c14e)"><span>Read full letter</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>';
  return hd+_vCase()};
 
 /* ---- Decluttered Today + globe-free Journey ---- */
@@ -276,3 +276,32 @@ function tourShot(k){var S2={
  book:'<div class="tmk-book">'+coverSvg(0,false)+'<span><small>BOOK 1 OF 14</small><b>The Envelope</b><i><i style="width:35%"></i></i></span></div>',
  calm:'<div class="tmk-calm"><em>5 min</em><em>Calm options</em><em>Simple mode</em><em>Family weekend</em></div>'};return'<div class="tmk" aria-hidden="true">'+(S2[k]||"")+'</div>'}
 tourHtml=function(st){var n=TX.length;return'<div class="pg tour2" data-testid="tour-step-'+(st+1)+'"><small>Step '+(st+1)+' of '+n+'</small><div class="mini" style="--c:var(--orange);margin:6px 0 12px"><i style="width:'+Math.round((st+1)/n*100)+'%"></i></div>'+tourShot(TX[st][2])+'<h3>'+esc(TX[st][0])+'</h3><p>'+esc(TX[st][1])+'</p><button class="btn" style="min-height:46px" data-i="next" data-testid="tour-next">'+(st<n-1?"Next":"Start walking")+'</button>'+(st?'<button class="link" data-i="back" data-testid="tour-back">Back</button>':'')+'<button class="link" data-i="skip" data-testid="tour-skip">Skip</button></div>'};
+
+
+function openCaseLetter(idx){
+ var i0=idx!=null?+idx:where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0];
+ if(!q)return;
+ var fullText=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
+ var w=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][0]:0;
+ if(!fullText){try{var st=story(i0);if(st){fullText=st.text;if(st.w!=null)w=st.w}}catch(e){}}
+ var who=(typeof CH!=="undefined"&&CH[w])||["Tomas Hale","Courier"];
+ var thrName="";
+ try{var st2=story(i0);if(st2&&typeof THR!=="undefined"&&THR[st2.thr])thrName=THR[st2.thr][0]}catch(e){}
+ var html='<div class="case-letter-dlg" style="display:grid;gap:14px;text-align:left">'
+  +'<div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px">'
+   +face(w)
+   +'<div><b style="font-size:16px;color:var(--ink);display:block">'+esc(who[0])+'</b>'
+   +'<small style="color:var(--mute);font-size:13px">'+esc(who[1])+' · '+flag(q.c)+' '+esc(q.n)+'</small></div>'
+  +'</div>'
+  +'<div style="background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:16px;padding:16px 18px">'
+   +'<small class="eyb ppe" style="margin-bottom:8px;display:block">Current Chapter · '+(l+1)+(thrName?' · Thread: '+esc(thrName):'')+'</small>'
+   +'<div style="font-size:16px;line-height:1.65;color:var(--ink);margin:8px 0">'
+    +'<p style="margin:0;white-space:pre-wrap">'+esc(fullText)+'</p>'
+   +'</div>'
+   +(typeof MON!=="undefined"&&MON[q.c]?'<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)"><b style="color:var(--ink)">Landmark: '+esc(MON[q.c][0])+'.</b> '+esc(MON[q.c][1])+'</div>':'')
+   +(typeof SIG!=="undefined"&&SIG[i0%SIG.length]?'<div style="margin-top:8px;font-size:13px;color:var(--mute)"><b style="color:var(--ink)">Signal note.</b> '+esc(SIG[i0%SIG.length])+'</div>':'')
+  +'</div>'
+  +'<button class="btn cta" data-a="cancel" style="width:100%;min-height:44px;font-weight:600">Close letter</button>'
+ +'</div>';
+ openModal(html);
+}
