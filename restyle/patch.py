@@ -131,7 +131,7 @@ rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
 # ---- streamlined views (overrides placed after the originals) -------------
 # STABLE inject (reversible): add "story-runtime.js" to the tuple when the full ~87KB file is on the branch.
 # See restyle/REVERT_STORY_RUNTIME.md
-VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js"))
+VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js", "story-runtime.js"))
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
 
 # ---- bug fixes in the base app -------------------------------------------------
