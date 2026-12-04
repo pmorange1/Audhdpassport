@@ -153,7 +153,8 @@ rep('function chCollect(){', r"""function chObj(cur,txt){var ser=function(o){ret
  if(ls.join("\n")===cur.map(ser).join("\n")&&!cur.some(function(o){return typeof o==="string"}))return cur;
  if(!ls.length)ls=["Keep showing up"];
  var h=0;return ls.map(function(l){var old=cur.filter(function(o){return ser(o)===l})[0];if(old&&typeof old!=="string"){h=old.h;return old}
-  var m=l.match(/^(.*?) · (\d+(?:\.\d+)?)h · (.+)$/);if(m){h=+m[2];return{d:m[1],h:h,t:m[3]}}h+=5;return{d:"Custom",h:h,t:l}})}\nfunction chCollect(){""")
+  var m=l.match(/^(.*?) · (\d+(?:\.\d+)?)h · (.+)$/);if(m){h=+m[2];return{d:m[1],h:h,t:m[3]}}h+=5;return{d:"Custom",h:h,t:l}})}
+function chCollect(){""")
 rep('if(m>=45){mult=1.25;S.deepSessions', 'if(m>=45){S.deepSessions')
 rep('"+dm+" Stamp"+(dm>1?"s":"")', '"+dm+" Mark"+(dm>1?"s":"")')
 rep('"+dm+" Stamp. "+m+"m logged."', '"+dm+" Mark. "+m+"m logged."')

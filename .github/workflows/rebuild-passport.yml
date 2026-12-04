@@ -54,8 +54,8 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Rebuild frontend/index.html
-        run: node build.cjs
+      - name: Rebuild and test (blocks broken builds from going live)
+        run: npm test
 
       - name: Commit and push rebuilt file
         run: |
