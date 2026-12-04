@@ -44,23 +44,10 @@ if (!fs.existsSync(page) || fs.statSync(page).size < 400000) {
 // Syntax-check every inline script in the built page. slim.js falls back to the unslimmed page when
 // it can't parse it, so without this a syntax error in a restyle/ source would still "build".
 {
-  const vm = require('vm');
-  const html = fs.readFileSync(page, 'utf8');
-  const re = /<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi;
-  let m, n = 0, bad = 0;
-  while ((m = re.exec(html))) {
-    const type = (m[1].match(/\btype\s*=\s*["']?([^"'\s>]+)/i) || [])[1];
-    if (type && !/^(text|application)\/(javascript|ecmascript)$/i.test(type)) continue;
-    n++;
-    try { new vm.Script(m[2], { filename: `frontend/index.html inline script #${n}` }); }
-    catch (e) {
-      bad++;
-      const line = html.slice(0, m.index).split('\n').length;
-      console.error(`BUILD FAILED: the built page has a JavaScript syntax error in inline script #${n} (starts on line ${line} of frontend/index.html): ${e.message}`);
-    }
-  }
-  if (bad) {
-    console.error('Fix the restyle/ source or restyle/patch.py change that introduced it (node scripts/syntax.cjs names the source file), then run npm run build again.');
+  const { checkPageScripts, formatFailures } = require(path.join(repoRoot, 'scripts', 'page_syntax.cjs'));
+  const failures = checkPageScripts(fs.readFileSync(page, 'utf8'));
+  if (failures.length) {
+    console.error(formatFailures(failures));
     process.exit(1);
   }
 }
