@@ -1,0 +1,45 @@
+name: PR check
+
+# Runs on every pull request into main. Branch protection requires the "test" job to pass
+# before a PR can merge, so broken patches never reach the live app.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Continuity, syntax, build, audit and smoke tests
+        run: npm test
+
+      - name: Committed frontend/index.html matches the rebuilt sources
+        run: |
+          if ! git diff --quiet -- frontend/index.html; then
+            echo "::error file=frontend/index.html::frontend/index.html is out of date with restyle/ sources."
+            echo "Run 'npm run build' locally and commit the regenerated frontend/index.html."
+            git diff --stat -- frontend/index.html
+            exit 1
+          fi
+          echo "frontend/index.html is up to date."
