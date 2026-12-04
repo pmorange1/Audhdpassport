@@ -35,38 +35,4 @@ jobs:
         run: npm test
 
       - name: Committed frontend/index.html matches the rebuilt sources
-        run: |
-          if git diff --quiet -- frontend/index.html; then
-            echo "frontend/index.html is up to date."
-            exit 0
-          fi
-          FIX='npm run build && git add frontend/index.html && git commit -m "chore: rebuild frontend/index.html" && git push'
-          echo "::error file=frontend/index.html,title=frontend/index.html is stale::The committed page does not match the restyle/ sources. Fix it by running: $FIX"
-          echo ""
-          echo "=================================================================="
-          echo " STALE frontend/index.html"
-          echo "=================================================================="
-          echo " You changed restyle/ sources but did not commit the rebuilt page."
-          echo ""
-          echo " Fix: run this from the repo root on your PR branch:"
-          echo ""
-          echo "   $FIX"
-          echo ""
-          echo " Then this check reruns automatically on the new push."
-          echo "=================================================================="
-          echo ""
-          git diff --stat -- frontend/index.html
-          {
-            echo "## frontend/index.html is stale"
-            echo ""
-            echo "The committed page does not match what the \`restyle/\` sources rebuild to."
-            echo ""
-            echo "**Fix:** run this from the repo root on your PR branch:"
-            echo ""
-            echo '```bash'
-            echo "$FIX"
-            echo '```'
-            echo ""
-            echo "The check reruns automatically when you push."
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit 1
+        run: bash scripts/check_fresh.sh
