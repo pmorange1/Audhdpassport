@@ -1,12 +1,12 @@
 // Regression tests for the built-page syntax check (scripts/page_syntax.cjs, run by build.cjs).
 // Unit cases pin the exact line numbers on small pages; the end-to-end case breaks a real restyle/
 // source in a throwaway copy of the repo and checks that `node build.cjs` fails, points at the right
-// line of frontend/index.html, and says how to fix it.
+// line of frontend/index.html, and says how to fix it, down to the exact column in the source file.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { checkPageScripts, attributeLine, formatFailures } = require('./page_syntax.cjs');
+const { checkPageScripts, attributeLine, formatFailures, pySegments, sourceSnippet } = require('./page_syntax.cjs');
 
 const root = path.resolve(__dirname, '..');
 let failures = 0;
@@ -55,7 +55,7 @@ const eq = (name, what, got, want) => { if (got !== want) fail(name, `${what}: e
     const text = formatFailures(r);
     for (const s of [
       'BUILD FAILED',
-      'frontend/index.html line 8 (inline script #2, which starts on line 6)',
+      'frontend/index.html line 8, column 16 (inline script #2, which starts on line 6)',
       '> const broken = ;',
       'node scripts/syntax.cjs',
       'npm run build',
@@ -155,7 +155,120 @@ const eq = (name, what, got, want) => { if (got !== want) fail(name, `${what}: e
   }
 }
 
-// 5. End to end: break a real source in a throwaway copy of the repo, run `node build.cjs`, and check
+
+// 5. Column-level attribution: the bad character in the page maps to the exact character in the source.
+//    `srcAt` returns the source character a result points at, so each case checks the column lands on
+//    the bad token itself, not just somewhere on the right line.
+{
+  const srcAt = (sources, r) => (r && r.column != null ? sources[r.file].split('\n')[r.line - 1][r.column] : undefined);
+  const page = (...lines) => lines;
+
+  // a) Verbatim line, different indentation in the page and in the module.
+  {
+    const sources = { 'restyle/views.js': 'function a(){\n        const x = ;\n}' };
+    const line = '  const x = ;';
+    const r = attributeLine(page('function a(){', line, '}'), 2, sources, { column: line.indexOf(';') });
+    eq('col indent', 'line', r && r.line, 2);
+    eq('col indent', 'column', r && r.column, '        const x = ;'.indexOf(';'));
+    eq('col indent', 'character', srcAt(sources, r), ';');
+  }
+  // b) Mid-line injection: patch.py splices text between two base pieces; the bad token is inside the
+  //    injected text, which follows \' and \\ escapes, so the source column must skip them.
+  {
+    const py = "rep('syncOff();applyCustom();', 'syncOff();say(\\'a\\\\b\\', badCall(;applyCustom();')";
+    const sources = {
+      'restyle/original-index.html': 'function render(){syncOff();applyCustom();var t=1;}',
+      'restyle/patch.py': 'import sys\n' + py,
+    };
+    const line = "function render(){syncOff();say('a\\b', badCall(;applyCustom();var t=1;}";
+    const col = line.indexOf('(;') + 1;
+    const r = attributeLine(page(line), 1, sources, { column: col });
+    eq('col mid-line injection', 'file', r && r.file, 'restyle/patch.py');
+    eq('col mid-line injection', 'line', r && r.line, 2);
+    eq('col mid-line injection', 'column', r && r.column, py.indexOf('(;') + 1);
+    eq('col mid-line injection', 'character', srcAt(sources, r), ';');
+  }
+  // c) Same splice, but the bad token is in the base text after the injection: the column maps into
+  //    original-index.html, not into patch.py.
+  {
+    const sources = {
+      'restyle/original-index.html': '<script>\n    var tail = (1, 2,, 3);applyRest();\n</script>',
+      'restyle/patch.py': "rep('var tail', 'injectedHelper();var tail')",
+    };
+    const line = 'injectedHelper();var tail = (1, 2,, 3);applyRest();';
+    const r = attributeLine(page(line), 1, sources, { column: line.indexOf(',,') + 1 });
+    eq('col base after injection', 'file', r && r.file, 'restyle/original-index.html');
+    eq('col base after injection', 'line', r && r.line, 2);
+    eq('col base after injection', 'column', r && r.column, '    var tail = (1, 2,, 3);applyRest();'.indexOf(',,') + 1);
+    eq('col base after injection', 'character', srcAt(sources, r), ',');
+  }
+  // d) An injection whose literal holds \n: the page line is the second segment, so the column
+  //    counts from just after the \n escape, not from the start of the literal.
+  {
+    const py = "rep('x();', \"x();\\nconst after = {a: 1 b: 2};\\nmore();\")";
+    const sources = { 'restyle/patch.py': py };
+    const line = 'const after = {a: 1 b: 2};';
+    const r = attributeLine(page('x();', line, 'more();'), 2, sources, { column: line.indexOf('b:') });
+    eq('col after newline escape', 'column', r && r.column, py.indexOf('b:'));
+    eq('col after newline escape', 'character', srcAt(sources, r), 'b');
+  }
+  // e) A line inside a triple-quoted r""" replacement keeps its own columns.
+  {
+    const sources = { 'restyle/patch.py': 'rep(\'f(){\', r\"\"\"f(){\n\tif(!ls.length)ls=["Keep";\n}\"\"\")' };
+    const line = 'if(!ls.length)ls=["Keep";';
+    const r = attributeLine(page('f(){', line, '}'), 2, sources, { column: line.indexOf(';') });
+    eq('col triple-quoted', 'column', r && r.column, '\tif(!ls.length)ls=["Keep";'.indexOf(';'));
+    eq('col triple-quoted', 'character', srcAt(sources, r), ';');
+  }
+  // f) No page column: still the right line, with no invented column.
+  {
+    const sources = { 'restyle/views.js': 'var a = 1;\nconst x = ;' };
+    const r = attributeLine(page('const x = ;'), 1, sources);
+    eq('col unknown', 'line', r && r.line, 2);
+    eq('col unknown', 'column', r && r.column, null);
+  }
+  // g) pySegments: every character of an unescaped literal points back at its source character.
+  {
+    const py = "rep('a\\'b', \"c\\\\d\\ne\")";
+    const segs = pySegments(py);
+    for (const seg of segs.slice(1)) {
+      for (let i = 0; i < seg.text.length; i++) {
+        const src = py[seg.map[i]];
+        const ok = src === seg.text[i] || (src === '\\' && py[seg.map[i] + 1] === seg.text[i]);
+        if (!ok) fail('pySegments map', `"${seg.text}"[${i}] maps to ${JSON.stringify(src)}`);
+      }
+    }
+    eq('pySegments map', 'segments', segs.slice(1).map((x) => x.text).join('|'), "a'b|c\\d|e");
+  }
+  // h) The report: page and source columns (1-based), a caret under the bad character, and a window
+  //    around it for long lines.
+  {
+    const py = "rep('syncOff();', 'syncOff();" + 'x'.repeat(120) + "(;" + 'y'.repeat(80) + "')";
+    const sources = { 'restyle/patch.py': py };
+    const line = 'syncOff();' + 'x'.repeat(120) + '(;' + 'y'.repeat(80);
+    const f = [{ script: 1, scriptLine: 1, line: 1, column: line.indexOf('(;') + 1, message: "Unexpected token ';'", code: line.slice(0, 160) }];
+    const text = formatFailures(f, sources, 'frontend/index.html', line);
+    const srcCol = py.indexOf('(;') + 1;
+    for (const want of [
+      `frontend/index.html line 1, column ${line.indexOf('(;') + 2} (inline script #1`,
+      `Source: restyle/patch.py line 1, column ${srcCol + 1} (text injected by restyle/patch.py)`,
+      `Fix the injected text in restyle/patch.py line 1, column ${srcCol + 1}.`,
+    ]) if (!text.includes(want)) fail('col report', `report is missing "${want}":\n${text}`);
+    const lines = text.split('\n');
+    const i = lines.findIndex((l) => /^\s+1 \| /.test(l));
+    if (i < 0) fail('col report', `report has no source snippet:\n${text}`);
+    else {
+      const codeLine = lines[i], caretLine = lines[i + 1] || '';
+      eq('col report', 'caret sits under the bad character', codeLine[caretLine.indexOf('^')], ';');
+      if (!codeLine.includes('…')) fail('col report', 'long source line should be cut to a window with "…"');
+      if (codeLine.length > 130) fail('col report', `snippet should be windowed, got ${codeLine.length} chars`);
+    }
+    const short = sourceSnippet('ab\nlet q = ;\n', 2, 'let q = ;'.indexOf(';'));
+    eq('col report', 'short snippet', short.join('\n'), '      2 | let q = ;\n        |         ^');
+  }
+}
+
+// 6. End to end: break a real source in a throwaway copy of the repo, run `node build.cjs`, and check
 //    the build fails, points at the right page line, and names the exact file and line to fix.
 const hasPython = spawnSync('python3', ['--version']).status === 0;
 const e2eCases = [
@@ -163,13 +276,13 @@ const e2eCases = [
     name: 'malformed restyle/views.js line',
     marker: 'const __gp_marker_views__ = ;',
     breakIt: (dir, marker) => insertAfterLine(path.join(dir, 'restyle', 'views.js'), 120, marker),
-    expect: { file: 'restyle/views.js', line: 121, fix: 'Fix restyle/views.js line 121.' },
+    expect: { file: 'restyle/views.js', line: 121, column: 29 },
   },
   {
     name: 'malformed restyle/fixes.js line',
     marker: 'const __gp_marker_fixes__ = ;',
     breakIt: (dir, marker) => insertAfterLine(path.join(dir, 'restyle', 'fixes.js'), 200, marker),
-    expect: { file: 'restyle/fixes.js', line: 201, fix: 'Fix restyle/fixes.js line 201.' },
+    expect: { file: 'restyle/fixes.js', line: 201, column: 29 },
   },
   {
     name: 'malformed restyle/patch.py injection spliced mid-line',
@@ -183,6 +296,20 @@ const e2eCases = [
       return at + 1;
     },
     expect: { file: 'restyle/patch.py', injection: true, pageLineStartsWith: true },
+  },
+  {
+    // The bad token lands in the middle of a real base-page line, with base text on both sides.
+    name: 'malformed restyle/patch.py injection spliced into the middle of a base line',
+    marker: '__gp_mid__(;',
+    breakIt: (dir, marker) => {
+      const file = path.join(dir, 'restyle', 'patch.py');
+      const lines = fs.readFileSync(file, 'utf8').split('\n');
+      const at = lines.findIndex((l) => l.startsWith('Path(sys.argv[2]).write_text'));
+      lines.splice(at, 0, `rep('function render(){syncOff();', 'function render(){syncOff();${marker}')`);
+      fs.writeFileSync(file, lines.join('\n'));
+      return at + 1;
+    },
+    expect: { file: 'restyle/patch.py', injection: true, pageLineContains: true },
   },
 ];
 
@@ -203,29 +330,41 @@ if (!hasPython) {
       fs.cpSync(root, dir, { recursive: true, filter: (src) => !skip.has(path.basename(src)) });
       const srcLine = c.breakIt(dir, c.marker);
       const want = { line: srcLine, ...c.expect };
+      if (want.column == null) {
+        // 1-based column of the marker's ';' in the line that was written into the source file.
+        const written = fs.readFileSync(path.join(dir, want.file), 'utf8').split('\n')[srcLine - 1];
+        want.column = written.indexOf(c.marker) + c.marker.lastIndexOf(';') + 1;
+      }
+      const where = `${want.file} line ${want.line}, column ${want.column}`;
       const r = spawnSync(process.execPath, ['build.cjs'], { cwd: dir, encoding: 'utf8' });
       const out = (r.stdout || '') + (r.stderr || '');
       const name = c.name;
       if (r.status !== 1) fail(name, `build should exit 1, exited ${r.status}\n${out.slice(-2000)}`);
       if (out.includes('Prepared production build')) fail(name, 'build still prepared dist/');
       if (fs.existsSync(path.join(dir, 'dist'))) fail(name, 'dist/ was created for a broken page');
-      const m = out.match(/frontend\/index\.html line (\d+) \(inline script #(\d+), which starts on line (\d+)\): (.+)/);
+      const m = out.match(/frontend\/index\.html line (\d+), column (\d+) \(inline script #(\d+), which starts on line (\d+)\): (.+)/);
       if (!m) {
         fail(name, `build output does not name the page line:\n${out.slice(-2000)}`);
       } else {
-        const pageLine = (fs.readFileSync(path.join(dir, 'frontend', 'index.html'), 'utf8').split('\n')[Number(m[1]) - 1] || '').trim();
-        if (want.pageLineStartsWith ? !pageLine.startsWith(c.marker) : pageLine !== c.marker) {
-          fail(name, `reported page line does not hold the malformed code: ${JSON.stringify(pageLine.slice(0, 120))}`);
-        }
-        if (!/Unexpected token/.test(m[4])) fail(name, `message should name the bad token, got "${m[4]}"`);
+        const rawPage = fs.readFileSync(path.join(dir, 'frontend', 'index.html'), 'utf8').split('\n')[Number(m[1]) - 1] || '';
+        const pageLine = rawPage.trim();
+        const holds = want.pageLineContains ? pageLine.includes(c.marker) && !pageLine.startsWith(c.marker)
+          : want.pageLineStartsWith ? pageLine.startsWith(c.marker) : pageLine === c.marker;
+        if (!holds) fail(name, `reported page line does not hold the malformed code: ${JSON.stringify(pageLine.slice(0, 120))}`);
+        eq(name, 'page column points at the bad ;', rawPage[Number(m[2]) - 1], ';');
+        if (!/Unexpected token/.test(m[5])) fail(name, `message should name the bad token, got "${m[5]}"`);
       }
-      const sourceLine = want.injection
-        ? `Source: ${want.file} line ${want.line} (text injected by restyle/patch.py)`
-        : `Source: ${want.file} line ${want.line}`;
+      const sourceLine = want.injection ? `Source: ${where} (text injected by restyle/patch.py)` : `Source: ${where}`;
       if (!out.split('\n').some((l) => l.trim() === sourceLine)) fail(name, `build output should say "${sourceLine}":\n${out.slice(out.indexOf('BUILD FAILED'))}`);
-      const fixLine = want.fix || `Fix the injected text in ${want.file} line ${want.line}.`;
+      const fixLine = want.injection ? `Fix the injected text in ${where}.` : `Fix ${where}.`;
       if (!out.includes(fixLine)) fail(name, `build output should say "${fixLine}"`);
-      for (const s of [`> ${c.marker}`, 'npm run build', 'nothing was deployed']) {
+      // The caret in the source snippet sits under the bad character of the source line.
+      const outLines = out.split('\n');
+      const si = outLines.findIndex((l) => l.startsWith(`      ${want.line} | `));
+      if (si < 0) fail(name, 'build output has no source snippet with a caret');
+      else eq(name, 'caret sits under the bad ;', outLines[si][(outLines[si + 1] || '').indexOf('^')], ';');
+      if (!out.split('\n').some((l) => l.trim().startsWith('> ') && l.includes(c.marker))) fail(name, `build output should quote the page line holding "${c.marker}"`);
+      for (const s of ['npm run build', 'nothing was deployed']) {
         if (!out.includes(s)) fail(name, `build output is missing "${s}"`);
       }
     } finally {
@@ -235,4 +374,4 @@ if (!hasPython) {
 }
 
 if (failures) { console.error(`page syntax regression tests: ${failures} failure(s)`); process.exit(1); }
-console.log('page syntax regression tests passed (exact error lines, source attribution: modules, duplicates, patch.py injections, column, not found; end-to-end: views.js, fixes.js, patch.py injection)');
+console.log('page syntax regression tests passed (exact error lines and columns; source attribution to the exact character: modules, indentation, duplicates, patch.py escapes and mid-line splices, triple-quoted, base text after an injection, not found; end-to-end: views.js, fixes.js, patch.py injection at line start and mid-line)');

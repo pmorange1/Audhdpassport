@@ -1,6 +1,7 @@
 // Syntax-checks every inline JavaScript block in a built HTML page, reports each error with its exact
-// line in the page, and traces that line back to where it came from: a restyle/ source file, a
-// restyle/patch.py injection, or the base restyle/original-index.html. Used by build.cjs (so a broken
+// line and column in the page, and traces the bad character back to the exact line and column it came
+// from: a restyle/ source file, a restyle/patch.py injection (mapped through the Python string escapes),
+// or the base restyle/original-index.html. Used by build.cjs (so a broken
 // page can never "build") and covered by scripts/test_page_syntax.cjs.
 const fs = require('fs');
 const path = require('path');
@@ -56,10 +57,6 @@ function loadSources(restyleDir) {
   return sources;
 }
 
-// patch.py writes injections as Python string literals, so `\n`, `\'`, `\"` and `\\` in its source
-// are a newline, a quote and a backslash in the page.
-const unescapePy = (s) => s.replace(/\\(\\|'|"|n)/g, (_, c) => (c === 'n' ? '\n' : c));
-
 // Line in patch.py where the rep(...) / assignment holding `line` (1-based) starts.
 function patchStatementStart(pyLines, line) {
   for (let i = line - 1; i >= 0; i--) {
@@ -68,23 +65,47 @@ function patchStatementStart(pyLines, line) {
   return line;
 }
 
-// The text a patch.py source line contributes to the page: the contents of each quoted literal,
-// unescaped and split at newlines, plus the raw line itself (lines inside r"""...""" are verbatim).
+// A piece of page text a source line contributes, with `map[i]` = the 0-based column in the source
+// line that produced character i of `text` (`map[text.length]` = the column just past it).
+const identity = (text) => ({ text, map: Array.from({ length: text.length + 1 }, (_, i) => i) });
+
+// The text a patch.py source line contributes to the page: the raw line itself (lines inside
+// r"""...""" are verbatim), plus the contents of each quoted literal. patch.py writes injections as
+// Python string literals, so `\n`, `\'`, `\"` and `\\` in its source are a newline, a quote and a
+// backslash in the page: each literal is unescaped, split at newlines, and every character keeps the
+// column of the source character (or escape) it came from.
 function pySegments(pyLine) {
-  const segs = [pyLine];
+  const segs = [identity(pyLine)];
   const re = /'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)"/g;
   let m;
-  while ((m = re.exec(pyLine))) segs.push(...unescapePy(m[1] != null ? m[1] : m[2]).split('\n'));
+  while ((m = re.exec(pyLine))) {
+    const body = m[1] != null ? m[1] : m[2];
+    const base = m.index + 1;
+    let text = '', map = [];
+    for (let i = 0; i < body.length;) {
+      const col = base + i;
+      if (body[i] === '\\' && /[\\'"n]/.test(body[i + 1] || '')) {
+        if (body[i + 1] === 'n') { map.push(col); segs.push({ text, map }); text = ''; map = []; }
+        else { text += body[i + 1]; map.push(col); }
+        i += 2;
+      } else { text += body[i]; map.push(col); i++; }
+    }
+    map.push(base + body.length);
+    segs.push({ text, map });
+  }
   return segs;
 }
 
 // Traces page line `line` (1-based) to its source. Returns
-//   { file, line, kind: 'source' | 'injection' | 'base', statementLine?, alternatives: [...] } or null.
+//   { file, line, column, kind: 'source' | 'injection' | 'base', statementLine?, alternatives: [...] }
+// or null. `column` is the 0-based column in the source line of the character at page column
+// `column` (the bad token), or null when the page column is unknown.
 // 1. Verbatim: source lines equal to the page line, ranked by how many surrounding lines also match,
 //    so a line that appears in several files goes to the one whose neighbours agree.
 // 2. Partial: when patch.py splices text into the middle of a line, the page line is a mix of
 //    pieces. The longest source piece found in the page line wins; when the bad token's column is
-//    known, the piece must cover it, so the blame lands on the piece that actually broke.
+//    known, the piece must cover it, so the blame lands on the piece that actually broke, and the
+//    offset of the bad token inside the piece is mapped back through the piece's escapes.
 function attributeLine(pageLines, line, sources, { column = null, context = 4 } = {}) {
   const raw = pageLines[line - 1] || '';
   const target = raw.trim();
@@ -96,8 +117,18 @@ function attributeLine(pageLines, line, sources, { column = null, context = 4 } 
     return { ...best, alternatives };
   };
 
-  const norm = {};
-  for (const [file, text] of Object.entries(sources)) norm[file] = text.split('\n').map((l) => l.trim());
+  const lead = (l) => l.length - l.trimStart().length;
+  const rawLines = {}, norm = {};
+  for (const [file, text] of Object.entries(sources)) {
+    rawLines[file] = text.split('\n');
+    norm[file] = rawLines[file].map((l) => l.trim());
+  }
+  // Same text, maybe different indentation: shift the page column by the indentation difference.
+  const exactColumn = (srcRaw) => {
+    if (column == null) return null;
+    const off = Math.max(0, column - lead(raw));
+    return Math.min(lead(srcRaw) + off, srcRaw.length);
+  };
 
   const exact = [];
   for (const [file, lines] of Object.entries(norm)) {
@@ -109,7 +140,7 @@ function attributeLine(pageLines, line, sources, { column = null, context = 4 } 
         const p = (pageLines[line - 1 + d] || '').trim();
         if (p && lines[i + d] === p) score++;
       }
-      exact.push({ file, line: i + 1, score, kind: kindOf(file) });
+      exact.push({ file, line: i + 1, column: exactColumn(rawLines[file][i]), score, kind: kindOf(file) });
     });
   }
   if (exact.length) {
@@ -119,18 +150,23 @@ function attributeLine(pageLines, line, sources, { column = null, context = 4 } 
   }
 
   const partial = [];
-  for (const [file, text] of Object.entries(sources)) {
-    text.split('\n').forEach((l, i) => {
-      const segs = file === 'restyle/patch.py' ? pySegments(l) : [l];
-      let best = 0;
+  for (const [file, lines] of Object.entries(rawLines)) {
+    lines.forEach((l, i) => {
+      const segs = file === 'restyle/patch.py' ? pySegments(l) : [identity(l)];
+      let best = 0, bestCol = null;
       for (const seg of segs) {
-        const piece = seg.trim();
+        const piece = seg.text.trim();
         if (piece.length < 8 || piece.length <= best) continue;
+        const start = lead(seg.text);
         for (let at = raw.indexOf(piece); at !== -1; at = raw.indexOf(piece, at + 1)) {
-          if (column == null || (column >= at && column <= at + piece.length)) { best = piece.length; break; }
+          if (column == null || (column >= at && column <= at + piece.length)) {
+            best = piece.length;
+            bestCol = column == null ? null : seg.map[start + column - at];
+            break;
+          }
         }
       }
-      if (best) partial.push({ file, line: i + 1, score: best, kind: kindOf(file) });
+      if (best) partial.push({ file, line: i + 1, column: bestCol, score: best, kind: kindOf(file) });
     });
   }
   if (!partial.length) return null;
@@ -139,9 +175,12 @@ function attributeLine(pageLines, line, sources, { column = null, context = 4 } 
   return finish(best, partial.slice(1).filter((c) => c.score === best.score && rank[c.kind] === rank[best.kind]));
 }
 
+// "line 12, column 34": columns are shown 1-based, as editors count them.
+const at = (line, column) => `line ${line}${column != null ? `, column ${column + 1}` : ''}`;
+
 function describeSource(src) {
   if (!src) return null;
-  const where = `${src.file} line ${src.line}`;
+  const where = `${src.file} ${at(src.line, src.column)}`;
   if (src.kind === 'injection') {
     const stmt = src.statementLine && src.statementLine !== src.line ? `, in the replacement that starts on line ${src.statementLine}` : '';
     return `${where} (text injected by restyle/patch.py${stmt})`;
@@ -150,17 +189,32 @@ function describeSource(src) {
   return where;
 }
 
+// The source line with a caret under the exact character. Long lines (patch.py injections can run to
+// thousands of characters) are cut to a window around the column, marked with "…".
+function sourceSnippet(text, line, column, { before = 60, after = 40 } = {}) {
+  const src = (text.split('\n')[line - 1] || '').replace(/\t/g, ' ');
+  const from = Math.max(0, column - before);
+  const to = Math.min(src.length, column + after);
+  const shown = (from > 0 ? '…' : '') + src.slice(from, to) + (to < src.length ? '…' : '');
+  const gutter = String(line);
+  return [
+    `      ${gutter} | ${shown}`,
+    `      ${' '.repeat(gutter.length)} | ${' '.repeat(column - from + (from > 0 ? 1 : 0))}^`,
+  ];
+}
+
 // failures: from checkPageScripts. sources: from loadSources, or omitted to skip attribution.
 function formatFailures(failures, sources, pageName = 'frontend/index.html', pageText) {
   const pageLines = pageText ? pageText.split('\n') : null;
   const out = [`BUILD FAILED: the built page has ${failures.length} JavaScript syntax error${failures.length > 1 ? 's' : ''}, so nothing was deployed.`];
   const found = [];
   for (const f of failures) {
-    out.push(`  ${pageName} line ${f.line} (inline script #${f.script}, which starts on line ${f.scriptLine}): ${f.message}`);
+    out.push(`  ${pageName} ${at(f.line, f.column)} (inline script #${f.script}, which starts on line ${f.scriptLine}): ${f.message}`);
     if (f.code) out.push(`    > ${f.code}`);
     const src = sources && pageLines ? attributeLine(pageLines, f.line, sources, { column: f.column }) : null;
     if (src) {
       out.push(`    Source: ${describeSource(src)}`);
+      if (src.column != null && sources[src.file] != null) out.push(...sourceSnippet(sources[src.file], src.line, src.column));
       for (const alt of src.alternatives) out.push(`    Also matches: ${describeSource(alt)}`);
       found.push(src);
     } else if (sources) {
@@ -171,14 +225,14 @@ function formatFailures(failures, sources, pageName = 'frontend/index.html', pag
     out.push('Fix:');
     const seen = new Set();
     for (const s of found) {
-      const key = `${s.file}:${s.line}`;
+      const key = `${s.file}:${s.line}:${s.column}`;
       if (seen.has(key)) continue;
       seen.add(key);
       out.push(s.kind === 'injection'
-        ? `  - Fix the injected text in ${s.file} line ${s.line}${s.statementLine && s.statementLine !== s.line ? ` (replacement starting on line ${s.statementLine})` : ''}.`
+        ? `  - Fix the injected text in ${s.file} ${at(s.line, s.column)}${s.statementLine && s.statementLine !== s.line ? ` (replacement starting on line ${s.statementLine})` : ''}.`
         : s.kind === 'base'
-          ? `  - Check the restyle/patch.py replacement that touches ${s.file} around line ${s.line}.`
-          : `  - Fix ${s.file} line ${s.line}.`);
+          ? `  - Check the restyle/patch.py replacement that touches ${s.file} around ${at(s.line, s.column)}.`
+          : `  - Fix ${s.file} ${at(s.line, s.column)}.`);
     }
     out.push('  - Then run `npm run build` again.');
   } else {
@@ -189,4 +243,4 @@ function formatFailures(failures, sources, pageName = 'frontend/index.html', pag
   return out.join('\n');
 }
 
-module.exports = { checkPageScripts, loadSources, attributeLine, formatFailures };
+module.exports = { checkPageScripts, loadSources, attributeLine, formatFailures, pySegments, sourceSnippet };
