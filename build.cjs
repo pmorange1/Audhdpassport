@@ -44,10 +44,13 @@ if (!fs.existsSync(page) || fs.statSync(page).size < 400000) {
 // Syntax-check every inline script in the built page. slim.js falls back to the unslimmed page when
 // it can't parse it, so without this a syntax error in a restyle/ source would still "build".
 {
-  const { checkPageScripts, formatFailures } = require(path.join(repoRoot, 'scripts', 'page_syntax.cjs'));
-  const failures = checkPageScripts(fs.readFileSync(page, 'utf8'));
+  const { checkPageScripts, loadSources, formatFailures } = require(path.join(repoRoot, 'scripts', 'page_syntax.cjs'));
+  const html = fs.readFileSync(page, 'utf8');
+  const failures = checkPageScripts(html);
   if (failures.length) {
-    console.error(formatFailures(failures));
+    let sources = null;
+    try { sources = loadSources(restyleDir); } catch (e) { /* report without attribution */ }
+    console.error(formatFailures(failures, sources, 'frontend/index.html', html));
     process.exit(1);
   }
 }
