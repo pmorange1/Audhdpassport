@@ -53,6 +53,7 @@ function makeRepo({ git = true, commitPage = true, skip = [] } = {}) {
 function run(dir, build) {
   const summary = path.join(os.tmpdir(), `check-fresh-summary-${process.pid}-${Math.random().toString(36).slice(2)}.md`);
   const env = { ...process.env, GITHUB_STEP_SUMMARY: summary, CHECK_FRESH_BUILD: build };
+  delete env.GP_DIAGNOSTICS; // keep deliberately broken builds from emitting CI annotations
   // Keep a no-git case from finding an enclosing repo (the os tmpdir is never inside one in CI).
   env.GIT_CEILING_DIRECTORIES = path.dirname(dir);
   const r = spawnSync('bash', [script], { cwd: dir, encoding: 'utf8', env });

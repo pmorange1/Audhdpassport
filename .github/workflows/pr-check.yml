@@ -33,6 +33,9 @@ jobs:
 
       - name: Continuity, syntax, build, audit and smoke tests
         run: npm test
+        env:
+          # A syntax error in the build shows up as an annotation on the exact source line and column.
+          GP_DIAGNOSTICS: github
 
       - name: Committed frontend/index.html matches the rebuilt sources
         run: bash scripts/check_fresh.sh

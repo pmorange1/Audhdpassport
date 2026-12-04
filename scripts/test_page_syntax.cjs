@@ -336,7 +336,8 @@ if (!hasPython) {
         want.column = written.indexOf(c.marker) + c.marker.lastIndexOf(';') + 1;
       }
       const where = `${want.file} line ${want.line}, column ${want.column}`;
-      const r = spawnSync(process.execPath, ['build.cjs'], { cwd: dir, encoding: 'utf8' });
+      const env = { ...process.env }; delete env.GP_DIAGNOSTICS; // this test reads the human report
+      const r = spawnSync(process.execPath, ['build.cjs'], { cwd: dir, encoding: 'utf8', env });
       const out = (r.stdout || '') + (r.stderr || '');
       const name = c.name;
       if (r.status !== 1) fail(name, `build should exit 1, exited ${r.status}\n${out.slice(-2000)}`);

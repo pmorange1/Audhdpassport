@@ -5,8 +5,9 @@
   "description": "Globetrotter Passport production build",
   "scripts": {
     "build": "node build.cjs",
+    "diagnostics": "node build.cjs --diagnostics=gnu",
     "start": "node build.cjs && node frontend/serve.cjs",
-    "check": "python3 scripts/check_continuity.py && node scripts/syntax.cjs && node scripts/test_check_fresh.cjs && node scripts/test_page_syntax.cjs",
+    "check": "python3 scripts/check_continuity.py && node scripts/syntax.cjs && node scripts/test_check_fresh.cjs && node scripts/test_page_syntax.cjs && node scripts/test_diagnostics.cjs",
     "test": "npm run check && node build.cjs && node --expose-internals scripts/audit.js frontend/index.html && node scripts/smoke.js frontend/index.html"
   }
 }

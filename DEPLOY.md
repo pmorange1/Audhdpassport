@@ -52,6 +52,45 @@ npm start    # Builds and starts local preview server on http://localhost:3000
 npm run build # Stitches restyle sources, minifies with slim.js, and populates dist/
 ```
 
+### Build diagnostics for editors and CI
+
+`npm run diagnostics` (same as `node build.cjs --diagnostics=gnu`) prints every build error to stdout as
+`file:line:column: error: message`, pointing at the exact character in `restyle/` or the
+`restyle/patch.py` injection. The human-readable report and all other build output go to stderr.
+
+| Format | Command | Output |
+| --- | --- | --- |
+| `gnu` | `node build.cjs --diagnostics=gnu` | `restyle/views.js:121:29: error: Unexpected token ';' [js-syntax; built page frontend/index.html:2245:29]` |
+| `json` | `node build.cjs --diagnostics=json` | `{"version":1,"ok":false,"diagnostics":[{"file","line","column","endLine","endColumn","severity","code","message","source","page","related"}]}`, also printed on success with `ok: true` |
+| `github` | `GP_DIAGNOSTICS=github node build.cjs` | `::error file=...,line=...,col=...::...` annotations on the PR (the PR check uses this) |
+
+`GP_DIAGNOSTICS=<format>` does the same as the flag; the flag wins. Lines and columns are 1-based.
+Codes: `js-syntax` (built page doesn't parse), `patch-failed` (restyle/patch.py crashed; points at the
+line that raised), `page-missing`.
+
+- **vim / neovim:** `:set makeprg=node\ build.cjs\ --diagnostics=gnu` then `:make` and `:copen`.
+- **VS Code:** add this to `.vscode/tasks.json` and run the task; errors open at the exact character.
+
+```json
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "build (diagnostics)",
+    "type": "shell",
+    "command": "node build.cjs --diagnostics=gnu",
+    "group": "build",
+    "problemMatcher": {
+      "owner": "globetrotter",
+      "fileLocation": ["relative", "${workspaceFolder}"],
+      "pattern": {
+        "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(error|warning|note):\\s+(.*)$",
+        "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+      }
+    }
+  }]
+}
+```
+
 ---
 
 ## Important rules
