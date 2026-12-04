@@ -107,7 +107,7 @@ openModal('<small class="eyb brand">Globetrotter Passport</small><h3 class="wl-t
   +'<p class="wl-f">Have a backup from the old app? Import it in Settings.</p>',document.activeElement)}""" + src[s1:]
 rep('function closeModal(){clearInterval(window._cd);', 'function closeModal(){$("modal").classList.remove("welcome");clearInterval(window._cd);')
 
-# ---- map zoom action (restyle) ---------------------------------------------
+# ---- map zoom + caseletter action (restyle) --------------------------------
 rep('function act(a,id,x,el){roll();\n', 'function act(a,id,x,el){roll();\n if(a==="caseletter"){if(typeof openCaseLetter==="function")openCaseLetter(id);return}\n if(a==="chok"||a==="fire"||a==="fireok"||a==="dnok"||a==="sfok"||a==="sfnay"){chAct(a,id);return}\n if(a==="mapzoom"){S.mapZoom=!S.mapZoom;save();render();return}\n if(a==="ppleg"){PPLEG=+id;render();return}\n if(a==="hbopen"){HBX=HBX===id?null:id;hbId=id;render();return}\n if(a==="tnotes"){TNOPEN=!TNOPEN;render();return}\n if(a==="tmore"){TMOPEN=!TMOPEN;render();return}\n if(a==="jall"){JALL=!JALL;render();return}\n if(a==="momok"){S.momSeen=S.momSeen||{};S.momSeen[id]=1;save();render();return}\n if(a==="bkok"){if(S.bk)S.bk.fresh=null;sfx("chime");save();render();return}\n if(a==="simpletog"){S.simple=!S.simple;say(S.simple?"Simple mode on. Just km, Marks and tasks.":"Simple mode off.");save();render();return}\n if(a==="celebdone"){S.celebs=S.celebs||{};S.celebs[id]=today();sfx("chime");say("Celebrated. Enjoy every minute.");save();render();return}\n if(a==="thok"){S.thSeen=S.thSeen||{};S.thSeen[id]=1;sfx("thud");save();render();return}\n if(a==="celedit"){CELED=id;render();return}\n if(a==="celcancel"){CELED=null;delete CELIMG[id];render();return}\n if(a==="celdel"){S.celMem=S.celMem||{};delete S.celMem[id];CELED=null;save();render();return}\n if(a==="celsave"){celSave(id);return}\n if(a==="hardreset"){idbClear()}\n if(a==="apok"){S.apSeen=S.apSeen||{};S.apSeen[id]=1;sfx("thud");save();render();return}\n if(a==="prevok"){S.prevDone=S.prevDone||{};S.prevDone[id]=1;save();render();return}\n if(a==="intok"){if(S.intOn){var ik=S.intOn.l+":"+S.intOn.k;S.intUsed=S.intUsed||{};S.intUsed[ik]=(S.intUsed[ik]||0)+1}S.intOn=null;S.storyDay=today();save();render();return}\n if(a==="scrapbook"){scrapOpen(el);return}\n if(a==="scrapshare"){scrapShare(el);return}\n if(a==="scrapsend"){scrapSend();return}\n if(a==="celsnooze"){S.celSeen=S.celSeen||{};S.celSeen[id]=1;say("Saved for later in Hobbies, Treats.");save();render();return}\n')
 # ---- navy + orange icon ------------------------------------------------------
 rep('fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Cpath d=%27M15 32h34M32 15c8 8 8 26 0 34M32 15c-8 8-8 26 0 34%27 fill=%27none%27 stroke=%27%23fff%27',
@@ -129,20 +129,22 @@ rep(r"""CLF[l].split(" ")""", r"""CLFR[l].split(" ")""")
 rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
 
 # ---- streamlined views (overrides placed after the originals) -------------
-# STABLE inject (reversible): add "story-runtime.js" to the tuple when the full ~87KB file is on the branch.
-# See restyle/REVERT_STORY_RUNTIME.md
-VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in ("story.js", "views.js"))
+MODULES = ["story.js", "views.js"]
+for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js"):
+    if (Path(__file__).parent / _extra).is_file() and (Path(__file__).parent / _extra).stat().st_size > 1000:
+        if _extra == "story-runtime.js":
+            MODULES = ["story.js", "views.js", "story-runtime.js"]
+            break
+        MODULES.append(_extra)
+VIEWS = "\n".join((Path(__file__).parent / f).read_text(encoding="utf-8") for f in MODULES)
 rep('setInterval(function(){document.querySelectorAll("[data-timer]")', VIEWS + '\nsetInterval(function(){document.querySelectorAll("[data-timer]")')
 
 # ---- bug fixes in the base app -------------------------------------------------
 rep('try{navigator.clipboard.writeText(c)}catch(e){}say("Transfer code copied. Paste it on your other device under Use transfer code.")',
     'copyText(c,"Transfer code copied. Paste it on your other device under Use transfer code.")')
-rep('try{navigator.clipboard.writeText(t)}catch(e){}say("Backup copied. Store it somewhere safe.")',
-    'copyText(t,"Backup copied. Store it somewhere safe.")')
-rep('try{navigator.clipboard.writeText(t);say("Copied.")}catch(e){say("Could not copy.")}',
-    'copyText(t,"Copied.")')
+rep('try{navigator.clipboard.writeText(cs)}catch(e){}', 'copyText(cs,"");')
 rep('function you(){',
-    'function copyText(t,ok){var fail=function(){openModal(\'<h3>Copy this</h3><p class="sub">Clipboard access was blocked. Select the text and copy it yourself.</p><textarea class="inp" rows="5" readonly data-testid="copy-fallback-text">\'+esc(t)+\'</textarea><button class="btn" data-a="cancel" data-testid="copy-fallback-close">Close</button>\')};try{navigator.clipboard.writeText(t).then(function(){if(ok)say(ok)},fail)}catch(e){fail()}}\nfunction you(){')
+    'function copyText(t,ok){var fail=function(){if(ok)openModal(\'<h3>Copy this</h3><p>Your browser blocked copying. Select the text below and copy it yourself.</p><textarea class="inp" rows="5" readonly data-testid="copy-fallback-text">\'+esc(t)+\'</textarea><button class="btn" data-a="cancel" data-testid="copy-fallback-close">Close</button>\')};try{navigator.clipboard.writeText(t).then(function(){if(ok)say(ok)},fail)}catch(e){fail()}}\nfunction you(){')
 
 rep('else if(a==="hardreset"){S=fresh();prev={};', 'else if(a==="hardreset"){S=fresh();norm();prev={};')
 rep('var o=g("ch-o-"+i).split("\\n").map(function(x){return x.trim()}).filter(Boolean);while(o.length<4)o.push(o.length?o[o.length-1]:"Keep showing up");a.obj=o.slice(0,4)',
