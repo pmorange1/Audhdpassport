@@ -1,0 +1,108 @@
+// Story continuity check on the real built page (part of npm test).
+// Loads frontend/index.html in the same stub browser as smoke.js, reads the story as
+// the player sees it (chapters, courier letters via beatOf, leg reveals, mystery gates,
+// riddles, book puzzles) and fails when anything contradicts memory/STORY_CANON.md.
+// Usage: node scripts/check_story.cjs [frontend/index.html]
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const file=process.argv[2]||path.join(__dirname,'..','frontend','index.html');
+const html=fs.readFileSync(file,'utf8');
+let m,re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g,big='';while(m=re.exec(html))if(m[1].length>big.length)big=m[1];
+const handlers={},errors=[],stores=new Map(),timers=[];
+function mk(name){const store={};const f=function(){};
+ const p=new Proxy(f,{
+  get(t,k){if(k===Symbol.toPrimitive)return()=>0;if(k==='then')return undefined;if(k in store)return store[k];
+   if(k==='classList')return store.classList||(store.classList={add(){},remove(){},toggle(){return false},contains(){return false},replace(){}});
+   if(k==='style')return store.style||(store.style={setProperty(){},removeProperty(){},getPropertyValue(){return''}});
+   if(k==='dataset')return store.dataset||(store.dataset={});
+   if(k==='children'||k==='childNodes'||k==='options'||k==='files'||k==='attributes')return[];
+   if(k==='length')return 0;
+   if(k==='innerHTML'||k==='textContent'||k==='value'||k==='className'||k==='id'||k==='href'||k==='src'||k==='title')return store[k]||'';
+   if(k==='getBoundingClientRect')return()=>({width:360,height:640,top:0,left:0,right:360,bottom:640,x:0,y:0});
+   if(k==='offsetWidth'||k==='offsetHeight'||k==='clientWidth'||k==='clientHeight'||k==='scrollTop'||k==='scrollHeight'||k==='scrollLeft')return store[k]||0;
+   if(k==='checked'||k==='hidden'||k==='disabled'||k==='open')return !!store[k];
+   if(k==='querySelectorAll'||k==='getElementsByClassName'||k==='getElementsByTagName')return()=>[];
+   if(k==='toString'||k==='valueOf')return()=>'';
+   if(k==='addEventListener')return(ev,fn)=>{(handlers[ev]=handlers[ev]||[]).push(fn)};
+   if(k==='closest'||k==='matches'||k==='contains')return()=>null;
+   return mk(name+'.'+String(k))},
+  set(t,k,v){store[k]=v;if(k==='innerHTML'&&v&&String(v).length>200)stores.set(name,String(v));return true},
+  apply(){return mk(name+'()')},construct(){return mk('new '+name)}});return p}
+const els={};const getEl=id=>els[id]||(els[id]=mk('#'+id));
+const ls={};const localStorage={getItem:k=>(k in ls?ls[k]:null),setItem(k,v){ls[k]=String(v)},removeItem(k){delete ls[k]}};
+ls['stronghold-v1']=JSON.stringify({v:2,cfg:{name:'Tester'},km:0,intro:false,introDay:'x',tourDone:true,prologueDone:true,theme:'dark'});const document=mk('document');document.getElementById=getEl;document.createElement=()=>mk('el');document.addEventListener=(ev,fn)=>{(handlers[ev]=handlers[ev]||[]).push(fn)};document.removeEventListener=()=>{};
+document.documentElement=mk('html');document.body=mk('body');document.head=mk('head');document.querySelector=()=>mk('q');document.hidden=false;document.visibilityState='visible';
+const win={};
+const ctx={window:win,document,localStorage,sessionStorage:localStorage,navigator:{userAgent:'node',serviceWorker:undefined,language:'en-GB',clipboard:undefined,vibrate:()=>{}},location:{reload(){},protocol:'file:',host:'x',hash:'',href:'file:///x',search:''},history:{pushState(){},replaceState(){}},screen:{width:393,height:852},
+ scrollTo(){},scroll(){},innerWidth:393,innerHeight:852,devicePixelRatio:3,matchMedia:()=>({matches:false,addEventListener(){},addListener(){}}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setTimeout:(f)=>{timers.push(f);return timers.length},clearTimeout(){},setInterval:()=>1,clearInterval(){},
+ getComputedStyle:()=>({getPropertyValue:()=>''}),indexedDB:undefined,Image:function(){return mk('img')},Audio:function(){return mk('audio')},AudioContext:undefined,webkitAudioContext:undefined,Notification:undefined,fetch:()=>new Promise(()=>{}),console:{log(){},warn(){},error(){}},
+ Blob:function(){},URL:{createObjectURL:()=>'blob:',revokeObjectURL(){}},FileReader:function(){},speechSynthesis:undefined,Intl,Math,Date,JSON,Object,Array,String,Number,Boolean,RegExp,Error,Promise,Set,Map,parseInt,parseFloat,isNaN,encodeURIComponent,decodeURIComponent,escape,unescape,btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary'),TextEncoder,TextDecoder,Uint8Array,performance:{now:()=>Date.now()},CustomEvent:function(){},Event:function(){},MouseEvent:function(){},structuredClone:globalThis.structuredClone,Response:function(){},crypto:{getRandomValues:a=>a}};
+ctx.window=Object.assign(ctx,{self:ctx,top:ctx,parent:ctx});vm.createContext(ctx);
+{const i=big.lastIndexOf('})()');if(i<0){console.log('STORY CHECK FAILED: cannot find the app script');process.exit(1)}
+ big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S}};'+big.slice(i)}
+try{vm.runInContext(big,ctx,{timeout:8000,filename:'app.js'})}catch(e){console.log('STORY CHECK FAILED: page did not load: '+e.message);process.exit(1)}
+for(let i=0;i<50&&timers.length;i++){try{timers.shift()()}catch(e){}}
+const G=ctx.__story&&ctx.__story();if(!G){console.log('STORY CHECK FAILED: story probe missing');process.exit(1)}
+const {STOPS,CUM,BEAT,beatOf,RV,MYS,UNL,RID,CHAP,FIRE,BOOKS,okTh,S}=G;
+const fails=[];const fail=(where,msg,text)=>fails.push(where+': '+msg+(text?'\n      "'+String(text).slice(0,150)+(String(text).length>150?'…':'')+'"':''));
+const N=STOPS.length,LAST=N-1,name=j=>STOPS[j]?STOPS[j].n:'?';
+// The canon's hard dates (memory/STORY_CANON.md), as stop indexes.
+const C={named:114,inPerson:202,keyFound:150,lid:217,tuneWhole:218};
+/* Rules every piece of story text must keep before a given stop. */
+const RULES=[
+ [C.named,/Aldous|\bVane\b/,'names Aldous before Lusaka (stop '+C.named+')'],
+ [C.inPerson,/Aldous (?:arrives|walks|serves|carries|pours|reads it over)|When you meet Aldous|walks with you now/,'puts Aldous with the crew before Mexico City (stop '+C.inPerson+')'],
+ [C.keyFound,/key under|under the (?:very good )?tea|finds the key|padlock key/i,'finds the padlock key before the tea is opened (stop '+C.keyFound+')'],
+ [C.lid,/(?:tin|biscuit)[^.]{0,40}\blid\b[^.]{0,60}(?:bar|pencil|note|music)|under the lid|check(?:s|ed)? the lid|lid, not the tin|last line of the tune|\blid\b[^.]{0,40}(?:bars|pencil)/i,'opens the biscuit-tin lid before Washington, D.C. (stop '+C.lid+')'],
+ [C.tuneWhole,/(?:tune|lullaby)[^.]{0,40}(?:is whole|was whole|whole at last|is complete|is perfect|perfect,? last bar)|every note in it|whole tune|first note to the last|last bar and all/i,'finishes the tune before New York (stop '+C.tuneWhole+')'],
+];
+function checkText(where,j,t){if(!t)return;t=String(t);
+ RULES.forEach(([before,rx,msg])=>{if(j<before&&rx.test(t))fail(where,msg,t)});
+ if(j>=C.lid&&/check the (?:biscuit )?tin/i.test(t))fail(where,'still sends the crew to the tin after the lid was found (stop '+C.lid+')',t);
+ if(/\bHush\b/.test(t))fail(where,'calls the villains "the Hush"; the canon name is "the Department"',t);
+ if(/(?:Vane|Aldous|he|letter)[^.]{0,60}twenty years/i.test(t))fail(where,'says twenty years; Aldous was tired for thirty',t);
+}
+// 1. Courier letters, exactly as the postcard and Casebook show them.
+let letters=0;for(let j=0;j<N;j++){const b=beatOf(j);if(!b)continue;letters++;checkText('letter '+j+' '+name(j),j,b[1])}
+const first=beatOf(0),last=beatOf(LAST);
+if(!last||!first||last[1]===first[1])fail('letter '+LAST+' '+name(LAST),'the final London letter repeats the opening one');
+// 2. Chapters and campfire outcomes, at the stop they fire.
+CHAP.forEach((bk,k)=>bk.forEach(([at,t])=>checkText('book '+(k+1)+' chapter at '+at+' '+name(at),at,t)));
+FIRE.forEach((bk,k)=>bk.forEach(f=>[f.q].concat(f.a||[],f.b||[]).forEach(t=>checkText('book '+(k+1)+' campfire at '+f.at+' '+name(f.at),f.at,t))));
+// 3. Every chapter sits inside its book, and the books tile the route.
+BOOKS.forEach((b,k)=>{(CHAP[k]||[]).forEach(([at])=>{if(at<b.a||at>b.b)fail('book '+(k+1)+' "'+b.t+'"','has a chapter at stop '+at+', outside its stops '+b.a+'-'+b.b)});
+ if(k&&b.a!==BOOKS[k-1].b+1)fail('book '+(k+1),'does not start where book '+k+' ends')});
+// 4. Pacing: no book carries a stretch of the world far longer than the rest.
+const span=BOOKS.map(b=>(CUM[Math.min(b.b+1,LAST)]-CUM[b.a]));const sorted=span.slice().sort((x,y)=>y-x);
+if(process.env.GP_SPANS)console.log('book spans km:',span.map(Math.round).join(' '));
+if(sorted[0]>1.6*sorted[1])fail('book '+(span.indexOf(sorted[0])+1),'covers '+Math.round(sorted[0])+' km, more than 1.6x the next longest ('+Math.round(sorted[1])+' km)');
+BOOKS.forEach((b,k)=>{const n=(CHAP[k]||[]).length,stops=b.b-b.a+1;if(n<Math.ceil(stops/2))fail('book '+(k+1)+' "'+b.t+'"','has '+n+' chapters for '+stops+' stops; keep at least one chapter every two stops')});
+// 5. Leg reveals are shown at the end of each leg.
+const LE=G.LE||[];RV.forEach((r,k)=>{if(LE[k]!=null)checkText('leg '+(k+1)+' reveal (stop '+LE[k]+')',LE[k],r.t)});
+// 6. Mystery cards and clue notes cannot open before their spoilers are canon.
+const gate=ctx.GPCanon&&ctx.GPCanon.gate;if(!gate)fail('restyle/canon.js','did not load (no GPCanon)');
+else{S.tok=1e9;const tested=new Set();
+ const probe=(label,t,text)=>{const g=gate(text);if(!g||tested.has(t+'|'+g))return;tested.add(t+'|'+g);S.km=CUM[g-1]+1;if(okTh(t))fail(label,'unlocks before stop '+g+' ('+name(g)+'), which it spoils',text)};
+ MYS.forEach(x=>probe('mystery "'+x[0]+'"',x[1],x[0]+' '+x[2]));
+ UNL.forEach(x=>probe('clue note at '+x[0],x[0],x[1]));
+ S.km=0}
+// Most mystery cards must be readable before Lusaka, or the first six books have none.
+if(gate){const open=MYS.filter(x=>!gate(x[0]+' '+x[2])).length;if(open<12)fail('mysteries','only '+open+' of '+MYS.length+' cards can open before Lusaka; rewrite early cards instead of hiding them')}
+// 7. Riddles are the story's own, and every one has an answer.
+if(!RID.length)fail('riddles','none loaded');RID.forEach((r,i)=>{if(!r||!r[0]||!r[1])fail('riddle '+i,'has no question or answer')});
+if(RID.some(r=>/towel|comb|echo\b/i.test(r[1])))fail('riddles','still use the generic riddles (towel, comb, echo)');
+// 8. Book puzzles: one right answer, from clues seen inside the book.
+const BS=ctx.BookSeasons;if(!BS)fail('restyle/bookSeasons.js','did not load');else BS.BPZ.forEach(p=>{const b=BOOKS[p.book],w='book '+(p.book+1)+' puzzle "'+p.title+'"';
+ if(p.a==null||!p.choices||!p.choices[p.a])fail(w,'has no right answer');
+ if(p.at==null||p.at<b.a||p.at>b.b)fail(w,'opens at stop '+p.at+', outside its book ('+b.a+'-'+b.b+')');
+ if(!p.no)fail(w,'has no hint for a wrong answer');
+ [p.prompt,p.ok].concat(p.choices||[]).forEach(t=>checkText(w,p.at,t))});
+// 9. Saved progress survives the chapter list change: read markers move with their stop.
+{const key=(b,at,occ)=>{let c=0;for(let j=0;j<CHAP[b].length;j++)if(CHAP[b][j][0]===at){if(c===(occ||0))return '1:'+b+':'+j;c++}return null};
+ S.chV=2;S.chSeen={'1:9:0':1,'1:10:0':1,'1:10:2':1,'1:11:1':1,'1:4:9':1};G.chMigrate();
+ const want=[key(9,151),key(9,162),key(9,167),key(11,180,1),key(4,100)];
+ if(S.chV!==3)fail('saved progress','chapter markers were not migrated to version 3');
+ want.forEach((k,i)=>{if(!k||!S.chSeen[k])fail('saved progress','a chapter read before the update ('+['Naypyidaw','Book 11 opening (now Book 10)','Funafuti','second Santiago chapter','Brazzaville'][i]+') shows as unread')});
+ if(Object.keys(S.chSeen).length!==want.length)fail('saved progress','migration marked chapters as read that were not: '+Object.keys(S.chSeen).join(' '));
+ S.chV=3;S.chSeen={}}
+if(fails.length){console.log('STORY CHECK FAILED: '+fails.length+' problem(s)\n  - '+fails.join('\n  - '));process.exit(1)}
+console.log('story check ok: '+letters+' letters, '+CHAP.reduce((n,b)=>n+b.length,0)+' chapters, '+MYS.length+' mysteries, '+RID.length+' riddles, '+BS.BPZ.length+' puzzles across '+BOOKS.length+' books');

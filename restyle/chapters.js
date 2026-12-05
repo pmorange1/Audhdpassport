@@ -71,6 +71,7 @@ var CHAP=[
  /* 5 · The Lighthouse Stamp (81-101) */
  [[82,"A day of Amber. Everything takes a little longer. The crew walks at your speed without comment. Lucía carries your bag for a stretch and calls it training."],
   [85,"A shopkeeper recognises the brooch on Yuki's collar. 'Lighthouse,' he says. 'Same as the woman who asked for the slowest post you have.' Yuki blushes, and for once has nothing to say."],
+  [86,"Yuki teaches the crew the lighthouse rhythm, three long and two short, by tapping it on a table. Lucía taps it on a soup pot. Kofi taps it in a notebook margin. By evening the whole café is tapping it, and nobody knows what it means except that it means come in."],
   [88,"Rain for three days. The crew plays cards in a bus shelter and Kofi cheats by explaining the rules in ever greater detail. Everyone loses happily. Behind the clouds Priya hears a tower click on."],
   [90,"Priya will not discuss the cellar fridge. Kofi has labelled his notes on it Evidence, Chilled. Lucía has made a sign for the door: Please Do Not Feed The Fridge. Nobody asks what it means."],
   [91,"Yuki polishes the lighthouse stamp until it catches the evening light. She does not say who she is polishing it for. The crew does not ask."],
@@ -78,6 +79,7 @@ var CHAP=[
   [94,"At a roadside a courier hands Tomas a sack: 'Post for the loop.' Inside are three letters in Marlowe's hand and one in grey. Tomas reads the first line of each out of habit, then stops, horrified. 'Quality control,' he mutters."],
   [96,"A letter arrives with a lighthouse stamp and a single line: 'Rest is not a detour.' Tomas reads it aloud twice so the words have time to settle."],
   [97,"Hot, slow and quiet. The crew sits on a pier at dusk and nobody tries to be useful. Sef hums the first four notes. Yuki hums the answer, very faintly, on the wrong beat. It is perfect."],
+  [99,"The sack from Abuja is lighter now. Tomas has delivered the letters in Marlowe's hand and kept the grey one back. 'Not yet,' he says. 'Some post needs a better day.' Kofi files that under Wisdom, Postal."],
   [100,"Marlowe's latest: 'Rest is not a detour. Rest is the road.' You read it twice and then do exactly that. The crew follows. The pigeon takes the best seat."]],
  /* 6 · The Middle of the Map (102-115) */
  [[102,"Rain on a wide brown river. Priya says the towers sound different near water, softer, like voices through a wall. Lucía says soup is the same everywhere. They are both right."],
@@ -105,7 +107,7 @@ var CHAP=[
   [130,"From Mumbai the towers start answering one another. Priya laughs out loud, a sound you have not heard in a month. 'They are talking,' she says. 'Mountain to mountain. Like gossips.'"],
   [132,"Priya maps the answering towers and finds they form a thin, crooked smile across the mountains. She does not tell anyone it looks like a smile. She just keeps the map."],
   [133,"Sef tries the tune on a local fiddler, who plays it back in a different shape. Same gap, wider. 'Maybe it is a question,' says the fiddler. Sef thinks about this for two days."],
-  [134,"A fiddler teaches Sef a different shape for the same four notes. The gap is still there, but it has company now."],
+  [134,"The crew counts the lit towers on Priya's map and gets three different answers. Priya settles it: 'Enough to hear each other.' Sef plays the four notes and, for the first time, does not apologise for the gap."],
   [135,"Priya holds up her receiver and four notes play, over and over. Sef recognises them before she finishes. 'It is the start of mine,' he says. 'Before the gap.' Nobody breathes."],
   [136,"Priya spreads the map on the ground. The lit towers form a thin line, like stitches. 'They are mending something,' she says. Kofi gets out his notebook and then, for once, puts it away."],
   [137,"Sef plays the four notes to the evening. Pigeons rise from the square, slowly, as if listening. A child tugs his sleeve and asks for the next part. He says he does not have it. 'Oh,' she says. 'It will come.'"],
@@ -122,27 +124,32 @@ var CHAP=[
   [147,"Lucía pours a bowl of the soup named Regret into the canal and makes noodle soup instead. 'Soup,' she says, 'should never be named after a mistake.' A passing cyclist asks for a bowl. She gives him two."],
   [148,"Kofi finds a second padlock receipt, this one crumpled. The handwriting leans left and the ink is the same grey. He does not photograph it. He puts it with the first one and the Friend file and says, 'Enough for today.'"],
   [149,"A slow evening in Phnom Penh. The pigeon sleeps on Priya's receiver, which is warm. Tomas still has not opened the tea. 'Tomorrow,' he says. Sef hums the missing note once, to see if it will come back. It almost does."]],
- /* 10 · Mostly Sky (150-161) */
- [[151,"A Red day. Everything feels heavy. You walk a handful of metres and the crew walk beside you without a word. Yuki's torch comes out. 'Days,' she says. 'Not nights.' It helps more than it should."],
+ /* 10 · Mostly Sky (150-167) */
+ [[150,"On the first morning in Bangkok Tomas finally opens the parcel of very good tea. Under the leaves, wrapped in a paper napkin, is a small grey key and a note in a left-leaning hand: 'For Beijing. Sorry for the lock. Sorry for the wait.' Tomas makes everyone a cup before he says a word."],
+  [151,"A Red day. Everything feels heavy. You walk a handful of metres and the crew walk beside you without a word. Yuki's torch comes out. 'Days,' she says. 'Not nights.' It helps more than it should."],
   [153,"Mountains and prayer flags. Priya says the towers here are made of wind. Lucía has no soup, so she makes tea and calls it soup. Nobody argues."],
   [154,"Priya pins Marlowe's letter from Kathmandu above her receiver and does not take it down for weeks: 'Being slow is not the same as being stuck.' It is the first thing she reads each morning, before the tin."],
   [156,"Priya changes the password on every tower she can reach to Not Biscuit. Then, on reflection, to Definitely Not Biscuit. Kofi appreciates the escalation."],
   [158,"Sef never sees the flute player. Kofi finds a grey scarf folded on the roof, still warm, with a note: 'Sorry for the interruption.' The handwriting does not lean either way. Sef keeps the scarf."],
-  [159,"Kofi holds the pencil sketch to the light. The stars are tiny towers, each with a flag the size of a seed. 'A map,' he says, 'drawn by someone who does not want us to be lost.' Yuki says the pencil lines lean left."],
+  [159,"A pencil sketch is pinned to a market stall. Kofi studies it without touching it. The stars are tiny towers, each with a flag the size of a seed. 'A map,' he says, 'drawn by someone who does not want us to be lost.' Yuki says the pencil lines lean left."],
   [160,"Lucía teaches a market cook to make soup the slow way. The cook teaches Lucía to finish it with lime. Both leave convinced they won. Tomas eats both bowls."],
-  [161,"Sunset over Manila Bay. At the harbour a boat waits with its name painted over. Kofi photographs the paint. Sef hums the tune to the water. Ahead lies the ocean Marlowe says is mostly sky, and for once you feel ready."]],
- /* 11 · Islands and Stone Faces (162-179) */
- [[162,"The Pacific begins. Islands arrive like punctuation. Every lighthouse blinks back at Yuki, twice. She stops counting. 'They know,' she says. 'Somebody told them.'"],
+  [161,"Sunset over Manila Bay. At the harbour a boat waits with its name painted over. Kofi photographs the paint. Sef hums the tune to the water. Ahead lies the ocean Marlowe says is mostly sky, and for once you feel ready."],
+  [162,"The Pacific begins. Islands arrive like punctuation. Every lighthouse blinks back at Yuki, twice. She stops counting. 'They know,' she says. 'Somebody told them.'"],
   [166,"A child outside a ferry hut hums the missing note without thinking, as if it were nothing. Sef freezes. Her grandmother says a woman taught the whole village long ago, with a lot of tea and very bad singing. 'She said it was too kind to forget,' the grandmother adds."],
-  [167,"Priya listens to a tower on an island so small she can see both shores. At night it looks like a star. She cries, delighted, and does not apologise, and no one expects her to."],
-  [168,"The crew stops for tea in a place with no name on the map. Kofi files the stop under Unofficial, Important. Lucía files it under Soup Was Good."],
+  [167,"Priya listens to a tower on an island so small she can see both shores. At night it looks like a star. She cries, delighted, and does not apologise, and no one expects her to."]],
+ /* 11 · Islands and Stone Faces (168-179) */
+ [[168,"The crew stops for tea in a place with no name on the map. Kofi files the stop under Unofficial, Important. Lucía files it under Soup Was Good."],
+  [169,"Priya's receiver catches a weather report, a lullaby and, between them, two seconds of nothing so clean it sounds deliberate. She plays the two seconds back all evening. 'That is the gap,' she says. 'Somebody is broadcasting the gap.'"],
+  [171,"The crew takes a day off with nothing planned, on purpose. Lucía naps in a hammock. Kofi reads a novel with no index. By evening Sef has stopped worrying about the tune, which Tomas says is how tunes come back."],
   [172,"Heat, dust, and a storm that arrives like gossip. The crew shelters under a bus stop. Kofi reads the timetable aloud for comfort. 'On time is a feeling,' he says, and it is the nicest thing about the day."],
+  [173,"The long road west. Kofi counts the hours of the crossing and then, for once, stops. 'This is the biggest file I have ever opened,' he says. 'I am not closing it today.' He labels a fresh page: Still Going."],
   [174,"A grey plaque reads Closed for Restructuring. Someone has hung a sign under it: Open for Lunch. Lucía takes the hint, and the whole crew is fed, free, by a very shy clerk who does not give her name."],
   [176,"Lucía puts the kettle on at once. The light out at sea has answered Yuki again, spelled in a scarf. The pigeon is smug. Kofi writes down the time of the message in his notebook: 6:07."],
-  [178,"Sef writes a lullaby with every note in it, at last, and plays it very softly to the sea. A wave arrives on the beat. Nobody says a word, because words would be the wrong size."],
+  [177,"Before dawn, fishermen push off in silence and light a single lamp each. Yuki counts them, then stops. 'It is not a signal,' she says. 'It is just people going to work in the dark, together.' She logs it under Lighthouses anyway."],
+  [178,"Sef writes a lullaby around the gap and leaves the gap in, on purpose. He plays it very softly to the sea, and a wave arrives exactly where the missing note should be. Nobody says a word, because words would be the wrong size."],
   [179,"The stone faces look out to sea. Tomas asks if they are watching. 'No,' says Lucía. 'They are waiting. It is different.' When the hour ends, nobody wants to be first to speak."]],
  /* 12 · The Long Way Home (180-186) */
- [[180,"Priya's receiver catches the same four notes that Sef has been carrying for months. She does not tell him at once. She lets the sound sit in the room until he looks up and says, very quietly, 'I know.'"],
+ [[180,"Priya's receiver catches the four notes again, and then, in the gap, something that is not quite silence: a faint scratch, like pencil on paper. She does not tell Sef at once. She lets the sound sit in the room until he looks up and says, very quietly, 'I heard it too.'"],
   [180,"The route turns, and the air changes with it. In Santiago Tomas looks at the map and says, 'The Americas are the long way home,' and smiles. Nobody has the heart to tell him he is holding it upside down."],
   [181,"Kofi dances. Very carefully, but he dances. Lucía times the steps for him; Yuki counts them out like a lighthouse. At the edge of the floor a grey coat nods along, a beat late. When the music stops it is gone, and a single biscuit is left on the table."],
   [182,"Rain, then sun, then rain. Lucía hangs damp socks along the bus window like bunting. The driver pretends not to notice. He is smiling."],
@@ -154,10 +161,10 @@ var CHAP=[
  /* 13 · A Left-Leaning Apology (187-201) */
  [[187,"A parcel waits at the post office, addressed to 'The Crew, c/o Everyone.' Inside are six thermos cups and one spare. No note. Lucía counts twice. 'He knew about the spare,' she says, and does not say who."],
   [188,"The altitude slows everyone. Yuki brews tea that is mostly steam. Tomas lies on the stone steps and announces he has become a monument. Kofi photographs him for the archive: Monument, Temporary."],
-  [190,"Kofi sleeps with the box of 6:07 letters under his pillow. In the morning he tells everyone that, held to the light, each one is slightly different: some written in a hurry, some very slowly. 'She was not always brave,' he says. 'She kept going anyway.'"],
+  [190,"Kofi sleeps with the bundle of Marlowe's letters under his pillow, every one of them posted at 6:07. In the morning he tells everyone that, held to the light, each one is slightly different: some written in a hurry, some very slowly. 'She was not always brave,' he says. 'She kept going anyway.'"],
   [192,"A second envelope arrives, thinner: 'I kept all her letters. I could not throw them away. I am not sure that makes me a good person.' Kofi says it makes him a human person, which is more useful."],
   [193,"Priya counts the dark towers: eleven. She recognises the password pattern on every one. 'Snacks,' she says. 'He used my favourite biscuits.' She is not angry. She is, oddly, flattered."],
-  [196,"The crew votes on whether to answer. Kofi: yes. Tomas: yes. Priya: yes, provided the towers get fixed. Yuki: yes. Sef: yes. Lucía: 'Yes, and bring the thermos.' You write one line: 'Yes. Bring the kettle.'"],
+  [196,"The crew votes on whether to answer the left-leaning letters. Kofi: yes. Tomas: yes. Priya: yes, provided the towers get fixed. Yuki: yes. Sef: yes. Lucía: 'Yes, and bring the thermos.' You write one line: 'Yes. Bring the kettle.'"],
   [199,"Sef plays the four notes and the gap. Tomas cannot stand it, and says so, and then asks for it again. Somewhere nearby a window opens, and nobody looks to see whose."],
   [201,"The cenote water is so still the sky lies in it. For a while everyone is quiet, and for once the quiet is warm. Priya says it is how the towers must feel when they are on. Nobody argues."]],
  /* 14 · Home Was Never the Point (202-221) */
@@ -334,10 +341,20 @@ function chFocusOffer(){
 
 /* one-time: carry read markers over from the pre-v4.1 chapter list (keys are array positions) */
 var CH_OLD=[[0,3,6,8,13,16,18,21],[22,23,26,31,34,37,42,46],[47,51,56,58,60,64,67,68],[69,71,72,73,76,78,79,80],[82,85,88,90,92,94,97,100],[102,105,108,109,111,113,114,115],[116,117,119,120,121,124,126,127],[128,130,133,135,136,137,138,139],[140,141,142,143,145,146,147,149],[151,153,154,156,158,159,160,161],[162,166,167,172,174,176,178,179],[180,181,182,183,184,185,186,186],[187,188,190,192,193,196,199,201],[202,204,215,217,218,219,220,221]];
-function chMigrate(){if(S.chV===2)return;var old=S.chSeen||{},nw={},mx={};
+function chMigrateV1(){var old=S.chSeen||{},nw={},mx={};
  Object.keys(old).forEach(function(key){var p=key.split(":"),k=+p[1],n=+p[2],st=CH_OLD[k]&&CH_OLD[k][n];if(st==null)return;var b=p[0]+":"+k;if(mx[b]==null||st>mx[b])mx[b]=st});
  Object.keys(mx).forEach(function(b){var k=+b.split(":")[1];(CHAP[k]||[]).forEach(function(c,j){if(c[0]<=mx[b])nw[b+":"+j]=1})});
- S.chSeen=nw;S.chV=2}
+ S.chSeen=nw}
+/* v2 -> v3 (Book 10/11 boundary moved to Funafuti, new chapters added): read markers are
+   array positions, so carry each one to the chapter at the same stop in the new list.
+   New chapters stay unread and arrive as normal chapter cards. */
+var CH_V2=[[0,1,3,4,6,7,8,10,13,14,16,17,18,19,21],[22,23,24,26,28,30,31,33,34,36,37,39,40,42,44,46],[47,49,51,53,55,56,57,58,60,62,64,66,67,68],[69,71,72,73,74,76,77,78,79,80],[82,85,88,90,91,92,94,96,97,100],[102,105,107,108,109,111,112,113,114,115],[116,117,119,120,121,122,124,126,127],[128,130,132,133,134,135,136,137,138,139],[140,141,142,143,144,145,146,147,148,149],[151,153,154,156,158,159,160,161],[162,166,167,168,172,174,176,178,179],[180,180,181,182,183,184,185,186,186],[187,188,190,192,193,196,199,201],[202,204,205,210,215,217,218,219,220,221]];
+function chMigrateV2(){var old=S.chSeen||{},nw={};
+ Object.keys(old).forEach(function(key){var p=key.split(":"),k=+p[1],n=+p[2],row=CH_V2[k];if(!row||row[n]==null)return;
+  var st=row[n],occ=0,i,b,j,c;for(i=0;i<n;i++)if(row[i]===st)occ++;
+  for(b=0;b<CHAP.length;b++){c=0;for(j=0;j<CHAP[b].length;j++)if(CHAP[b][j][0]===st){if(c===occ){nw[p[0]+":"+b+":"+j]=1;return}c++}}});
+ S.chSeen=nw}
+function chMigrate(){if(S.chV===3)return;if(S.chV===2)chMigrateV2();else chMigrateV1();S.chV=3}
 
 function chCards(){
  chMigrate();

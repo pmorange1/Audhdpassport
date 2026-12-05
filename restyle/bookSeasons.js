@@ -48,25 +48,34 @@
     { title: "The apology", body: "A grey envelope, no threat in it: 'I was told quiet was safe. It was only quiet.' The handwriting leans left, carefully.", cta: "Read it properly", skip: "Carry it unopened a day" },
     { title: "Spare chair", body: "London is close enough to smell tea. Marlowe's margin: 'Home was never the point. You were.' There is a spare chair by the kettle.", cta: "Keep a seat free", skip: "Just keep walking" }
   ];
+  /* One puzzle per book. Each is answered from clues the chapters have already
+     shown by stop `at` (the button stays locked until then); `a` is the right
+     choice and `no` points back to where the clue is, without giving it away. */
   var BPZ = [
-    { book: 0, title: "The blank map", prompt: "The map has one small x in London. Where else might kindness live? There is no wrong place.", choices: ["Near the sea", "Somewhere with soup", "Wherever the pigeon lands", "I will decide later"], ok: "Kofi files your mark under Promising." },
-    { book: 1, title: "Six minutes slow", prompt: "Three clocks. One runs six minutes and seven seconds slow. Which keeps Department time?", choices: ["Station clock", "Cafe wall clock", "The one that does not mind being wrong"], ok: "Priya underlines 6:07 three times." },
-    { book: 2, title: "Correct the notice", prompt: "The Department wrote: 'Efficiency is a courtesy.' How do you mend it?", choices: ["Kindness is also a courtesy", "Rest must be allowed", "Leave soup for strangers"], ok: "Your line joins the grey-ink corrections." },
-    { book: 3, title: "Tea tin ledger", prompt: "Who sailed with one tin of tea and no map?", choices: ["I.M. — wherever the river suggests", "A.V. — on Department business", "Tomas — for the post"], ok: "Yuki traces the handwriting. Marlowe. She trusted the river." },
-    { book: 4, title: "Warm seal", prompt: "Two seals on the same letter. Which was pressed recently?", choices: ["The grey one that still feels warm", "The ordinary postmark", "Neither — open it anyway"], ok: "Lucia tuts at the grey glue. Read it anyway." },
-    { book: 5, title: "Lost property", prompt: "What belongs in the Friend file?", choices: ["Grey sock, neatly darned", "Department pamphlet", "Blank receipt with no smudge"], ok: "Lucia folds the sock into her pocket." },
-    { book: 6, title: "Biscuit-tin receiver", prompt: "What completes Priya's receiver?", choices: ["Tin + wire + optimism", "Official Department kit", "Louder volume only"], ok: "The tin hums from the south. The clear word is Almost." },
-    { book: 7, title: "Four notes and a gap", prompt: "How do you play the towers' tune?", choices: ["Four notes, leave the gap open", "Fill the gap with any sound", "Wait until the note arrives"], ok: "The gap is not a mistake." },
-    { book: 8, title: "Key in the sack", prompt: "Where would a left-leaning clerk hide a key?", choices: ["Under the very good tea", "With the padlock receipt", "Inside a blank memo"], ok: "Tomas finds it under the tea." },
-    { book: 9, title: "Constellation loop", prompt: "What shape did Marlowe draw in the island stars?", choices: ["A crooked smile you can see by looking up", "A straight Department line", "A closed circle with no door"], ok: "Yuki names one star after her grandmother's lighthouse." },
-    { book: 10, title: "Teach it back", prompt: "How do you hold the missing note?", choices: ["Hum it badly and bravely", "Write it in a file and close the drawer", "Wait for a perfect performance"], ok: "Sef writes a lullaby with every note, including the wobbly ones." },
-    { book: 11, title: "How the crew answers", prompt: "A grey coat at the edge of the music. What does the crew do?", choices: ["Leave biscuits", "Wave once", "Pretend not to notice (kindly)"], ok: "All three are correct. The coat learns that staying is allowed." },
-    { book: 12, title: "What to do with an apology", prompt: "The letter says quiet was only quiet. What do you do?", choices: ["Accept it", "Carry it a day", "Reply: you can come in"], ok: "Lucia underlines only and writes: You can come in." },
-    { book: 13, title: "Invite or accuse", prompt: "London. The case can close in more than one kind way.", choices: ["Invite him to sit by the kettle", "Make the formal accusation, then offer tea", "Leave the chair empty on purpose"], ok: "Marlowe to A.: Welcome back. There is always a spare chair." }
+    { book: 0, at: 8, title: "Three left things", prompt: "A grey thumbprint in Oslo. A chalk smudge on your cuff in Stockholm. A small glove on a sauna door in Helsinki. What do all three have in common?", choices: ["They are all left-handed", "They are all grey", "They all smell of tea"], a: 0, ok: "Left, left, left. Kofi, the only left-hander in the crew, starts a file and leaves the name line blank.", no: "Look again at the thumbprint, the cuff and the glove. Which hand?" },
+    { book: 1, at: 28, title: "Six minutes slow", prompt: "The Bern clocks run six minutes and seven seconds slow, and Priya says it is the person who sets them. One of their clocks reads 6:00:53 when the hum starts. When does the hum really start?", choices: ["6:07", "6:00", "5:53"], a: 0, ok: "6:07. Priya underlines it three times. Every clock that hand has touched is exactly that far behind.", no: "Add the six minutes and seven seconds back on." },
+    { book: 2, at: 64, title: "The tower rules", prompt: "The towers carry the Department's rules. Rule 4: 'Do not leave soup for strangers.' Rule 9: 'Rest must be scheduled.' Rule 12: 'Any fuss is a symptom.' Which one did Lucía break first?", choices: ["Rule 4", "Rule 9", "Rule 12"], a: 0, ok: "Rule 4, the same afternoon in Nicosia. The soup was excellent.", no: "Think back to Nicosia, and what Lucía did immediately." },
+    { book: 3, at: 71, title: "Tea tin ledger", prompt: "A boat-hire ledger lists a woman with one tin of tea and no map. The hand leans right, not left, and the ink is young. Who wrote it?", choices: ["Marlowe, years before the loop", "A.V., on Department business", "Tomas, delivering a parcel"], a: 0, ok: "Yuki traces the handwriting. Marlowe. She was young here, and she trusted the river.", no: "The grey hand always leans left. This one does not." },
+    { book: 4, at: 100, title: "Two halves of a letter", prompt: "In Yaoundé a lighthouse-stamped letter said: 'Rest is not a detour.' In Brazzaville Marlowe finished the thought. What did she add?", choices: ["Rest is the road.", "Rest is a reward.", "Rest when you arrive."], a: 0, ok: "Rest is the road. You read it twice, and then you do exactly that.", no: "Brazzaville's letter. You read it twice." },
+    { book: 5, at: 114, title: "The Friend file", prompt: "A darned grey sock in Kampala. A left-handed ticket in Kigali. A briefcase marked A.V. Kofi carries Marlowe's file on him in his coat. What is it labelled?", choices: ["Friend", "Suspect", "Department"], a: 0, ok: "Friend, underlined twice. Lucía folds the sock into her pocket to give back.", no: "Kofi keeps it in his coat, not his archive. Lusaka." },
+    { book: 6, at: 117, title: "Biscuit-tin receiver", prompt: "Priya builds a receiver out of the old biscuit tin, wire and optimism. Which piece of the tin does she not use?", choices: ["The lid", "The base", "The rim"], a: 0, ok: "'Just a lid,' she says, and drops it in the bag with the spare string. Kofi writes that down anyway.", no: "Windhoek. Something went into the bag." },
+    { book: 7, at: 135, title: "Four notes and then", prompt: "In Tashkent Priya's receiver plays four notes, over and over, and Sef knows them at once. What comes after the fourth?", choices: ["The gap", "A fifth note", "The tune starts again"], a: 0, ok: "The gap. The towers are playing his tune, right up to the part nobody has yet.", no: "Sef has carried that tune since London. What has it always had?" },
+    { book: 8, at: 148, title: "Where is the key?", prompt: "A tower in Beijing, padlocked from outside. Two receipts for 'one padlock, appropriate, grey', in a left-leaning hand. A parcel of very good tea for Tomas, no return address, set aside for later. Where is the key most likely to be?", choices: ["In the tea parcel", "With the receipts", "Inside the tower"], a: 0, ok: "Kofi thinks so too. Tomas holds the sack a little tighter and says the tea is for later. Later is coming.", no: "Who sends a padlock and an apology? Then: what arrived with no return address?" },
+    { book: 9, at: 159, title: "Constellation loop", prompt: "The pencil sketch maps the island towers as stars. In Islamabad Priya mapped the answering towers and kept quiet about the shape they made. What shape was it?", choices: ["A crooked smile", "A straight line", "A closed circle"], a: 0, ok: "A crooked smile. Look up tonight: it is drawn in the stars as well.", no: "Islamabad. She did not tell anyone what it looked like." },
+    { book: 10, at: 176, title: "One stop ahead", prompt: "The light at sea answers Yuki, spelled in a scarf. Kofi writes down the time: 6:07. Marlowe's letters have always been postmarked tomorrow. Who is one stop ahead of you?", choices: ["Marlowe", "The Department", "Nobody, it is an echo"], a: 0, ok: "Marlowe. Not missing, not lost. Leading.", no: "Who posts at 6:07, and dates her letters tomorrow?" },
+    { book: 11, at: 186, title: "The warm seat", prompt: "In Buenos Aires a grey coat nods a beat late and leaves a biscuit. In Manaus a seat is labelled 'A.V., observer', empty but warm, a biscuit on the arm. What is he doing?", choices: ["Learning how to stay", "Reporting back to the Department", "Trying to scare you off"], a: 0, ok: "Learning how to stay. The crew leaves the biscuits where they are.", no: "Look at what he leaves behind each time." },
+    { book: 12, at: 192, title: "The spare cup", prompt: "Six thermos cups and one spare arrive in Lima. In Georgetown a thin envelope says: 'I kept all her letters.' Who is the spare cup for?", choices: ["The one who writes in left-leaning ink", "Marlowe", "The pigeon"], a: 0, ok: "Lucía already knew. She has kept a spare cup out since Addis Ababa.", no: "Whose envelopes are thin, careful and lean left?" },
+    { book: 13, at: 217, title: "Under the lid", prompt: "In Washington, D.C., Kofi turns the biscuit-tin lid over and finds four bars in pencil. Who should play them first?", choices: ["Sef, on the steel pan", "Aldous, alone", "Nobody, until London"], a: 0, ok: "Sef, in New York, with the whole crew listening. The gap was never empty. It was waiting.", no: "Whose tune has had a gap in it since London?" }
   ];
   function seasonOf(bi) { return SEASON[bi % SEASON.length]; }
   function eventFor(bi) { return BEV[bi] || null; }
   function puzzlesFor(bi) { return BPZ.filter(function (p) { return p.book === bi; }); }
+  /* The stop name the book's puzzle waits for, or "" once its clues have been seen. */
+  function puzzleLocked(bi) {
+    var p = puzzlesFor(bi)[0]; if (!p || p.at == null) return "";
+    var here = 0; try { here = where(S.km); } catch (e) {}
+    return here >= p.at ? "" : ((STOPS[p.at] && STOPS[p.at].n) || "a later stop");
+  }
   function E(s) { return typeof esc === "function" ? esc(s) : String(s); }
   function eventModalHtml(bi) {
     var ev = eventFor(bi); if (!ev) return "";
@@ -77,9 +86,12 @@
   function puzzleModalHtml(bi) {
     var p = puzzlesFor(bi)[0];
     if (!p) return "<p class='sub'>No puzzle waiting in this book.</p>";
-    var h = "<h3>" + E(p.title) + "</h3><p class=\"sub\">" + E(p.prompt) + "</p><div class='list' style='margin-top:10px'>";
+    var st = evState(bi);
+    var h = "<h3>" + E(p.title) + "</h3><p class=\"sub\">" + E(p.prompt) + "</p>";
+    if (st.miss && p.no) h += '<p class="sub" role="status" data-testid="season-puzzle-hint" style="margin-top:8px"><b>Not quite.</b> ' + E(p.no) + "</p>";
+    h += "<div class='list' style='margin-top:10px'>";
     (p.choices || []).forEach(function (c, i) {
-      h += '<button class="btn" style="width:100%;margin-bottom:8px;min-height:44px;text-align:left" data-a="bkpzok" data-id="' + bi + '" data-x="' + i + '">' + E(c) + "</button>";
+      h += '<button class="btn" style="width:100%;margin-bottom:8px;min-height:44px;text-align:left" data-a="bkpzok" data-id="' + bi + '" data-m="' + i + '">' + E(c) + "</button>";
     });
     return h + '</div><button class="link" data-a="bkpzskip" data-id="' + bi + '">Leave for later</button>';
   }
@@ -99,6 +111,12 @@
       if (a === "bkpz") { if (typeof openModal === "function") openModal(puzzleModalHtml(+id)); return; }
       if (a === "bkpzok" || a === "bkpzskip") {
         var st4 = evState(+id); var pz = puzzlesFor(+id)[0];
+        if (a === "bkpzok" && pz && pz.a != null && +x !== pz.a) {
+          st4.miss = (st4.miss || 0) + 1;
+          if (typeof save === "function") save();
+          if (typeof openModal === "function") openModal(puzzleModalHtml(+id));
+          return;
+        }
         if (a === "bkpzok" && pz) { st4.solved = 1; st4.choice = (pz.choices && pz.choices[+x]) || ""; notice(pz.ok); if (typeof say === "function") say(pz.ok); }
         else st4.seen = 1;
         if (typeof save === "function") save();
@@ -134,6 +152,8 @@
         var cta = "";
         if (ev && !st.seen) {
           cta = '<button class="btn" style="width:100%;min-height:44px;margin:8px 0" data-a="bkev" data-id="' + bi + '" data-testid="season-event-cta">' + E(ev.cta) + '</button>';
+        } else if (ev && st.seen && !st.solved && puzzleLocked(bi)) {
+          cta = '<p class="sub" style="margin:8px 0" data-testid="season-puzzle-locked">This book\'s puzzle opens at ' + E(puzzleLocked(bi)) + '.</p>';
         } else if (ev && st.seen && !st.solved) {
           cta = '<button class="btn" style="width:100%;min-height:44px;margin:8px 0" data-a="bkpz" data-id="' + bi + '" data-testid="season-puzzle-cta">This book\'s puzzle</button>';
         }

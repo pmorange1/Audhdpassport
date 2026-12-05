@@ -130,7 +130,7 @@ rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
 
 # ---- streamlined views (overrides placed after the originals) -------------
 MODULES = ["story.js", "views.js"]
-for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js"):
+for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js", "canon.js"):
     if (Path(__file__).parent / _extra).is_file() and (Path(__file__).parent / _extra).stat().st_size > 1000:
         if _extra == "story-runtime.js":
             MODULES = ["story.js", "views.js", "story-runtime.js"]
@@ -162,6 +162,23 @@ rep('if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=e
     'if(m>0){var LL=S.hlog[S.hlog.length-1];if(LL&&LL.id===id&&LL.e==null)LL.e=effective;S.hstk=S.hstk||{};(S.hstk[id]=S.hstk[id]||[]).push(effective);if(S.hstk[id].length>30)S.hstk[id].shift()}')
 rep('else if(a==="hundo"){for(var i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){var u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;S.hlog.splice(i,1);hob(id,-u);break}}',
     'else if(a==="hundo"){var hs=(S.hstk||{})[id],u=null,i;if(hs&&hs.length){u=hs.pop();for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){S.hlog.splice(i,1);break}}else for(i=S.hlog.length-1;i>=0;i--)if(S.hlog[i].id===id){u=S.hlog[i].e!=null?S.hlog[i].e:S.hlog[i].m;break}if(u!=null){hob(id,-u);say("Removed "+u+" minutes.")}}')
+
+# ---- one name for the villains: "the Department" (STORY_CANON.md) ----------------
+# The base app called them "the Hush"; the chapters call them "the Department".
+# canon.js and scripts/check_story.cjs keep it that way.
+import re as _re
+for _old, _new in [
+    ("The Hsuh", "The Dpeartment"),
+    ("|Hush|", "|Department|"),
+    ("a Hush tower", "a Department tower"),
+    ("the Hush's", "the Department's"),
+    ("The Hush's", "The Department's"),
+    ("the Hush", "the Department"),
+    ("The Hush", "The Department"),
+]:
+    src = src.replace(_old, _new)
+_left = [m.start() for m in _re.finditer(r"\bHush\b", src)]
+assert not _left, "'Hush' still named in the page: " + repr(src[_left[0] - 60:_left[0] + 40])
 
 Path(sys.argv[2]).write_text(src, encoding="utf-8")
 print("ok", len(src))

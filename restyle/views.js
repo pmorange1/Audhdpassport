@@ -1,4 +1,6 @@
 /* ---- Streamlined Passport, Hobbies and Casebook views (restyle) ---- */
+/* The courier letter for stop j. beatOf() knows the final London stop has its own letter (the name repeats), so every view shows the postcard's text. */
+function vBeat(j){var b=null;try{if(typeof beatOf==="function")b=beatOf(j)}catch(e){}if(!b&&typeof BEAT!=="undefined"){var q=STOPS[j];b=(q&&BEAT[q.n])||null}return b}
 var PPLEG=-1,HBX=null;
 function lockIc(){return'<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'}
 function legShort(l){var n=String(LEGS[l][0]).replace(/^Leg \d+:\s*/,"").split(/[ ,&]+/)[0];return(l+1)+". "+n}
@@ -32,7 +34,7 @@ vHobbies=function(){if(hbTab==="treats")return _vHob();
 
 var _vCase=vCasebook;
 function magIc(){return'<svg class="cbh-mag" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="20"/><path d="M43 43l15 15"/></svg>'}
-vCasebook=function(){var i0=where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0],sv=Object.keys(S.pz||{}).length+Object.keys(S.wp||{}).filter(function(k){return S.wp[k]==="s"}).length,ac=actionCount(),bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
+vCasebook=function(){var i0=where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0],sv=Object.keys(S.pz||{}).length+Object.keys(S.wp||{}).filter(function(k){return S.wp[k]==="s"}).length,ac=actionCount(),bt=(vBeat(i0)||[0,""])[1];
  if(bt.length>130)bt=bt.slice(0,bt.lastIndexOf(" ",126))+"…";
  var hd='<small class="eyb ppe" data-testid="casebook-eyebrow">The Marlowe investigation</small><h1 class="ptitle cb-t">Casebook</h1><p class="sub hb-s">Every stamp adds evidence. Every puzzle opens another margin.</p>'
   +'<div class="cbh" data-a="caseletter" role="button" tabindex="0" data-testid="casebook-chapter-card" style="cursor:pointer">'+magIc()+'<small class="eyb">Current chapter · '+(l+1)+'</small><b class="cbh-c" data-testid="casebook-chapter-city">'+flag(q.c)+' '+esc(q.n)+'</b>'+(bt?'<p>'+esc(bt)+'</p>':'')+'<div class="cbh-r"><span class="hb-gem" data-n="'+sv+'">'+sv+'</span><span><b data-testid="casebook-solved">'+sv+' puzzle'+(sv===1?"":"s")+' solved</b><small data-testid="casebook-waiting">'+(ac?ac+' waiting for you':'Nothing waiting right now')+'</small></span></div><div class="cbh-open" style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--gold,#f2c14e)"><span>Read full letter</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>';
@@ -187,7 +189,7 @@ function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.k
 /* ---- Moment archive ---- */
 function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j,done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).filter(function(d){return d[1]&&BOOKS[d[1].k]}).sort(function(a,c){return c[1].t1-a[1].t1}):[];
  for(j=i;j>=0;j--){var k=bookOf(j);if(k!==lb){if(lb>=0)o+='</div>';o+='<div class="sar-b"><small class="eyb sar-h">Book '+(k+1)+' · '+esc(BOOKS[k].t)+'</small>';lb=k}
-  var q=STOPS[j],bt=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"",al=aldLine(j);
+  var q=STOPS[j],bt=(vBeat(j)||[0,""])[1],al=aldLine(j);
   if(apOn()&&APC[k]&&apTrig(k)===j)o+='<div class="sar-t apc"><small>A postcard, grey ink</small>'+esc(APC[k])+'</div>';
   for(var d=1;d>=0;d--)if(BTH[k]&&thTrig(k,d)===j)o+='<div class="sar-t"><small>The plot thickens</small>'+esc(BTH[k].d[d])+'</div>';
   o+='<div class="sar-i'+(j===i?" cur":"")+'" data-testid="story-archive-'+j+'"><b>'+flag(q.c)+' '+esc(q.n)+'</b><p>'+esc(momText(j))+'</p>'+(al?'<p class="sar-x"><b>Aldous.</b> '+esc(al)+'</p>':'')+(bt?'<p class="sar-x">'+esc(bt)+'</p>':'')+'</div>';n++}
@@ -281,8 +283,8 @@ tourHtml=function(st){var n=TX.length;return'<div class="pg tour2" data-testid="
 function openCaseLetter(idx){
  var i0=idx!=null?+idx:where(S.km),l=Math.min(legOf(i0),LEGS.length-1),q=STOPS[i0];
  if(!q)return;
- var fullText=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][1]:"";
- var w=(typeof BEAT!=="undefined"&&BEAT[q.n])?BEAT[q.n][0]:0;
+ var vb=vBeat(i0),fullText=vb?vb[1]:"";
+ var w=vb?vb[0]:0;
  if(!fullText){try{var st=story(i0);if(st){fullText=st.text;if(st.w!=null)w=st.w}}catch(e){}}
  var who=(typeof CH!=="undefined"&&CH[w])||["Tomas Hale","Courier"];
  var thrName="";
