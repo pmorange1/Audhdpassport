@@ -119,9 +119,12 @@ rep('fill=%27%230f2740%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%
 
 # ---- postcard: clear sections (Read / Do this / Clues / Keep) ---------------
 rep(r"""</small><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '""",
-    r"""</small><p class="pc-eb">Read</p><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p><details class="more pc-more"><summary>About this place</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Do this</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '""")
+    r"""</small><p class="pc-eb">Read</p><p class="clue">'+(st.beat?'<b>Chapter beat.</b> ':'')+st.text+'</p>'+(typeof pcCaseBtn==="function"?pcCaseBtn(j):"")+'<details class="more pc-more"><summary>About this place</summary>'+(MON[q.c]?'<p class="sig"><b>Landmark: '+MON[q.c][0]+'.</b> '+MON[q.c][1]+'</p>':"")+'<p class="sig"><b>Signal note.</b> '+SIG[j%SIG.length]+'</p></details><p class="pc-eb">Do this</p>'+stopBeatHtml(j)+'<div class="vgoal" style="--c:var(--gem)"><b>Field assignment: '""")
 rep(r"""</div>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<img id="pc-img" class="pc-img" alt="Your photo"><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label><div class="row"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>'""",
     r"""</div><p class="pc-eb">Clues</p>'+fragHtml(q)+echoHtml(q)+ask(q,st)+'<p class="pc-eb">Keep</p><img id="pc-img" class="pc-img" alt="Your photo"><details class="more pc-more"><summary>Make it yours (optional)</summary><label class="fl2">Add a photo<input type="file" accept="image/*" id="pc-photo"></label><label class="fl2">A line for the back of the card<textarea class="inp" id="pc-note" maxlength="120" rows="2">'+esc(c.note||"")+'</textarea></label></details><div class="row pc-act"><button class="btn" data-i="ok">Keep postcard</button><button class="btn" data-i="speak">Read aloud</button></div></div>'""")
+
+# ---- postcard: one-tap "Add to case" (casefile.js) ----
+rep(r""",function(i,el){if(i.length===2&&i.charAt(0)==="q"){askPick(q,st""", r""",function(i,el){if(i==="addcase"){if(typeof pcCaseAdd==="function")pcCaseAdd(j,el);return}if(i.length===2&&i.charAt(0)==="q"){askPick(q,st""")
 
 # ---- postcard opens at the top: do not focus the first text box (keyboard + scroll jump) ----
 rep(r"""var f=el.querySelector("button,textarea");if(f)f.focus();return el}""",
@@ -134,7 +137,7 @@ rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
 
 # ---- streamlined views (overrides placed after the originals) -------------
 MODULES = ["story.js", "views.js"]
-for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js", "canon.js", "leads.js"):
+for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js", "canon.js", "leads.js", "casefile.js"):
     if (Path(__file__).parent / _extra).is_file() and (Path(__file__).parent / _extra).stat().st_size > 1000:
         if _extra == "story-runtime.js":
             MODULES = ["story.js", "views.js", "story-runtime.js"]

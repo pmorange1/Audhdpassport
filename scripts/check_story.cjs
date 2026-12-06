@@ -38,7 +38,7 @@ const ctx={window:win,document,localStorage,sessionStorage:localStorage,navigato
  Blob:function(){},URL:{createObjectURL:()=>'blob:',revokeObjectURL(){}},FileReader:function(){},speechSynthesis:undefined,Intl,Math,Date,JSON,Object,Array,String,Number,Boolean,RegExp,Error,Promise,Set,Map,parseInt,parseFloat,isNaN,encodeURIComponent,decodeURIComponent,escape,unescape,btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary'),TextEncoder,TextDecoder,Uint8Array,performance:{now:()=>Date.now()},CustomEvent:function(){},Event:function(){},MouseEvent:function(){},structuredClone:globalThis.structuredClone,Response:function(){},crypto:{getRandomValues:a=>a}};
 ctx.window=Object.assign(ctx,{self:ctx,top:ctx,parent:ctx});vm.createContext(ctx);
 {const i=big.lastIndexOf('})()');if(i<0){console.log('STORY CHECK FAILED: cannot find the app script');process.exit(1)}
- big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S,DETOURS:typeof DETOURS!=="undefined"?DETOURS:null,SEV:typeof SEV!=="undefined"?SEV:null,sevNow:typeof sevNow!=="undefined"?sevNow:null,dtAt:typeof dtAt!=="undefined"?dtAt:null,todayLead:typeof todayLead!=="undefined"?todayLead:null,vJourney:function(){return vJourney()},vToday:function(){return vToday()},vCasebook:function(){return vCasebook()},act:function(a,b,c){return act(a,b,c,null)},setKm:function(k){S.km=k},where:where,LS:LS}};'+big.slice(i)}
+ big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S,DETOURS:typeof DETOURS!=="undefined"?DETOURS:null,SEV:typeof SEV!=="undefined"?SEV:null,sevNow:typeof sevNow!=="undefined"?sevNow:null,dtAt:typeof dtAt!=="undefined"?dtAt:null,todayLead:typeof todayLead!=="undefined"?todayLead:null,vJourney:function(){return vJourney()},vToday:function(){return vToday()},vCasebook:function(){return vCasebook()},act:function(a,b,c){return act(a,b,c,null)},setKm:function(k){S.km=k},where:where,LS:LS,getS:function(){return S},nIdx:nIdx,syncNotes:syncNotes,pcCaseItem:typeof pcCaseItem!=="undefined"?pcCaseItem:null,chCaseItem:typeof chCaseItem!=="undefined"?chCaseItem:null,caseToggle:typeof caseToggle!=="undefined"?caseToggle:null,pcCaseBtn:typeof pcCaseBtn!=="undefined"?pcCaseBtn:null,DED:DED}};'+big.slice(i)}
 try{vm.runInContext(big,ctx,{timeout:8000,filename:'app.js'})}catch(e){console.log('STORY CHECK FAILED: page did not load: '+e.message);process.exit(1)}
 for(let i=0;i<50&&timers.length;i++){try{timers.shift()()}catch(e){}}
 const G=ctx.__story&&ctx.__story();if(!G){console.log('STORY CHECK FAILED: story probe missing');process.exit(1)}
@@ -141,5 +141,35 @@ const BS=ctx.BookSeasons;if(!BS)fail('restyle/bookSeasons.js','did not load');el
  if(ahead)fail('journey','a leg still ahead is ticked as walked');if(walked!==5)fail('journey','5 walked legs should be ticked at stop '+mid+', found '+walked);
  G.act('jleg','0');const j2=G.vJourney();if(!/id="stop-0"/.test(j2)||!/journey-leg-fold-1/.test(j2))fail('journey','tapping a folded leg does not open it with a Fold button');G.act('jleg','0');
  G.setKm(0)}
+// 13. One-tap "Add to case": postcards and Today's chapter file their line into the Casebook's Clues, once, and can be taken back.
+{if(!G.caseToggle||!G.pcCaseItem||!G.chCaseItem)fail('restyle/casefile.js','add-to-case helpers did not load');else{const S0=G.getS(),saved=JSON.stringify({notes:S0.notes,pin:S0.pin,caseMine:S0.caseMine,tok:S0.tok,km:S0.km,chSeen:S0.chSeen});
+ const S=()=>G.getS(),has=id=>G.nIdx()[id]!=null;
+ // a stop with a courier beat and one without
+ let jb=-1,ja=-1;for(let j=1;j<STOPS.length&&(jb<0||ja<0);j++){const b=beatOf(j);if(b&&typeof b[1]==='string'){if(jb<0)jb=j}else if(ja<0)ja=j}
+ if(ja<0)ja=jb;const A=ja===jb?{id:'pc:test-stop',t:'s',src:'Postcard, '+STOPS[ja].n,x:'Test line',o:{}}:G.pcCaseItem(ja),B=G.pcCaseItem(jb);
+ if(ja!==jb&&(A.id!=='pc:'+STOPS[ja].n||!A.x||/</.test(A.x)))fail('add to case','a plain postcard should file as pc:<stop> with clean text, got '+A.id);
+ if(!B.x||/</.test(B.x))fail('add to case','a filed beat should be plain text');
+ if(B.id!=='beat:'+STOPS[jb].n)fail('add to case','a story-beat postcard should reuse the beat:<stop> id syncNotes files, got '+B.id);
+ S().notes=[];S().pin=[];S().caseMine={};const tok0=S().tok||0;
+ if(!/data-testid="postcard-add-to-case"[^>]*>[\s\S]*Add to case/.test(G.pcCaseBtn(jb)))fail('add to case','postcard button missing before filing');
+ if(G.caseToggle(A)!==true||!has(A.id))fail('add to case','one tap does not file the postcard line');
+ G.caseToggle(B);const n1=S().notes.length;
+ if(!/aria-pressed="true"[\s\S]*In your case/.test(G.pcCaseBtn(jb)))fail('add to case','postcard button does not show "In your case" after filing');
+ if((S().tok||0)!==tok0)fail('add to case','filing should be free and give no Clues');
+ // syncNotes must not double-file a beat the player already filed
+ S().nsig=null;G.setKm(CUM[jb]);G.syncNotes();if(S().notes.filter(n=>n.id===B.id).length!==1)fail('add to case','a filed beat is filed twice once the app syncs its notes');
+ // the Clues tab shows it
+ const prev=G.getS().cbTab;G.act('cb','clues');const cb=G.vCasebook();if(cb.indexOf('Postcard, '+STOPS[ja].n)<0)fail('add to case','the filed postcard does not appear under Clues');
+ // tap again takes it back and keeps pins pointing at the same notes
+ const kB=G.nIdx()[B.id];S().pin=[kB];G.caseToggle(A);if(has(A.id))fail('add to case','tapping "In your case" does not take the line back out');
+ if(S().notes[S().pin[0]]&&S().notes[S().pin[0]].id!==B.id)fail('add to case','taking a line out moves a pin onto a different note');
+ // something the app filed by itself cannot be taken out
+ S().notes.push({id:'beat:auto-test',t:'s',src:'x',x:'x',w:[],g:[]});const auto={id:'beat:auto-test',t:'s',src:'x',x:'x',o:{}};G.caseToggle(auto);if(!has('beat:auto-test'))fail('add to case','a clue the app filed by itself can be removed');
+ // chapters: one id per chapter whatever the lap, and the Today card offers the button
+ const C=G.chCaseItem(0,1);if(!C||C.id!=='ch:0:1')fail('add to case','chapter should file as ch:<book>:<n>, got '+(C&&C.id));
+ G.act('caseadd','0:1');if(!has('ch:0:1'))fail('add to case','the chapter button does not file the chapter');
+ G.act('caseadd','0:1');if(has('ch:0:1'))fail('add to case','the chapter button does not take the chapter back');
+ G.setKm(CUM[CHAP[0][0][0]]);S().chSeen={};const t=G.vToday();if(/data-testid="today-chapter"/.test(t)&&!/data-testid="today-chapter-add-to-case"/.test(t))fail('add to case','Today\'s chapter card has no Add to case button');
+ const o=JSON.parse(saved);Object.assign(S(),{notes:o.notes||[],pin:o.pin||[],caseMine:o.caseMine||{},tok:o.tok,km:o.km,chSeen:o.chSeen||{}});S().nsig=null;if(prev)G.act('cb',prev)}}
 if(fails.length){console.log('STORY CHECK FAILED: '+fails.length+' problem(s)\n  - '+fails.join('\n  - '));process.exit(1)}
 console.log('story check ok: '+letters+' letters, '+CHAP.reduce((n,b)=>n+b.length,0)+' chapters, '+MYS.length+' mysteries, '+RID.length+' riddles, '+BS.BPZ.length+' puzzles across '+BOOKS.length+' books');

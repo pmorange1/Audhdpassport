@@ -364,7 +364,7 @@ function chCards(){
  var focus=S.storyFocus===chDay()&&(S.focusUsed||0)<CH_FOCUS_MAX;
  if(CHAP[k]){for(j=0;j<CHAP[k].length;j++){key=L+":"+k+":"+j;
   if((i>=CHAP[k][j][0]||focus)&&!S.chSeen[key]){
-   o+='<div class="vgoal th-n" style="--c:#e8b86b" data-testid="today-chapter"><b>Book '+(k+1)+' · '+esc(BOOKS[k].t)+' · '+(j+1)+' of '+CHAP[k].length+(focus?' · Story focus':'')+'</b>'+esc(CHAP[k][j][1])+chBtn("chok",key,"Keep reading","today-chapter-keep")+'</div>';
+   o+='<div class="vgoal th-n" style="--c:#e8b86b" data-testid="today-chapter"><b>Book '+(k+1)+' · '+esc(BOOKS[k].t)+' · '+(j+1)+' of '+CHAP[k].length+(focus?' · Story focus':'')+'</b>'+esc(CHAP[k][j][1])+chBtn("chok",key,"Keep reading","today-chapter-keep")+(typeof chCaseBtn==="function"?chCaseBtn(k,j):"")+'</div>';
    break}}}
  if(FIRE[k]){for(n=0;n<FIRE[k].length&&!o;n++){var F=FIRE[k][n];key=L+":"+k+":"+n;f=S.fire[key];
   if((i>=F.at||focus)&&!(f&&f.d)){

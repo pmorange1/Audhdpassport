@@ -806,3 +806,22 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 .legf-t b{display:block;font-size:15px}.legf-t small{display:block;font-size:13px;color:var(--mute)}.legf-s{font-size:14px;font-weight:600;color:var(--gold,#f2c14e)}
 .ppx{margin:16px 0}.ppx-l{display:grid;gap:8px;margin-top:8px}.ppx-i{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--surf);border:1px dashed var(--line)}
 .ppx-i i{font-style:normal;font-size:22px}.ppx-i b{display:block;font-size:15px}.ppx-i small{display:block;font-size:13px;color:var(--mute)}
+
+/* ---- One-tap "Add to case" (casefile.js) ---- */
+.pc-case,.ch-case{
+  display:flex;align-items:center;gap:8px;
+  min-height:44px;padding:8px 14px;margin-top:10px;
+  border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--gold,#f2c14e) 55%,transparent);
+  background:transparent;color:var(--gold,#f2c14e);
+  font:700 14px/1.2 var(--body);cursor:pointer;text-align:left;
+  -webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s;
+}
+.pc-case{width:auto;align-self:flex-start}
+.ch-case{width:100%;justify-content:center}
+.pc-case .ni,.ch-case .ni{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc-case small,.ch-case small{margin-left:auto;padding-left:8px;font:600 12px/1 var(--body);color:var(--mute)}
+.ch-case small{margin-left:6px}
+.pc-case:hover,.ch-case:hover{background:color-mix(in srgb,var(--gold,#f2c14e) 10%,transparent)}
+.pc-case.on,.ch-case.on{border-style:solid;border-color:color-mix(in srgb,var(--gold,#f2c14e) 35%,transparent);background:color-mix(in srgb,var(--gold,#f2c14e) 12%,transparent)}
+.pc-case:focus-visible,.ch-case:focus-visible{outline:2px solid var(--gold,#f2c14e);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pc-case,.ch-case{transition:none}}
