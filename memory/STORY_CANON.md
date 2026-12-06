@@ -33,3 +33,10 @@ Source files: restyle/story.js (data) and restyle/chapters.js (chapters, campfir
 
 ## Adding a chapter
 1. Pick the stop the scene happens at. 2. Name only places at or before it. 3. Run `npm run check`, then `npm run story`.
+
+## Detours, seasonal events and Today's lead (restyle/leads.js)
+
+- Detours are off-route side trips. A detour place must never be one of the 222 route stops, and it sits next to a stop already passed (`after`). Detour letters are written by the crew, never by Marlowe, and never mention the Department, Aldous Vane, the tin, the tune or the key, so they cannot spoil a reveal.
+- Seasonal events follow the real calendar, not the route. Their lines are crew moments only and carry no plot.
+- Today's lead only points at puzzles that are already open, so it never asks for something the story has not reached.
+- `scripts/check_story.cjs` checks all three.

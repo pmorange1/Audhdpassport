@@ -187,15 +187,16 @@ function bookCard(){var i=where(S.km),k=bookOf(i),b=BOOKS[k],km=LAP?S.km%LAP:S.k
  +'<details class="bkc-q"><summary data-testid="journey-book-question-toggle"><span>This book\'s question</span><small>'+un+' of 2 clues unsealed</small></summary>'+thHtml(k,i,false)+'</details></div>'}
 
 /* ---- Moment archive ---- */
-function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j,done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).filter(function(d){return d[1]&&BOOKS[d[1].k]}).sort(function(a,c){return c[1].t1-a[1].t1}):[];
- for(j=i;j>=0;j--){var k=bookOf(j);if(k!==lb){if(lb>=0)o+='</div>';o+='<div class="sar-b"><small class="eyb sar-h">Book '+(k+1)+' · '+esc(BOOKS[k].t)+'</small>';lb=k}
+var SARALL=false;
+function storyArchive(){var i=where(S.km),o="",lb=-1,n=0,j,more=0,kmin=bookOf(i)-1,done=S.bk&&S.bk.done?Object.keys(S.bk.done).map(function(x){return[x,S.bk.done[x]]}).filter(function(d){return d[1]&&BOOKS[d[1].k]}).sort(function(a,c){return c[1].t1-a[1].t1}):[];
+ for(j=i;j>=0;j--){var k=bookOf(j);if(!SARALL&&k<kmin){more=j+1;break}if(k!==lb){if(lb>=0)o+='</div>';o+='<div class="sar-b"><small class="eyb sar-h">Book '+(k+1)+' · '+esc(BOOKS[k].t)+'</small>';lb=k}
   var q=STOPS[j],bt=(vBeat(j)||[0,""])[1],al=aldLine(j);
   if(apOn()&&APC[k]&&apTrig(k)===j)o+='<div class="sar-t apc"><small>A postcard, grey ink</small>'+esc(APC[k])+'</div>';
   for(var d=1;d>=0;d--)if(BTH[k]&&thTrig(k,d)===j)o+='<div class="sar-t"><small>The plot thickens</small>'+esc(BTH[k].d[d])+'</div>';
   o+='<div class="sar-i'+(j===i?" cur":"")+'" data-testid="story-archive-'+j+'"><b>'+flag(q.c)+' '+esc(q.n)+'</b><p>'+esc(momText(j))+'</p>'+(al?'<p class="sar-x"><b>Aldous.</b> '+esc(al)+'</p>':'')+(bt?'<p class="sar-x">'+esc(bt)+'</p>':'')+'</div>';n++}
  if(lb>=0)o+='</div>';
  var fb=done.length?'<div class="sar-f"><small class="eyb">Finished books</small>'+done.map(function(d){return'<details class="sar-fb"><summary data-testid="journey-finished-book-'+d[1].k+'">Book '+(d[1].k+1)+' · '+esc(BOOKS[d[1].k].t)+'</summary>'+bkRecap(d[0],d[1],false)+'</details>'}).join("")+'</div>':'';
- return'<details class="sar" data-testid="journey-story-archive"><summary><span class="sar-ic"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="sar-tt"><b>Story so far</b><small data-testid="journey-story-count">'+n+' moment'+(n===1?'':'s')+(done.length?' · '+done.length+' finished book'+(done.length===1?'':'s'):'')+'</small></span><svg class="ni sar-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'+fb+'<div class="sar-l">'+o+'</div></details>'}
+ return'<details class="sar" data-testid="journey-story-archive"><summary><span class="sar-ic"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="sar-tt"><b>Story so far</b><small data-testid="journey-story-count">'+n+' moment'+(n===1?'':'s')+(done.length?' · '+done.length+' finished book'+(done.length===1?'':'s'):'')+'</small></span><svg class="ni sar-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'+fb+'<div class="sar-l">'+o+'</div>'+(more?'<button class="jall" data-a="sarall" data-testid="journey-story-earlier">Show earlier books ('+more+' more moments)</button>':(SARALL&&kmin>0?'<button class="jall" data-a="sarall" data-testid="journey-story-earlier">Show only the last two books</button>':''))+'</details>'}
 
 /* ---- Celebration memories ---- */
 var CELED=null,CELIMG={};

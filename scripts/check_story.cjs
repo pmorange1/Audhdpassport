@@ -38,7 +38,7 @@ const ctx={window:win,document,localStorage,sessionStorage:localStorage,navigato
  Blob:function(){},URL:{createObjectURL:()=>'blob:',revokeObjectURL(){}},FileReader:function(){},speechSynthesis:undefined,Intl,Math,Date,JSON,Object,Array,String,Number,Boolean,RegExp,Error,Promise,Set,Map,parseInt,parseFloat,isNaN,encodeURIComponent,decodeURIComponent,escape,unescape,btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary'),TextEncoder,TextDecoder,Uint8Array,performance:{now:()=>Date.now()},CustomEvent:function(){},Event:function(){},MouseEvent:function(){},structuredClone:globalThis.structuredClone,Response:function(){},crypto:{getRandomValues:a=>a}};
 ctx.window=Object.assign(ctx,{self:ctx,top:ctx,parent:ctx});vm.createContext(ctx);
 {const i=big.lastIndexOf('})()');if(i<0){console.log('STORY CHECK FAILED: cannot find the app script');process.exit(1)}
- big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S}};'+big.slice(i)}
+ big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S,DETOURS:typeof DETOURS!=="undefined"?DETOURS:null,SEV:typeof SEV!=="undefined"?SEV:null,sevNow:typeof sevNow!=="undefined"?sevNow:null,dtAt:typeof dtAt!=="undefined"?dtAt:null,todayLead:typeof todayLead!=="undefined"?todayLead:null,vJourney:function(){return vJourney()},vToday:function(){return vToday()},vCasebook:function(){return vCasebook()},act:function(a,b,c){return act(a,b,c,null)},setKm:function(k){S.km=k},where:where,LS:LS}};'+big.slice(i)}
 try{vm.runInContext(big,ctx,{timeout:8000,filename:'app.js'})}catch(e){console.log('STORY CHECK FAILED: page did not load: '+e.message);process.exit(1)}
 for(let i=0;i<50&&timers.length;i++){try{timers.shift()()}catch(e){}}
 const G=ctx.__story&&ctx.__story();if(!G){console.log('STORY CHECK FAILED: story probe missing');process.exit(1)}
@@ -104,5 +104,42 @@ const BS=ctx.BookSeasons;if(!BS)fail('restyle/bookSeasons.js','did not load');el
  want.forEach((k,i)=>{if(!k||!S.chSeen[k])fail('saved progress','a chapter read before the update ('+['Naypyidaw','Book 11 opening (now Book 10)','Funafuti','second Santiago chapter','Brazzaville'][i]+') shows as unread')});
  if(Object.keys(S.chSeen).length!==want.length)fail('saved progress','migration marked chapters as read that were not: '+Object.keys(S.chSeen).join(' '));
  S.chV=3;S.chSeen={}}
+// 10. Detours and seasonal events (restyle/leads.js) keep the canon and stay off the route.
+{const D=G.DETOURS,E=G.SEV;if(!D||!E)fail('restyle/leads.js','detours or seasonal events did not load');else{
+ const onRoute=new Set(STOPS.map(q=>q.n));const seen=new Set();
+ D.forEach(d=>{const w='detour "'+d.n+'"',at=G.dtAt(d);
+  if(onRoute.has(d.n))fail(w,'is a stop on the route, so it is not a detour');
+  const txt=[d.t].concat(d.o||[]).join(' ');const sp=txt.match(/\b(Department|Aldous|Vane|Marlowe|tin|tune|key)\b/i);if(sp)fail(w,'mentions "'+sp[1]+'"; detours must stay clear of the plot (memory/STORY_CANON.md)');
+  if(typeof d.w!=='number'||d.w<1||d.w>9||d.w===5)fail(w,'must be written by the crew (CH index 1-9, not Marlowe 0 or Aldous Vane 5), got '+d.w);
+  if(seen.has(d.id))fail(w,'id is used twice');seen.add(d.id);
+  if(at<0)fail(w,'appears after "'+d.after+'", which is not a stop');
+  if(!/^[A-Z]{2}$/.test(d.c||''))fail(w,'country code "'+d.c+'" must be two capital letters, like the route stops, or the flag breaks');
+  if(!d.o||d.o.length<2)fail(w,'needs at least two things to keep');
+  [d.t].concat(d.o||[]).forEach(t=>checkText(w,at<0?0:at,t))});
+ for(let k=1;k<D.length;k++)if(G.dtAt(D[k])<G.dtAt(D[k-1]))fail('detours','are not in route order ('+D[k-1].n+' then '+D[k].n+')');
+ // Event text is seen at any point on the route, so it must be safe at stop 0.
+ E.forEach(ev=>{const w='seasonal event "'+ev.n+'"';if(!ev.l||ev.l.length!==ev.g)fail(w,'needs one line per light ('+ev.g+'), has '+(ev.l||[]).length);[ev.t].concat(ev.l||[]).forEach(t=>checkText(w,0,t))});
+ const at=(d,id)=>{const r=G.sevNow(d);if((r&&r.ev.id)!==id)fail('seasonal events',d+' should be '+(id||'no event')+', got '+(r?r.ev.id:'none'))};
+ at('2026-12-06','winter');at('2027-01-06','winter');at('2027-01-07',null);at('2027-02-10','lantern');at('2026-03-20','kites');at('2026-06-21','longlight');at('2026-10-01','harvest');at('2026-11-01','lostletters');at('2026-08-01',null);
+ const w=G.sevNow('2027-01-02');if(!w||w.key!=='winter:2026')fail('seasonal events','Winter Lights in January should belong to the December it started in, got '+(w&&w.key))}}
+// 11. Today's lead names one open question, on Today and in the Casebook, at every point on the route.
+{if(!G.todayLead)fail('restyle/leads.js','todayLead missing');else{const km0=S.km;
+ [0,0.1,0.35,0.6,0.95].forEach(f=>{const km=Math.round(CUM[LAST]*f);G.setKm(km);let L,t='',c='';try{L=G.todayLead();t=G.vToday();c=G.vCasebook()}catch(e){fail('today\'s lead','crashed at '+km+' km: '+e.message);return}
+  if(!L||!L.t||!L.b||!L.a||!L.c)fail('today\'s lead','is incomplete at '+km+' km');
+  if((t.match(/data-testid="today-lead"/g)||[]).length!==1)fail('today\'s lead','should show exactly once on Today at '+km+' km');
+  if(c.indexOf('data-testid="casebook-lead"')<0)fail('today\'s lead','missing from the Casebook at '+km+' km');
+  checkText('today\'s lead at '+km+' km',G.where(km),L.t+' '+L.b)});
+ G.setKm(km0)}}
+// 12. Journey folds every leg but the current one, opens one on tap, and Story so far keeps to two books.
+{const L=G.LS,mid=L[5]+1;G.setKm(CUM[mid]);const j=G.vJourney();
+ const folded=(j.match(/data-testid="journey-leg-folded-\d+"/g)||[]).length;if(folded!==L.length-1)fail('journey',(L.length-1)+' legs should be folded at stop '+mid+', found '+folded);
+ if(!/data-testid="journey-story-earlier"/.test(j))fail('journey','Story so far should offer "Show earlier books" in Book '+(BOOKS.findIndex(b=>mid>=b.a&&mid<=b.b)+1));
+ if(/data-testid="story-archive-0"/.test(j))fail('journey','Story so far still renders Book 1 when you are in a later book');
+ G.act('sarall');if(!/data-testid="story-archive-0"/.test(G.vJourney()))fail('journey','"Show earlier books" does not bring back Book 1');G.act('sarall');
+ if(/id="stop-0"/.test(j))fail('journey','still renders stops of finished legs');
+ const ahead=(j.match(/<span class="lgn">\u2713<\/span><span class="legf-t"><b>[^<]*<\/b><small>[^<]*ahead/g)||[]).length,walked=(j.match(/<span class="lgn">\u2713<\/span>/g)||[]).length;
+ if(ahead)fail('journey','a leg still ahead is ticked as walked');if(walked!==5)fail('journey','5 walked legs should be ticked at stop '+mid+', found '+walked);
+ G.act('jleg','0');const j2=G.vJourney();if(!/id="stop-0"/.test(j2)||!/journey-leg-fold-1/.test(j2))fail('journey','tapping a folded leg does not open it with a Fold button');G.act('jleg','0');
+ G.setKm(0)}
 if(fails.length){console.log('STORY CHECK FAILED: '+fails.length+' problem(s)\n  - '+fails.join('\n  - '));process.exit(1)}
 console.log('story check ok: '+letters+' letters, '+CHAP.reduce((n,b)=>n+b.length,0)+' chapters, '+MYS.length+' mysteries, '+RID.length+' riddles, '+BS.BPZ.length+' puzzles across '+BOOKS.length+' books');

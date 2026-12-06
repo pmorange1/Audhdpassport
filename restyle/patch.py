@@ -78,6 +78,10 @@ rep("""h=''+scene(a.c,legOf(i))+'<h2>The Eastbound Loop</h2><p class="sub">Tap t
 rep("""h+='<details id="leg-'+l+'"'+((openLegs.hasOwnProperty("leg-"+l)?openLegs["leg-"+l]:l===cl)?' open':'')+'><summary>'+g[0]+'<small style="display:block;color:var(--mute);font-weight:600">'+nf(dn)+' of '+nf(d)+' km · '+(LE[l]-LS[l]+1)+' stops</small></summary><div class="mini" style="--c:var(--tier);margin-bottom:6px"><i style="width:'+(d?dn/d*100:0)+'%"></i></div>';""",
     """var stc=0;for(j=LS[l];j<=LE[l];j++)if(CUM[j]<=S.km)stc++;h+='<details class="legd" id="leg-'+l+'"'+((openLegs.hasOwnProperty("leg-"+l)?openLegs["leg-"+l]:l===cl)?' open':'')+'><summary data-testid="journey-leg-'+(l+1)+'"><span class="lgn">'+(l+1)+'</span><span class="lgx"><b>'+esc(g[0].replace(/^Leg \\d+:\\s*/,""))+'</b><span class="mini"><i style="width:'+(d?dn/d*100:0)+'%"></i></span><small>'+nf(dn)+' of '+nf(d)+' km · '+(LE[l]-LS[l]+1)+' stops</small></span><span class="lgc">'+stc+'/'+(LE[l]-LS[l]+1)+'</span></summary>';""")
 
+# ---- Journey: finished legs fold to one line (leads.js legFold) ----------------
+rep("""h+=routeStrip(i);LEGS.forEach(function(g,l){""",
+    """h+=routeStrip(i);LEGS.forEach(function(g,l){if(typeof legFold==="function"&&legFold(l,cl)){h+=legFoldRow(l);return}""")
+
 # ---- Settings: theme choices (dark navy default) -------------------------------
 rep("""[["auto","Airmail"],["dark","Night flight"]].map(function(t){return'<button data-a="theme" data-id="'+t[0]+'" aria-pressed="'+((S.theme||"auto")===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>""",
     """[["dark","Night flight"],["light","Airmail"],["paper","Paper"],["dusk","Dusk"],["system","Match device"]].map(function(t){return'<button data-a="theme" data-id="'+t[0]+'" data-testid="theme-'+t[0]+'" aria-pressed="'+(((S.theme==="auto"?"":S.theme)||"dark")===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>""")
@@ -130,7 +134,7 @@ rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
 
 # ---- streamlined views (overrides placed after the originals) -------------
 MODULES = ["story.js", "views.js"]
-for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js", "canon.js"):
+for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js", "canon.js", "leads.js"):
     if (Path(__file__).parent / _extra).is_file() and (Path(__file__).parent / _extra).stat().st_size > 1000:
         if _extra == "story-runtime.js":
             MODULES = ["story.js", "views.js", "story-runtime.js"]
