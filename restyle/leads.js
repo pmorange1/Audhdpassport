@@ -104,8 +104,6 @@ function legFoldRow(l){var d=0,j,past=LE[l]<where(S.km);for(j=LS[l];j<=LE[l];j++
  var _vT=vToday;
  vToday=function(){var o=_vT();if(S.fiveMin)return o;var add="";try{add+=sevStrip()}catch(e){}if(!S.simple){try{add+=leadCard("today")}catch(e){}}if(!add)return o;
   var marks=['<div class="tnotes','<div class="tth">','<div class="tfoot">'];for(var k=0;k<marks.length;k++){var ix=o.indexOf(marks[k]);if(ix>=0)return o.slice(0,ix)+add+o.slice(ix)}return o+add};
- var _vC=vCasebook;
- vCasebook=function(){var o=_vC(),ix=o.indexOf('<div class="seg ppseg cbseg">'),lc="";try{lc=leadCard("casebook")}catch(e){}return ix<0?lc+o:o.slice(0,ix)+lc+o.slice(ix)};
  var _nd=notesDrawer;
  notesDrawer=function(){var o=_nd(),d=null;try{d=dtCurrent()}catch(e){}if(!d)return o;var c=dtCard(d);
   if(!o)return _ndWrap(c,1).replace("<small>From the road</small>","<small>A detour</small>");
@@ -130,3 +128,25 @@ function legFoldRow(l){var d=0,j,past=LE[l]<where(S.km);for(j=LS[l];j<=LE[l];j++
    render();return}
   return _act(a,id,x,el)};
 })();
+
+/* ---- Souvenir bazaar lives in Treats; every souvenir costs 1 Mark (was 2 to 4) ---- */
+souvPrice=function(){return 1};
+var BZALL=false;
+function bazaarHtml(){var rc=[],j,b=bal();for(j=STOPS.length-1;j>=0;j--)if(CUM[j]<=S.km&&!S.own[j])rc.push(j);
+ var sh=BZALL?rc:rc.slice(0,8);
+ return'<h2 data-testid="treats-bazaar">Souvenir bazaar</h2><p class="sub">Keepsakes from stops you have reached. 1 Mark each.</p>'
+  +(rc.length?sh.map(function(j){var t=souv(j),p=souvPrice(j);return'<div class="shr" data-testid="bazaar-item-'+j+'">'+souvIcon(t)+'<span>'+esc(t)+'</span><button class="btn" data-a="buysouv" data-id="'+j+'"'+(b<p?" disabled":"")+'>'+p+'</button></div>'}).join("")
+   +(rc.length>8?'<button class="link" data-a="bzall" data-testid="bazaar-toggle">'+(BZALL?"Show fewer":"Show all "+rc.length)+'</button>':"")
+  :'<p class="sub">Every souvenir from the stops you have reached is in your collection.</p>')}
+(function(){
+ var _ppS=ppShop;
+ ppShop=function(){var o=_ppS(),a=o.indexOf("<h2>Souvenir bazaar</h2>"),z=o.indexOf("<h2>Boosts</h2>");if(a>=0&&z>a)o=o.slice(0,a)+o.slice(z);
+  return o.replace("Real-life treats are in the Treats tab under Hobbies.","Souvenirs and real-life treats are in Hobbies, under Treats.")};
+ var _ppC=ppColl;
+ ppColl=function(){return _ppC().replace("Buy souvenirs in the Shop with Marks from your hobby hours.","Buy souvenirs in Treats, under Hobbies, with Marks from your hobby hours.")};
+ var _vH=vHobbies;
+ vHobbies=function(){var o=_vH();if(hbTab!=="treats")return o;var bz="";try{bz=bazaarHtml()}catch(e){}return o+bz};
+ var _act=act;
+ act=function(a,id,x,el){if(a==="bzall"){BZALL=!BZALL;render();return}return _act.apply(this,arguments)};
+})();
+

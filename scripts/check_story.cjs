@@ -38,7 +38,7 @@ const ctx={window:win,document,localStorage,sessionStorage:localStorage,navigato
  Blob:function(){},URL:{createObjectURL:()=>'blob:',revokeObjectURL(){}},FileReader:function(){},speechSynthesis:undefined,Intl,Math,Date,JSON,Object,Array,String,Number,Boolean,RegExp,Error,Promise,Set,Map,parseInt,parseFloat,isNaN,encodeURIComponent,decodeURIComponent,escape,unescape,btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary'),TextEncoder,TextDecoder,Uint8Array,performance:{now:()=>Date.now()},CustomEvent:function(){},Event:function(){},MouseEvent:function(){},structuredClone:globalThis.structuredClone,Response:function(){},crypto:{getRandomValues:a=>a}};
 ctx.window=Object.assign(ctx,{self:ctx,top:ctx,parent:ctx});vm.createContext(ctx);
 {const i=big.lastIndexOf('})()');if(i<0){console.log('STORY CHECK FAILED: cannot find the app script');process.exit(1)}
- big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S,DETOURS:typeof DETOURS!=="undefined"?DETOURS:null,SEV:typeof SEV!=="undefined"?SEV:null,sevNow:typeof sevNow!=="undefined"?sevNow:null,dtAt:typeof dtAt!=="undefined"?dtAt:null,todayLead:typeof todayLead!=="undefined"?todayLead:null,vJourney:function(){return vJourney()},vToday:function(){return vToday()},vCasebook:function(){return vCasebook()},act:function(a,b,c){return act(a,b,c,null)},setKm:function(k){S.km=k},where:where,LS:LS,getS:function(){return S},nIdx:nIdx,syncNotes:syncNotes,pcCaseItem:typeof pcCaseItem!=="undefined"?pcCaseItem:null,chCaseItem:typeof chCaseItem!=="undefined"?chCaseItem:null,caseToggle:typeof caseToggle!=="undefined"?caseToggle:null,pcCaseBtn:typeof pcCaseBtn!=="undefined"?pcCaseBtn:null,DED:DED}};'+big.slice(i)}
+ big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S,DETOURS:typeof DETOURS!=="undefined"?DETOURS:null,SEV:typeof SEV!=="undefined"?SEV:null,sevNow:typeof sevNow!=="undefined"?sevNow:null,dtAt:typeof dtAt!=="undefined"?dtAt:null,todayLead:typeof todayLead!=="undefined"?todayLead:null,vJourney:function(){return vJourney()},vToday:function(){return vToday()},vCasebook:function(){return vCasebook()},act:function(a,b,c){return act(a,b,c,null)},setKm:function(k){S.km=k},where:where,LS:LS,getS:function(){return S},nIdx:nIdx,syncNotes:syncNotes,pcCaseItem:typeof pcCaseItem!=="undefined"?pcCaseItem:null,chCaseItem:typeof chCaseItem!=="undefined"?chCaseItem:null,caseToggle:typeof caseToggle!=="undefined"?caseToggle:null,pcCaseBtn:typeof pcCaseBtn!=="undefined"?pcCaseBtn:null,DED:DED,souvPrice:function(j){return souvPrice(j)},MON:MON,ppShop:function(){return ppShop()},vHobbies:function(){return vHobbies()},hbTab:function(t){if(t!==undefined)hbTab=t;return hbTab}}};'+big.slice(i)}
 try{vm.runInContext(big,ctx,{timeout:8000,filename:'app.js'})}catch(e){console.log('STORY CHECK FAILED: page did not load: '+e.message);process.exit(1)}
 for(let i=0;i<50&&timers.length;i++){try{timers.shift()()}catch(e){}}
 const G=ctx.__story&&ctx.__story();if(!G){console.log('STORY CHECK FAILED: story probe missing');process.exit(1)}
@@ -122,12 +122,12 @@ const BS=ctx.BookSeasons;if(!BS)fail('restyle/bookSeasons.js','did not load');el
  const at=(d,id)=>{const r=G.sevNow(d);if((r&&r.ev.id)!==id)fail('seasonal events',d+' should be '+(id||'no event')+', got '+(r?r.ev.id:'none'))};
  at('2026-12-06','winter');at('2027-01-06','winter');at('2027-01-07',null);at('2027-02-10','lantern');at('2026-03-20','kites');at('2026-06-21','longlight');at('2026-10-01','harvest');at('2026-11-01','lostletters');at('2026-08-01',null);
  const w=G.sevNow('2027-01-02');if(!w||w.key!=='winter:2026')fail('seasonal events','Winter Lights in January should belong to the December it started in, got '+(w&&w.key))}}
-// 11. Today's lead names one open question, on Today and in the Casebook, at every point on the route.
+// 11. Today's lead names one open question on Today (not in the Casebook, which has its own Next Lead), at every point on the route.
 {if(!G.todayLead)fail('restyle/leads.js','todayLead missing');else{const km0=S.km;
  [0,0.1,0.35,0.6,0.95].forEach(f=>{const km=Math.round(CUM[LAST]*f);G.setKm(km);let L,t='',c='';try{L=G.todayLead();t=G.vToday();c=G.vCasebook()}catch(e){fail('today\'s lead','crashed at '+km+' km: '+e.message);return}
   if(!L||!L.t||!L.b||!L.a||!L.c)fail('today\'s lead','is incomplete at '+km+' km');
   if((t.match(/data-testid="today-lead"/g)||[]).length!==1)fail('today\'s lead','should show exactly once on Today at '+km+' km');
-  if(c.indexOf('data-testid="casebook-lead"')<0)fail('today\'s lead','missing from the Casebook at '+km+' km');
+  if(c.indexOf('data-testid="casebook-lead"')>=0)fail('today\'s lead','should not show in the Casebook at '+km+' km');
   checkText('today\'s lead at '+km+' km',G.where(km),L.t+' '+L.b)});
  G.setKm(km0)}}
 // 12. Journey folds every leg but the current one, opens one on tap, and Story so far keeps to two books.
@@ -171,5 +171,14 @@ const BS=ctx.BookSeasons;if(!BS)fail('restyle/bookSeasons.js','did not load');el
  G.act('caseadd','0:1');if(has('ch:0:1'))fail('add to case','the chapter button does not take the chapter back');
  G.setKm(CUM[CHAP[0][0][0]]);S().chSeen={};const t=G.vToday();if(/data-testid="today-chapter"/.test(t)&&!/data-testid="today-chapter-add-to-case"/.test(t))fail('add to case','Today\'s chapter card has no Add to case button');
  const o=JSON.parse(saved);Object.assign(S(),{notes:o.notes||[],pin:o.pin||[],caseMine:o.caseMine||{},tok:o.tok,km:o.km,chSeen:o.chSeen||{}});S().nsig=null;if(prev)G.act('cb',prev)}}
+// 14. The souvenir bazaar sits with the Treats, not the Passport shop, and every souvenir costs 1 Mark.
+{const s0=S.km,h0=G.hbTab();G.setKm(CUM[30]);
+ for(let j=0;j<N;j++){const p=G.souvPrice(j),want=1;if(p!==want){fail('souvenirs',name(j)+' costs '+p+', should be '+want);break}}
+ const sh=G.ppShop();if(sh.indexOf('Souvenir bazaar')>=0||sh.indexOf('data-a="buysouv"')>=0)fail('souvenirs','the Passport shop still lists the bazaar');
+ if(sh.indexOf('<h2>Boosts</h2>')<0)fail('souvenirs','the Passport shop lost its boosts');
+ G.hbTab('treats');const tr=G.vHobbies();if(tr.indexOf('data-testid="treats-bazaar"')<0||tr.indexOf('data-a="buysouv"')<0)fail('souvenirs','Treats does not show the souvenir bazaar');
+ if(tr.indexOf('Treat shop')<0)fail('souvenirs','Treats lost its treat shop');
+ G.hbTab('track');const hb=G.vHobbies();if(hb.indexOf('treats-bazaar')>=0)fail('souvenirs','the bazaar leaks onto the hobby list');
+ G.hbTab(h0);G.setKm(s0)}
 if(fails.length){console.log('STORY CHECK FAILED: '+fails.length+' problem(s)\n  - '+fails.join('\n  - '));process.exit(1)}
 console.log('story check ok: '+letters+' letters, '+CHAP.reduce((n,b)=>n+b.length,0)+' chapters, '+MYS.length+' mysteries, '+RID.length+' riddles, '+BS.BPZ.length+' puzzles across '+BOOKS.length+' books');
