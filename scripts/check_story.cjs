@@ -38,7 +38,7 @@ const ctx={window:win,document,localStorage,sessionStorage:localStorage,navigato
  Blob:function(){},URL:{createObjectURL:()=>'blob:',revokeObjectURL(){}},FileReader:function(){},speechSynthesis:undefined,Intl,Math,Date,JSON,Object,Array,String,Number,Boolean,RegExp,Error,Promise,Set,Map,parseInt,parseFloat,isNaN,encodeURIComponent,decodeURIComponent,escape,unescape,btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary'),TextEncoder,TextDecoder,Uint8Array,performance:{now:()=>Date.now()},CustomEvent:function(){},Event:function(){},MouseEvent:function(){},structuredClone:globalThis.structuredClone,Response:function(){},crypto:{getRandomValues:a=>a}};
 ctx.window=Object.assign(ctx,{self:ctx,top:ctx,parent:ctx});vm.createContext(ctx);
 {const i=big.lastIndexOf('})()');if(i<0){console.log('STORY CHECK FAILED: cannot find the app script');process.exit(1)}
- big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S,DETOURS:typeof DETOURS!=="undefined"?DETOURS:null,SEV:typeof SEV!=="undefined"?SEV:null,sevNow:typeof sevNow!=="undefined"?sevNow:null,dtAt:typeof dtAt!=="undefined"?dtAt:null,todayLead:typeof todayLead!=="undefined"?todayLead:null,vJourney:function(){return vJourney()},vToday:function(){return vToday()},vCasebook:function(){return vCasebook()},act:function(a,b,c){return act(a,b,c,null)},setKm:function(k){S.km=k},where:where,LS:LS,getS:function(){return S},nIdx:nIdx,syncNotes:syncNotes,pcCaseItem:typeof pcCaseItem!=="undefined"?pcCaseItem:null,chCaseItem:typeof chCaseItem!=="undefined"?chCaseItem:null,caseToggle:typeof caseToggle!=="undefined"?caseToggle:null,pcCaseBtn:typeof pcCaseBtn!=="undefined"?pcCaseBtn:null,DED:DED,souvPrice:function(j){return souvPrice(j)},MON:MON,ppShop:function(){return ppShop()},vHobbies:function(){return vHobbies()},hbTab:function(t){if(t!==undefined)hbTab=t;return hbTab}}};'+big.slice(i)}
+ big=big.slice(0,i)+';window.__story=function(){return{STOPS:STOPS,CUM:CUM,BEAT:BEAT,beatOf:beatOf,RV:RV,LE:typeof LE!=="undefined"?LE:null,MYS:MYS,UNL:UNL,RID:RID,CHAP:CHAP,FIRE:FIRE,BOOKS:BOOKS,okTh:okTh,unlReady:unlReady,chMigrate:chMigrate,S:S,DETOURS:typeof DETOURS!=="undefined"?DETOURS:null,SEV:typeof SEV!=="undefined"?SEV:null,sevNow:typeof sevNow!=="undefined"?sevNow:null,dtAt:typeof dtAt!=="undefined"?dtAt:null,todayLead:typeof todayLead!=="undefined"?todayLead:null,vJourney:function(){return vJourney()},vToday:function(){return vToday()},vCasebook:function(){return vCasebook()},act:function(a,b,c){return act(a,b,c,null)},setKm:function(k){S.km=k},where:where,LS:LS,getS:function(){return S},nIdx:nIdx,syncNotes:syncNotes,pcCaseItem:typeof pcCaseItem!=="undefined"?pcCaseItem:null,chCaseItem:typeof chCaseItem!=="undefined"?chCaseItem:null,caseToggle:typeof caseToggle!=="undefined"?caseToggle:null,pcCaseBtn:typeof pcCaseBtn!=="undefined"?pcCaseBtn:null,DED:DED,souvPrice:function(j){return souvPrice(j)},MON:MON,ppShop:function(){return ppShop()},vHobbies:function(){return vHobbies()},hbTab:function(t){if(t!==undefined)hbTab=t;return hbTab},cbTab:function(t){if(t!==undefined)cbTab=t;return cbTab},cluesReady:typeof cluesReady!=="undefined"?cluesReady:null,cluesClosest:typeof cluesClosest!=="undefined"?cluesClosest:null}};'+big.slice(i)}
 try{vm.runInContext(big,ctx,{timeout:8000,filename:'app.js'})}catch(e){console.log('STORY CHECK FAILED: page did not load: '+e.message);process.exit(1)}
 for(let i=0;i<50&&timers.length;i++){try{timers.shift()()}catch(e){}}
 const G=ctx.__story&&ctx.__story();if(!G){console.log('STORY CHECK FAILED: story probe missing');process.exit(1)}
@@ -180,5 +180,33 @@ const BS=ctx.BookSeasons;if(!BS)fail('restyle/bookSeasons.js','did not load');el
  if(tr.indexOf('Treat shop')<0)fail('souvenirs','Treats lost its treat shop');
  G.hbTab('track');const hb=G.vHobbies();if(hb.indexOf('treats-bazaar')>=0)fail('souvenirs','the bazaar leaks onto the hobby list');
  G.hbTab(h0);G.setKm(s0)}
+// 15. Clues opens with every ready pair (one-tap Connect) and the closest locked deduction, without naming the missing note.
+{if(!G.cluesReady||!G.cluesClosest)fail('restyle/clues.js','Ready to connect helpers did not load');else{const S0=G.getS(),saved=JSON.stringify({notes:S0.notes,pin:S0.pin,ded:S0.ded,tok:S0.tok,nsig:S0.nsig}),tab0=G.cbTab();
+ const D=Object.fromEntries(G.DED.map(d=>[d[0],d])),ids=k=>D[k][1].map(s=>s.split('@')[0]);
+ const note=(id,x)=>({id,t:'c',src:'Thread linked',x:x||id.replace('mys:','')+': test note'});
+ const seal=ids('d_seal'),tea=ids('d_tea');
+ S0.ded={};S0.pin=[];S0.notes=[note(seal[0]),note('ask:Nowhere','A plain postcard answer.'),note(seal[1]),note(tea[0])];S0.nsig='frozen';
+ G.cbTab('clues');let v=G.vCasebook();
+ const r=G.cluesReady();if(r.length!==1||r[0].d[0]!=='d_seal')fail('ready to connect','expected exactly the Whose stamp pair, got '+JSON.stringify(r.map(x=>x.d[0])));
+ if(!/data-testid="clues-ready"/.test(v))fail('ready to connect','Clues has no Ready to connect card when a pair is ready');
+ if(!/data-testid="clues-ready-count">1</.test(v))fail('ready to connect','the card does not count one ready pair');
+ if(!/data-testid="clues-ready-pair" data-ded="d_seal"/.test(v)||!/data-a="rdyconn" data-id="d_seal"/.test(v))fail('ready to connect','the Whose stamp pair has no Connect button');
+ const iS=v.indexOf('clues-case-strength'),iR=v.indexOf('data-testid="clues-ready"'),iF=v.indexOf('data-a="clf"');
+ const iE=v.indexOf('aria-label="Evidence board');if(!(iR>=0&&iR<iS&&iR<iF&&(iE<0||iR<iE)))fail('ready to connect','the card should open the Clues tab, above the evidence board, Case strength and the note filters');
+ const iT=v.indexOf('data-a="cb" data-id="clues"');if(!(iT>=0&&iT<iR))fail('ready to connect','the card should sit below the Casebook tabs');
+ const c=G.cluesClosest();if(!c||c.id!=='d_tea')fail('closest lead','expected Same tea (one note filed, one missing), got '+(c&&c.id));
+ if(!/data-testid="clues-closest" data-ded="d_tea"/.test(v)||!/1 clue to go/.test(v))fail('closest lead','Clues does not show the closest lead');
+ const miss=tea[1].replace('mys:','');if(v.indexOf(miss)>=0)fail('closest lead','the closest lead names the missing note "'+miss+'" before it is filed');
+ const tok0=S0.tok||0;G.act('rdyconn','d_seal');
+ if(!(S0.ded||{}).d_seal)fail('ready to connect','Connect did not make the deduction');
+ if((S0.tok||0)!==tok0+2)fail('ready to connect','Connect should give the usual +2 Clues, gave '+((S0.tok||0)-tok0));
+ if((S0.pin||[]).length)fail('ready to connect','pins were not cleared after Connect');
+ G.act('rdyconn','d_seal');if((S0.tok||0)!==tok0+2)fail('ready to connect','a second tap on a made deduction paid out again');
+ S0.nsig='frozen';v=G.vCasebook();if(/data-testid="clues-ready"/.test(v))fail('ready to connect','the card stays after its only pair is connected');
+ S0.notes=[note('ask:Nowhere','A plain postcard answer.')];S0.ded={};S0.nsig='frozen';v=G.vCasebook();
+ if(/data-testid="clues-ready"/.test(v))fail('ready to connect','the card shows with no ready pairs');
+ const L=G.todayLead&&G.todayLead();if(L&&/Pin both notes/.test(L.b))fail('today lead','the Two clues connect lead still asks for pinning');
+ G.cbTab('case');if(/clues-ready|clues-closest/.test(G.vCasebook()))fail('ready to connect','the card leaks onto the Case tab');
+ const o=JSON.parse(saved);Object.assign(S0,{notes:o.notes||[],pin:o.pin||[],ded:o.ded||{},tok:o.tok});S0.nsig=null;G.cbTab(tab0)}}
 if(fails.length){console.log('STORY CHECK FAILED: '+fails.length+' problem(s)\n  - '+fails.join('\n  - '));process.exit(1)}
 console.log('story check ok: '+letters+' letters, '+CHAP.reduce((n,b)=>n+b.length,0)+' chapters, '+MYS.length+' mysteries, '+RID.length+' riddles, '+BS.BPZ.length+' puzzles across '+BOOKS.length+' books');

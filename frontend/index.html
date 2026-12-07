@@ -1097,7 +1097,25 @@ font:700 14px/1.2 var(--body);cursor:pointer;text-align:left;
 .pc-case:hover,.ch-case:hover{background:color-mix(in srgb,var(--gold,#f2c14e) 10%,transparent)}
 .pc-case.on,.ch-case.on{border-style:solid;border-color:color-mix(in srgb,var(--gold,#f2c14e) 35%,transparent);background:color-mix(in srgb,var(--gold,#f2c14e) 12%,transparent)}
 .pc-case:focus-visible,.ch-case:focus-visible{outline:2px solid var(--gold,#f2c14e);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.pc-case,.ch-case{transition:none}}</style>
+@media (prefers-reduced-motion:reduce){.pc-case,.ch-case{transition:none}}
+.crdy{padding:16px 18px;border-radius:var(--r3,18px);border:1px solid var(--gold,#f2c14e);background:var(--surf);margin:0 0 10px}
+.crdy-h{display:flex;justify-content:space-between;align-items:center}
+.crdy-h b{font:600 17px var(--head)}
+.crdy-h span{min-width:26px;height:26px;padding:0 8px;border-radius:13px;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(242,193,78,.16);color:var(--gold,#f2c14e)}
+.crdy-s{margin:4px 0 12px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.crdy-t{display:block;font-size:15px;margin:0 0 8px;color:var(--ink)}
+.crdy-p{display:grid;gap:8px}
+.crdy-n{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--surf) 60%,transparent);font-size:14px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.crdy-n small{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.crdy-p .btn{min-height:44px;width:100%;margin-top:2px}
+.crdy-more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.crdy-more summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-size:15px}
+.crdy-more summary::-webkit-details-marker{display:none}
+.crdy-more summary span{font-size:13px;font-weight:600;color:var(--gold,#f2c14e)}
+.crdy-more[open] summary span{opacity:.6}
+.clead{padding:14px 16px;border-radius:var(--r3,18px);border:1px dashed var(--line);background:var(--surf);margin:0 0 10px}
+.clead b{display:block;font-size:15px;line-height:1.35;color:var(--ink);margin:2px 0 4px}
+.clead p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}</style>
 </head>
 <body>
 <header class="hud"><div class="hl"><small class="rk" id="rkl" data-testid="hud-rank-label"></small><div class="who" id="lvl" data-testid="hud-rank-name"></div><div class="xpbar"><i id="xpf"></i></div></div><div class="chips"><span class="chip mk" id="cm" data-testid="hud-gems-chip"><i></i><b id="mks">0</b></span><span class="chip km" id="ck" data-testid="hud-km-chip"><b id="kmv">0 km</b></span><button class="mute-btn" id="mbtn" data-a="mute" title="Toggle sound" aria-label="Toggle sound" data-testid="hud-sound-button"></button><button class="mute-btn" data-a="view" data-id="settings" aria-label="Settings" data-testid="hud-settings-button"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div></header>
@@ -4094,7 +4112,7 @@ try{var op=CZ.filter(function(c){return!(S.cz||{})[c[0]]&&czOpen(c)})[0];if(op)r
 try{var BS=window.BookSeasons,bk=bookOf(i);if(BS&&BS.BPZ){var p=BS.BPZ.filter(function(z){return z.book===bk})[0],ev=(S.bkEv||{})[bk]||{};if(p&&i>=p.at&&!ev.solved&&!ev.seen)return{t:"Book "+(bk+1)+" puzzle: "+p.title,b:p.prompt,a:"bkpz",id:String(bk),c:"Try the puzzle"}}}catch(e){}
 try{var M=Math.min(PZ.length,LS.length);for(l=0;l<M;l++){if(S.km<CUM[LS[l]])break;if(!(S.pz||{})[l])return{t:"Leg "+(l+1)+" puzzle",b:"A leg puzzle is waiting on the Journey page.",a:"lead",id:"journey",c:"Open Journey"}}}catch(e){}
 try{for(m=0;6*m+5<STOPS.length&&S.km>=CUM[6*m+5];m++){if(!(S.wp||{})[m])return{t:"Waypoint puzzle",b:"A waypoint puzzle is open on the road.",a:"lead",id:"journey",c:"Open Journey"}}}catch(e){}
-try{var cl=canLink();if(cl>0)return{t:"Two clues connect",b:cl+" deduction"+(cl===1?" is":"s are")+" ready. Pin both notes in Clues, then tap Connect.",a:"lead",id:"clues",c:"Open Clues"}}catch(e){}
+try{var cl=canLink();if(cl>0)return{t:"Two clues connect",b:cl+" deduction"+(cl===1?" is":"s are")+" ready. Open Clues and tap Connect on the pair.",a:"lead",id:"clues",c:"Open Clues"}}catch(e){}
 try{if(accReady()&&!S.acc)return{t:"The case is ready",b:"You have enough evidence to name who is behind it.",a:"lead",id:"sus",c:"Review the case"}}catch(e){}
 try{var mt=MYS.filter(function(x){return!okTh(x[1])}).sort(function(a,b){return a[1]-b[1]})[0];if(mt){var tok=S.tok||0,need=mt[1]-tok,g=(window.GPCanon&&window.GPCanon.gateFor)?window.GPCanon.gateFor(mt[1]):0,capped=S.tokDay&&S.tokDay.d===today()&&S.tokDay.n>=9;
 var b=need>0?(need+" more Clue"+(need===1?"":"s")+" opens it. "+(capped?"Today's Clues are all in, so this is one for tomorrow.":"Answer the question on today's postcard to earn one.")):(g>i?"You have the Clues. It opens when you reach "+STOPS[g].n+".":"You have the Clues. It opens as you walk further along this leg.");
@@ -4179,6 +4197,48 @@ var _act=act;
 act=function(a,id,x,el){
 if(a==="caseadd"){var p=String(id).split(":");caseToggle(chCaseItem(+p[0],+p[1]));render();
 try{var b=document.querySelector('[data-testid="today-chapter-add-to-case"]');if(b)b.focus({preventScroll:true})}catch(e){}return}
+return _act(a,id,x,el)};
+})();
+function cluesReady(){var ix=nIdx(),out=[];
+(DED||[]).forEach(function(d){if((S.ded||{})[d[0]])return;var a=ix[d[1][0].split("@")[0]],b=ix[d[1][1].split("@")[0]];
+if(a!=null&&b!=null)out.push({d:d,a:a,b:b})});return out}
+function cluesNeedAt(id){var m;
+if(id.indexOf("mys:")===0){m=(MYS||[]).filter(function(x){return"mys:"+x[0]===id})[0];return m?m[1]:null}
+m=id.match(/^rh(\d+)$/);if(m&&typeof RH!=="undefined"&&RH[+m[1]])return RH[+m[1]][2];return null}
+function cluesClosest(){var ix=nIdx(),best=null;
+(DED||[]).forEach(function(d){if((S.ded||{})[d[0]])return;
+var miss=[d[1][0],d[1][1]].map(function(s){return s.split("@")[0]}).filter(function(id){return ix[id]==null});
+if(miss.length!==1)return;var t=cluesNeedAt(miss[0]);if(t==null)return;
+if(!best||t<best.t)best={d:d,t:t}});
+if(!best)return null;
+var i=where(S.km),need=best.t-(S.tok||0),g=0,line;
+try{if(window.GPCanon&&window.GPCanon.gateFor)g=window.GPCanon.gateFor(best.t)}catch(e){}
+var bk="";try{if(g>i&&typeof bookOf==="function")bk=" (Book "+(bookOf(g)+1)+")"}catch(e){}
+if(need>0)line=need+" more Clue"+(need===1?"":"s")+" opens the missing note. Answer today's postcard question to earn one.";
+else if(g>i)line="You have the Clues. The missing note opens when you reach "+STOPS[g].n+bk+".";
+else line="You have the Clues. The missing note opens as you walk further along this leg.";
+return{id:best.d[0],title:best.d[2],line:line}}
+function cluesNoteLine(n){var x=String((n&&n.x)||""),s=String((n&&n.src)||"");if(x.length>140)x=x.slice(0,137).replace(/\s+\S*$/,"")+"…";
+return'<div class="crdy-n"><small>'+esc(s)+'</small><span>'+esc(x)+'</span></div>'}
+function cluesReadyHtml(){var R=cluesReady();if(!R.length)return"";var N=S.notes||[];
+var pair=function(r){return'<div class="crdy-p" data-testid="clues-ready-pair" data-ded="'+esc(r.d[0])+'">'+cluesNoteLine(N[r.a])+cluesNoteLine(N[r.b])+'<button class="btn" data-a="rdyconn" data-id="'+esc(r.d[0])+'" data-testid="clues-ready-connect">Connect</button></div>'};
+return'<section class="crdy" data-testid="clues-ready"><div class="crdy-h"><b>Ready to connect</b><span data-testid="clues-ready-count">'+R.length+'</span></div><p class="crdy-s">These notes belong together. Tap Connect to make the deduction.</p>'
++R.map(function(r,k){return k===0?'<b class="crdy-t">'+esc(r.d[2])+'</b>'+pair(r):'<details class="crdy-more"><summary><b>'+esc(r.d[2])+'</b><span>Show pair</span></summary>'+pair(r)+'</details>'}).join("")+'</section>'}
+function cluesClosestHtml(){var c=cluesClosest();if(!c)return"";
+return'<div class="clead" data-testid="clues-closest" data-ded="'+esc(c.id)+'"><small class="eyb">Closest lead</small><b>'+esc(c.title)+' · 1 clue to go</b><p>'+esc(c.line)+'</p></div>'}
+(function(){
+var _vCBr=vCasebook;
+vCasebook=function(){var o=_vCBr();if(cbTab!=="clues")return o;var add="";
+try{add=cluesReadyHtml()+cluesClosestHtml()}catch(e){}if(!add)return o;
+var at=[],e=o.indexOf('aria-label="Evidence board'),c=o.indexOf('<div class="cstr"');
+if(e>=0){e=o.lastIndexOf('<details',e);if(e>=0)at.push(e)}if(c>=0)at.push(c);
+if(at.length){var k=Math.min.apply(null,at);return o.slice(0,k)+add+o.slice(k)}
+var k2=o.indexOf('<div class="cbv clues">');return k2<0?add+o:o.slice(0,k2+23)+add+o.slice(k2+23)};
+var _act=act;
+act=function(a,id,x,el){
+if(a==="rdyconn"){var r=cluesReady().filter(function(p){return p.d[0]===id})[0];
+if(!r){try{say("That pair is already connected.")}catch(e){}render();return}
+S.pin=[r.a,r.b];return _act("conn",null,x,el)}
 return _act(a,id,x,el)};
 })();
 setInterval(function(){document.querySelectorAll("[data-timer]").forEach(function(e){if(S.timer)e.textContent=tfmt()})},1000);render();splash();if(!S.tourDone&&!S.cfg)showTour();else if(!S.cfg)setup();else chk();if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0&&location.host.indexOf("claude")<0)navigator.serviceWorker.register("sw.js").catch(function(){});

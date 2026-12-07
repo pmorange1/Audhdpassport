@@ -137,7 +137,7 @@ rep(r"""tw(CLF[l]""", r"""tw(CLFR[l]""")
 
 # ---- streamlined views (overrides placed after the originals) -------------
 MODULES = ["story.js", "views.js"]
-for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js", "canon.js", "leads.js", "casefile.js"):
+for _extra in ("story-runtime.js", "chapters.js", "bookSeasons.js", "fixes.js", "canon.js", "leads.js", "casefile.js", "clues.js"):
     if (Path(__file__).parent / _extra).is_file() and (Path(__file__).parent / _extra).stat().st_size > 1000:
         if _extra == "story-runtime.js":
             MODULES = ["story.js", "views.js", "story-runtime.js"]
