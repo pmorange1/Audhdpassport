@@ -1115,7 +1115,13 @@ font:700 14px/1.2 var(--body);cursor:pointer;text-align:left;
 .crdy-more[open] summary span{opacity:.6}
 .clead{padding:14px 16px;border-radius:var(--r3,18px);border:1px dashed var(--line);background:var(--surf);margin:0 0 10px}
 .clead b{display:block;font-size:15px;line-height:1.35;color:var(--ink);margin:2px 0 4px}
-.clead p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}</style>
+.clead p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.tslot .tnotes-f{padding:14px 16px 12px;display:grid;gap:10px}
+.tslot .tnotes-f .vgoal{margin:0!important}
+.tslot .tnotes-f+.tnotes-h{border-top:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.tslot .tnotes-f+.tnotes-h .tnotes-t b{font:600 15px/1.25 var(--body)}
+.tslot .tnotes-f+.tnotes-h .tnotes-i{width:32px;height:32px}
+.tlead-x{display:block;margin:8px auto 0;min-height:44px;padding:0 14px;color:var(--mute)}</style>
 </head>
 <body>
 <header class="hud"><div class="hl"><small class="rk" id="rkl" data-testid="hud-rank-label"></small><div class="who" id="lvl" data-testid="hud-rank-name"></div><div class="xpbar"><i id="xpf"></i></div></div><div class="chips"><span class="chip mk" id="cm" data-testid="hud-gems-chip"><i></i><b id="mks">0</b></span><span class="chip km" id="ck" data-testid="hud-km-chip"><b id="kmv">0 km</b></span><button class="mute-btn" id="mbtn" data-a="mute" title="Toggle sound" aria-label="Toggle sound" data-testid="hud-sound-button"></button><button class="mute-btn" data-a="view" data-id="settings" aria-label="Settings" data-testid="hud-settings-button"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div></header>
@@ -3484,9 +3490,6 @@ var _vCBn=vCasebook;
 vCasebook=function(){var o=_vCBn();if(cbTab!=="clues"||!(S.noticed||[]).length)return o;
 var p='<details class="cblk" open data-testid="casebook-noticed-panel"><summary><span class="cblk-t"><b>Noticed in the story</b><small>'+S.noticed.length+' observation'+(S.noticed.length>1?'s':'')+'</small></span></summary><div class="cblk-b">'+chNoticedHtml()+'</div></details>';
 var ix=o.lastIndexOf('</div>');return ix<0?o+p:o.slice(0,ix)+p+o.slice(ix)};
-var _vTC=vToday;
-vToday=function(){var o=_vTC(),c="";if(S.fiveMin)return o;try{c=chCards()}catch(e){}
-if(!c)return o;var ix=o.indexOf('<div class="eh">');return ix<0?c+o:o.slice(0,ix)+c+o.slice(ix)};
 function chNextHtml(){
 chMigrate();var i=where(S.km),L=lapN(),km=LAP?S.km%LAP:S.km,k,j,c;S.chSeen=S.chSeen||{};
 if(CHAP[bookOf(i)]&&CHAP[bookOf(i)].some(function(c,n){return c[0]<=i&&!S.chSeen[L+":"+bookOf(i)+":"+n]}))
@@ -4107,19 +4110,22 @@ function sevStrip(){var w=sevNow();if(!w)return"";var n=sevSync(w),dn=n>=w.ev.g;
 return'<button class="sev" data-a="sevopen" data-testid="today-season-event"><span class="sev-e" aria-hidden="true">'+w.ev.e+'</span><span class="sev-t"><b>'+esc(w.ev.n)+'</b><small data-testid="today-season-progress">'+(dn?'Complete · keepsake in your Passport':n+' of '+w.ev.g+' · until '+sevEnd(w))+'</small></span><span class="sev-d" aria-hidden="true">'+Array.apply(null,Array(w.ev.g)).map(function(_,j){return'<i'+(j<n?' class="on"':'')+'></i>'}).join("")+'</span></button>'}
 function sevModal(){var w=sevNow();if(!w)return'<p>No event is running today.</p><button class="btn" data-a="cancel">Close</button>';var n=sevCount(w);
 return'<div class="sevm" data-testid="season-modal"><small class="eyb">Seasonal event · until '+sevEnd(w)+'</small><h3 class="dtm-t">'+w.ev.e+' '+esc(w.ev.n)+'</h3><p>'+esc(w.ev.t)+'</p><ol class="sevm-l">'+w.ev.l.map(function(x,j){return j<n?'<li class="on">'+esc(x)+'</li>':'<li class="lk">'+lockIc()+(j===n?'Your next day lights this one':'Waiting')+'</li>'}).join("")+'</ol><p class="sub">'+(n>=w.ev.g?'Complete. '+esc(w.ev.k)+' is in your Passport.':'Keepsake for the full set: '+esc(w.ev.k)+'. Nothing is lost if you miss it.')+'</p><button class="btn" data-a="cancel" style="width:100%" data-testid="season-close">Close</button></div>'}
-function todayLead(){var i=where(S.km),n1=Math.min(STOPS.length-1,i+1),l,m;
-try{var op=CZ.filter(function(c){return!(S.cz||{})[c[0]]&&czOpen(c)})[0];if(op)return{t:op[1],b:"You have the notes to answer this. A wrong answer costs nothing.",a:"lead",id:"case:"+op[0],c:"Solve it"}}catch(e){}
-try{var BS=window.BookSeasons,bk=bookOf(i);if(BS&&BS.BPZ){var p=BS.BPZ.filter(function(z){return z.book===bk})[0],ev=(S.bkEv||{})[bk]||{};if(p&&i>=p.at&&!ev.solved&&!ev.seen)return{t:"Book "+(bk+1)+" puzzle: "+p.title,b:p.prompt,a:"bkpz",id:String(bk),c:"Try the puzzle"}}}catch(e){}
-try{var M=Math.min(PZ.length,LS.length);for(l=0;l<M;l++){if(S.km<CUM[LS[l]])break;if(!(S.pz||{})[l])return{t:"Leg "+(l+1)+" puzzle",b:"A leg puzzle is waiting on the Journey page.",a:"lead",id:"journey",c:"Open Journey"}}}catch(e){}
-try{for(m=0;6*m+5<STOPS.length&&S.km>=CUM[6*m+5];m++){if(!(S.wp||{})[m])return{t:"Waypoint puzzle",b:"A waypoint puzzle is open on the road.",a:"lead",id:"journey",c:"Open Journey"}}}catch(e){}
-try{var cl=canLink();if(cl>0)return{t:"Two clues connect",b:cl+" deduction"+(cl===1?" is":"s are")+" ready. Open Clues and tap Connect on the pair.",a:"lead",id:"clues",c:"Open Clues"}}catch(e){}
-try{if(accReady()&&!S.acc)return{t:"The case is ready",b:"You have enough evidence to name who is behind it.",a:"lead",id:"sus",c:"Review the case"}}catch(e){}
+function leadList(){var C=[],i=where(S.km),n1=Math.min(STOPS.length-1,i+1),l,m;
+try{var op=CZ.filter(function(c){return!(S.cz||{})[c[0]]&&czOpen(c)})[0];if(op)C.push({t:op[1],b:"You have the notes to answer this. A wrong answer costs nothing.",a:"lead",id:"case:"+op[0],c:"Solve it"})}catch(e){}
+try{var BS=window.BookSeasons,bk=bookOf(i);if(BS&&BS.BPZ){var p=BS.BPZ.filter(function(z){return z.book===bk})[0],ev=(S.bkEv||{})[bk]||{};if(p&&i>=p.at&&!ev.solved&&!ev.seen)C.push({t:"Book "+(bk+1)+" puzzle: "+p.title,b:p.prompt,a:"bkpz",id:String(bk),c:"Try the puzzle"})}}catch(e){}
+try{var M=Math.min(PZ.length,LS.length);for(l=0;l<M;l++){if(S.km<CUM[LS[l]])break;if(!(S.pz||{})[l]){C.push({t:"Leg "+(l+1)+" puzzle",b:"A leg puzzle is waiting on the Journey page.",a:"lead",id:"journey",c:"Open Journey"});break}}}catch(e){}
+try{for(m=0;6*m+5<STOPS.length&&S.km>=CUM[6*m+5];m++){if(!(S.wp||{})[m]){C.push({t:"Waypoint puzzle",b:"A waypoint puzzle is open on the road.",a:"lead",id:"journey",c:"Open Journey"});break}}}catch(e){}
+try{var cl=canLink();if(cl>0)C.push({t:"Two clues connect",b:cl+" deduction"+(cl===1?" is":"s are")+" ready. Open Clues and tap Connect on the pair.",a:"lead",id:"clues",c:"Open Clues"})}catch(e){}
+try{if(accReady()&&!S.acc)C.push({t:"The case is ready",b:"You have enough evidence to name who is behind it.",a:"lead",id:"sus",c:"Review the case"})}catch(e){}
 try{var mt=MYS.filter(function(x){return!okTh(x[1])}).sort(function(a,b){return a[1]-b[1]})[0];if(mt){var tok=S.tok||0,need=mt[1]-tok,g=(window.GPCanon&&window.GPCanon.gateFor)?window.GPCanon.gateFor(mt[1]):0,capped=S.tokDay&&S.tokDay.d===today()&&S.tokDay.n>=9;
 var b=need>0?(need+" more Clue"+(need===1?"":"s")+" opens it. "+(capped?"Today's Clues are all in, so this is one for tomorrow.":"Answer the question on today's postcard to earn one.")):(g>i?"You have the Clues. It opens when you reach "+STOPS[g].n+".":"You have the Clues. It opens as you walk further along this leg.");
-return{t:"Open question: "+mt[0],b:b,a:"lead",id:"clues",c:"See your notes"}}}catch(e){}
-return{t:"Next stop: "+STOPS[n1].n,b:nf(Math.max(0,CUM[n1]-S.km))+" km away. Arriving opens the next lead.",a:"lead",id:"journey",c:"Open Journey"}}
+C.push({t:"Open question: "+mt[0],b:b,a:"lead",id:"clues",c:"See your notes"})}}catch(e){}
+C.push({t:"Next stop: "+STOPS[n1].n,b:nf(Math.max(0,CUM[n1]-S.km))+" km away. Arriving opens the next lead.",a:"lead",id:"journey",c:"Open Journey",last:true});return C}
+function leadKey(L){return L.a+"|"+L.id+"|"+L.t}
+function leadSkips(){var k=S.leadSkip;return k&&k.d===today()?k.k:[]}
+function todayLead(){var C=leadList(),sk=leadSkips();for(var j=0;j<C.length;j++)if(C[j].last||sk.indexOf(leadKey(C[j]))<0)return C[j];return C[C.length-1]}
 function leadCard(where_){var L=todayLead();if(!L)return"";
-return'<div class="tlead" data-testid="'+where_+'-lead"><span class="tlead-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><div class="tlead-b"><small class="eyb">Today\'s lead</small><b data-testid="'+where_+'-lead-title">'+esc(L.t)+'</b><p>'+esc(L.b)+'</p><button class="btn" data-a="'+L.a+'" data-id="'+esc(L.id)+'" data-testid="'+where_+'-lead-go">'+esc(L.c)+'</button></div></div>'}
+return'<div class="tlead" data-testid="'+where_+'-lead"><span class="tlead-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><div class="tlead-b"><small class="eyb">Today\'s lead</small><b data-testid="'+where_+'-lead-title">'+esc(L.t)+'</b><p>'+esc(L.b)+'</p><button class="btn" data-a="'+L.a+'" data-id="'+esc(L.id)+'" data-testid="'+where_+'-lead-go">'+esc(L.c)+'</button>'+(L.last?'':'<button class="link tlead-x" data-a="leadskip" data-id="'+esc(leadKey(L))+'" data-testid="'+where_+'-lead-skip">Not now</button>')+'</div></div>'}
 var JLEG={};
 function legFold(l,cl){return l!==cl&&!JLEG[l]}
 function legFoldRow(l){var d=0,j,past=LE[l]<where(S.km);for(j=LS[l];j<=LE[l];j++)d+=STOPS[j].d;var n=LE[l]-LS[l]+1;
@@ -4142,6 +4148,7 @@ var ix=o.indexOf('<div class="pp-foot">');return ix<0?o+h:o.slice(0,ix)+h+o.slic
 var _act=act;
 act=function(a,id,x,el){
 if(a==="lead"){if(id==="journey"){_act("view","journey");return}var cz=null;if(id&&id.indexOf("case:")===0){cz=id.slice(5);id="case"}V="casebook";cbTab=id||"case";render();try{window.scrollTo(0,0);if(cz)setTimeout(function(){var inp=document.getElementById("cz-in-"+cz);if(inp){for(var dd=inp.parentElement;dd;dd=dd.parentElement)if(dd.tagName==="DETAILS")dd.open=true;inp.scrollIntoView({block:"center"});inp.focus({preventScroll:true})}},80)}catch(e){}return}
+if(a==="leadskip"){var td=today();if(!S.leadSkip||S.leadSkip.d!==td)S.leadSkip={d:td,k:[]};if(S.leadSkip.k.indexOf(id)<0)S.leadSkip.k.push(id);save();render();try{var nx=document.querySelector('[data-testid="today-lead-go"]');if(nx)nx.focus({preventScroll:true})}catch(e){}return}
 if(a==="jleg"){var l=+id;JLEG[l]=!JLEG[l];openLegs["leg-"+l]=!!JLEG[l];render();return}
 if(a==="sarall"){SARALL=!SARALL;render();try{var sa=document.querySelector('[data-testid="journey-story-archive"]');if(sa)sa.open=true}catch(e){}return}
 if(a==="sevopen"){openModal(sevModal(),el);return}
@@ -4240,6 +4247,23 @@ if(a==="rdyconn"){var r=cluesReady().filter(function(p){return p.d[0]===id})[0];
 if(!r){try{say("That pair is already connected.")}catch(e){}render();return}
 S.pin=[r.a,r.b];return _act("conn",null,x,el)}
 return _act(a,id,x,el)};
+})();
+function tsMore(nd,c){
+if(!nd)return'<div class="tnotes tslot" data-testid="today-notes"><div class="tnotes-f" data-testid="today-story">'+c+'</div></div>';
+var n=0,m=nd.match(/data-testid="today-notes-count">(\d+)/);if(m)n=+m[1];
+return nd.replace(/^<div class="tnotes([^"]*)" data-testid="today-notes">/,function(_,cls){return'<div class="tnotes tslot'+cls+'" data-testid="today-notes"><div class="tnotes-f" data-testid="today-story">'+c+'</div>'})
+.replace(/(<span class="tnotes-t"><b>)Letters (?:&amp;|&) notes(<\/b><small>)/,function(_,a,b){return a+n+' more letter'+(n===1?'':'s')+' & note'+(n===1?'':'s')+b})}
+function tsInto(nd,c){
+if(!nd)return _ndWrap(c,1).replace("<small>From the road</small>","<small>A new chapter</small>");
+return nd.replace('<div class="tnotes-b">','<div class="tnotes-b">'+c).replace(/(data-testid="today-notes-count">)(\d+)/,function(_,a,n){return a+(+n+1)})}
+(function(){
+var _vT=vToday;
+vToday=function(){var o=_vT();if(S.fiveMin)return o;var c="";try{c=chCards()}catch(e){}if(!c)return o;
+var nd="";if(!S.focusMode){try{nd=notesDrawer()}catch(e){}}
+var fo="",j=c.indexOf('<div class="vgoal',1);if(/^<div class="vgoal[^>]*data-testid="today-story-focus"/.test(c)&&j>0){fo=c.slice(0,j);c=c.slice(j)}
+var base=fo?tsInto(nd,fo):nd,recap=/class="bkr fresh/.test(o),slot=recap?tsInto(base,c):tsMore(base,c);
+if(nd&&o.indexOf(nd)>=0)return o.replace(nd,function(){return slot});
+var marks=['<div class="tth">','<div class="tfoot">'];for(var k=0;k<marks.length;k++){var ix=o.indexOf(marks[k]);if(ix>=0)return o.slice(0,ix)+slot+o.slice(ix)}return o+slot};
 })();
 setInterval(function(){document.querySelectorAll("[data-timer]").forEach(function(e){if(S.timer)e.textContent=tfmt()})},1000);render();splash();if(!S.tourDone&&!S.cfg)showTour();else if(!S.cfg)setup();else chk();if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0&&location.host.indexOf("claude")<0)navigator.serviceWorker.register("sw.js").catch(function(){});
 })();</script>

@@ -844,3 +844,11 @@ html[data-simple] nav [data-id=casebook],html[data-simple] [data-testid=passport
 .clead{padding:14px 16px;border-radius:var(--r3,18px);border:1px dashed var(--line);background:var(--surf);margin:0 0 10px}
 .clead b{display:block;font-size:15px;line-height:1.35;color:var(--ink);margin:2px 0 4px}
 .clead p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+
+/* Today: one Letters slot (restyle/today.js) and "Not now" on Today's lead */
+.tslot .tnotes-f{padding:14px 16px 12px;display:grid;gap:10px}
+.tslot .tnotes-f .vgoal{margin:0!important}
+.tslot .tnotes-f+.tnotes-h{border-top:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.tslot .tnotes-f+.tnotes-h .tnotes-t b{font:600 15px/1.25 var(--body)}
+.tslot .tnotes-f+.tnotes-h .tnotes-i{width:32px;height:32px}
+.tlead-x{display:block;margin:8px auto 0;min-height:44px;padding:0 14px;color:var(--mute)}

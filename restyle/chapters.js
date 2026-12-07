@@ -423,9 +423,7 @@ vCasebook=function(){var o=_vCBn();if(cbTab!=="clues"||!(S.noticed||[]).length)r
  var p='<details class="cblk" open data-testid="casebook-noticed-panel"><summary><span class="cblk-t"><b>Noticed in the story</b><small>'+S.noticed.length+' observation'+(S.noticed.length>1?'s':'')+'</small></span></summary><div class="cblk-b">'+chNoticedHtml()+'</div></details>';
  var ix=o.lastIndexOf('</div>');return ix<0?o+p:o.slice(0,ix)+p+o.slice(ix)};
 
-var _vTC=vToday;
-vToday=function(){var o=_vTC(),c="";if(S.fiveMin)return o;try{c=chCards()}catch(e){}
- if(!c)return o;var ix=o.indexOf('<div class="eh">');return ix<0?c+o:o.slice(0,ix)+c+o.slice(ix)};
+/* Today's chapter card is placed by restyle/today.js, in the one Letters slot. */
 
 /* Journey book card: when the next chapter arrives */
 function chNextHtml(){

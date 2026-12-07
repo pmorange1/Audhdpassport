@@ -79,19 +79,23 @@ function sevModal(){var w=sevNow();if(!w)return'<p>No event is running today.</p
  return'<div class="sevm" data-testid="season-modal"><small class="eyb">Seasonal event · until '+sevEnd(w)+'</small><h3 class="dtm-t">'+w.ev.e+' '+esc(w.ev.n)+'</h3><p>'+esc(w.ev.t)+'</p><ol class="sevm-l">'+w.ev.l.map(function(x,j){return j<n?'<li class="on">'+esc(x)+'</li>':'<li class="lk">'+lockIc()+(j===n?'Your next day lights this one':'Waiting')+'</li>'}).join("")+'</ol><p class="sub">'+(n>=w.ev.g?'Complete. '+esc(w.ev.k)+' is in your Passport.':'Keepsake for the full set: '+esc(w.ev.k)+'. Nothing is lost if you miss it.')+'</p><button class="btn" data-a="cancel" style="width:100%" data-testid="season-close">Close</button></div>'}
 
 /* ---- Today's lead ---- */
-function todayLead(){var i=where(S.km),n1=Math.min(STOPS.length-1,i+1),l,m;
- try{var op=CZ.filter(function(c){return!(S.cz||{})[c[0]]&&czOpen(c)})[0];if(op)return{t:op[1],b:"You have the notes to answer this. A wrong answer costs nothing.",a:"lead",id:"case:"+op[0],c:"Solve it"}}catch(e){}
- try{var BS=window.BookSeasons,bk=bookOf(i);if(BS&&BS.BPZ){var p=BS.BPZ.filter(function(z){return z.book===bk})[0],ev=(S.bkEv||{})[bk]||{};if(p&&i>=p.at&&!ev.solved&&!ev.seen)return{t:"Book "+(bk+1)+" puzzle: "+p.title,b:p.prompt,a:"bkpz",id:String(bk),c:"Try the puzzle"}}}catch(e){}
- try{var M=Math.min(PZ.length,LS.length);for(l=0;l<M;l++){if(S.km<CUM[LS[l]])break;if(!(S.pz||{})[l])return{t:"Leg "+(l+1)+" puzzle",b:"A leg puzzle is waiting on the Journey page.",a:"lead",id:"journey",c:"Open Journey"}}}catch(e){}
- try{for(m=0;6*m+5<STOPS.length&&S.km>=CUM[6*m+5];m++){if(!(S.wp||{})[m])return{t:"Waypoint puzzle",b:"A waypoint puzzle is open on the road.",a:"lead",id:"journey",c:"Open Journey"}}}catch(e){}
- try{var cl=canLink();if(cl>0)return{t:"Two clues connect",b:cl+" deduction"+(cl===1?" is":"s are")+" ready. Open Clues and tap Connect on the pair.",a:"lead",id:"clues",c:"Open Clues"}}catch(e){}
- try{if(accReady()&&!S.acc)return{t:"The case is ready",b:"You have enough evidence to name who is behind it.",a:"lead",id:"sus",c:"Review the case"}}catch(e){}
+function leadList(){var C=[],i=where(S.km),n1=Math.min(STOPS.length-1,i+1),l,m;
+ try{var op=CZ.filter(function(c){return!(S.cz||{})[c[0]]&&czOpen(c)})[0];if(op)C.push({t:op[1],b:"You have the notes to answer this. A wrong answer costs nothing.",a:"lead",id:"case:"+op[0],c:"Solve it"})}catch(e){}
+ try{var BS=window.BookSeasons,bk=bookOf(i);if(BS&&BS.BPZ){var p=BS.BPZ.filter(function(z){return z.book===bk})[0],ev=(S.bkEv||{})[bk]||{};if(p&&i>=p.at&&!ev.solved&&!ev.seen)C.push({t:"Book "+(bk+1)+" puzzle: "+p.title,b:p.prompt,a:"bkpz",id:String(bk),c:"Try the puzzle"})}}catch(e){}
+ try{var M=Math.min(PZ.length,LS.length);for(l=0;l<M;l++){if(S.km<CUM[LS[l]])break;if(!(S.pz||{})[l]){C.push({t:"Leg "+(l+1)+" puzzle",b:"A leg puzzle is waiting on the Journey page.",a:"lead",id:"journey",c:"Open Journey"});break}}}catch(e){}
+ try{for(m=0;6*m+5<STOPS.length&&S.km>=CUM[6*m+5];m++){if(!(S.wp||{})[m]){C.push({t:"Waypoint puzzle",b:"A waypoint puzzle is open on the road.",a:"lead",id:"journey",c:"Open Journey"});break}}}catch(e){}
+ try{var cl=canLink();if(cl>0)C.push({t:"Two clues connect",b:cl+" deduction"+(cl===1?" is":"s are")+" ready. Open Clues and tap Connect on the pair.",a:"lead",id:"clues",c:"Open Clues"})}catch(e){}
+ try{if(accReady()&&!S.acc)C.push({t:"The case is ready",b:"You have enough evidence to name who is behind it.",a:"lead",id:"sus",c:"Review the case"})}catch(e){}
  try{var mt=MYS.filter(function(x){return!okTh(x[1])}).sort(function(a,b){return a[1]-b[1]})[0];if(mt){var tok=S.tok||0,need=mt[1]-tok,g=(window.GPCanon&&window.GPCanon.gateFor)?window.GPCanon.gateFor(mt[1]):0,capped=S.tokDay&&S.tokDay.d===today()&&S.tokDay.n>=9;
    var b=need>0?(need+" more Clue"+(need===1?"":"s")+" opens it. "+(capped?"Today's Clues are all in, so this is one for tomorrow.":"Answer the question on today's postcard to earn one.")):(g>i?"You have the Clues. It opens when you reach "+STOPS[g].n+".":"You have the Clues. It opens as you walk further along this leg.");
-   return{t:"Open question: "+mt[0],b:b,a:"lead",id:"clues",c:"See your notes"}}}catch(e){}
- return{t:"Next stop: "+STOPS[n1].n,b:nf(Math.max(0,CUM[n1]-S.km))+" km away. Arriving opens the next lead.",a:"lead",id:"journey",c:"Open Journey"}}
+   C.push({t:"Open question: "+mt[0],b:b,a:"lead",id:"clues",c:"See your notes"})}}catch(e){}
+C.push({t:"Next stop: "+STOPS[n1].n,b:nf(Math.max(0,CUM[n1]-S.km))+" km away. Arriving opens the next lead.",a:"lead",id:"journey",c:"Open Journey",last:true});return C}
+/* "Not now" moves Today's lead to the next one for the rest of the day; tomorrow they all come back. */
+function leadKey(L){return L.a+"|"+L.id+"|"+L.t}
+function leadSkips(){var k=S.leadSkip;return k&&k.d===today()?k.k:[]}
+function todayLead(){var C=leadList(),sk=leadSkips();for(var j=0;j<C.length;j++)if(C[j].last||sk.indexOf(leadKey(C[j]))<0)return C[j];return C[C.length-1]}
 function leadCard(where_){var L=todayLead();if(!L)return"";
- return'<div class="tlead" data-testid="'+where_+'-lead"><span class="tlead-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><div class="tlead-b"><small class="eyb">Today\'s lead</small><b data-testid="'+where_+'-lead-title">'+esc(L.t)+'</b><p>'+esc(L.b)+'</p><button class="btn" data-a="'+L.a+'" data-id="'+esc(L.id)+'" data-testid="'+where_+'-lead-go">'+esc(L.c)+'</button></div></div>'}
+ return'<div class="tlead" data-testid="'+where_+'-lead"><span class="tlead-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><div class="tlead-b"><small class="eyb">Today\'s lead</small><b data-testid="'+where_+'-lead-title">'+esc(L.t)+'</b><p>'+esc(L.b)+'</p><button class="btn" data-a="'+L.a+'" data-id="'+esc(L.id)+'" data-testid="'+where_+'-lead-go">'+esc(L.c)+'</button>'+(L.last?'':'<button class="link tlead-x" data-a="leadskip" data-id="'+esc(leadKey(L))+'" data-testid="'+where_+'-lead-skip">Not now</button>')+'</div></div>'}
 
 /* ---- Journey: fold finished legs ---- */
 var JLEG={};
@@ -118,6 +122,7 @@ function legFoldRow(l){var d=0,j,past=LE[l]<where(S.km);for(j=LS[l];j<=LE[l];j++
  var _act=act;
  act=function(a,id,x,el){
   if(a==="lead"){if(id==="journey"){_act("view","journey");return}var cz=null;if(id&&id.indexOf("case:")===0){cz=id.slice(5);id="case"}V="casebook";cbTab=id||"case";render();try{window.scrollTo(0,0);if(cz)setTimeout(function(){var inp=document.getElementById("cz-in-"+cz);if(inp){for(var dd=inp.parentElement;dd;dd=dd.parentElement)if(dd.tagName==="DETAILS")dd.open=true;inp.scrollIntoView({block:"center"});inp.focus({preventScroll:true})}},80)}catch(e){}return}
+  if(a==="leadskip"){var td=today();if(!S.leadSkip||S.leadSkip.d!==td)S.leadSkip={d:td,k:[]};if(S.leadSkip.k.indexOf(id)<0)S.leadSkip.k.push(id);save();render();try{var nx=document.querySelector('[data-testid="today-lead-go"]');if(nx)nx.focus({preventScroll:true})}catch(e){}return}
   if(a==="jleg"){var l=+id;JLEG[l]=!JLEG[l];openLegs["leg-"+l]=!!JLEG[l];render();return}
   if(a==="sarall"){SARALL=!SARALL;render();try{var sa=document.querySelector('[data-testid="journey-story-archive"]');if(sa)sa.open=true}catch(e){}return}
   if(a==="sevopen"){openModal(sevModal(),el);return}
